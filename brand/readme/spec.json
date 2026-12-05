@@ -17,9 +17,27 @@
     "amber": "#e0b24a",
     "coral": "#e86f5c"
   },
+  "light_palette": "warm-paper",
+  "light_palette_overrides": {
+    "bg": "#ffffff",
+    "card": "#f6f5f8",
+    "subcard": "#f0f1f4",
+    "chip": "#efeaf2",
+    "border": "#e3e4e8",
+    "border_light": "#c4c6cc",
+    "fg": "#1b1523",
+    "muted": "#514b59",
+    "dim": "#6a6572",
+    "cyan": "#d9480f",
+    "blue": "#4a2150",
+    "violet": "#6c3474",
+    "teal": "#2f6b3a",
+    "amber": "#a16b00",
+    "coral": "#b93c0a"
+  },
   "hero": {
-    "wordmark": "TIDED  \u00b7  tided.io",
-    "eyebrow": "PUBLIC PREVIEW SITE  \u00b7  GITHUB PAGES",
+    "wordmark": "TIDED  ·  tided.io",
+    "eyebrow": "PUBLIC PREVIEW SITE  ·  GITHUB PAGES",
     "mark": {
       "svg_file": "../hammerhead-animated.svg",
       "preserve_colors": true,
@@ -36,7 +54,7 @@
       "Static HTML landing page and /bot opt-out notice for TIDED.",
       "Zero build step: review on a branch, merge to main to publish."
     ],
-    "alt": "TIDED \u2014 tided.io public preview site",
+    "alt": "TIDED — tided.io public preview site",
     "chips": [
       {
         "label": "Static HTML",
@@ -66,7 +84,7 @@
         "title": "PAGES",
         "sub": "tided.io"
       },
-      "status": "mode: preview  \u00b7  build deps: 0",
+      "status": "mode: preview  ·  build deps: 0",
       "status_accent": "amber",
       "status_pulse": true
     }
@@ -104,7 +122,7 @@
         "Open-core keeper overview, interactive workflow,",
         "and static product preview for https://tided.io."
       ],
-      "footer": "STATIC  \u00b7  IBM Plex + plum & heat tokens"
+      "footer": "STATIC  ·  IBM Plex + plum & heat tokens"
     },
     {
       "slug": "bot",
@@ -116,9 +134,52 @@
         "User-Agent explanation and clear robots.txt",
         "opt-out instructions at tided.io/bot."
       ],
-      "footer": "ROUTE  \u00b7  https://tided.io/bot"
+      "footer": "ROUTE  ·  https://tided.io/bot"
     }
   ],
+  "blocks": {
+    "preview-notice": {
+      "type": "callout",
+      "variant": "rule",
+      "kind": "note",
+      "title": "In-development product preview — downloads and paid plans are not live yet",
+      "lines": "Reflects the open-core keeper and modular fetch-worker boundary alongside planned commercial desktop workbench, deep spider, and enterprise witnessing tiers.",
+      "cta": "VISIT TIDED.IO ↗",
+      "url": "https://tided.io"
+    },
+    "routes-spec": {
+      "type": "table",
+      "variant": "spec",
+      "caption": "TABLE 1 — PUBLISHED STATIC ROUTES & ASSETS SERVED BY GITHUB PAGES",
+      "columns": [
+        { "label": "Path", "style": "mono" },
+        { "label": "Purpose", "style": "sans" },
+        { "label": "Target", "align": "right", "style": "status" }
+      ],
+      "rows": [
+        [
+          { "text": "index.html", "sub": "Landing page" },
+          "Zero-build static preview with native dark & light theme tokens",
+          { "text": "tided.io/", "accent": "cyan", "badge": true }
+        ],
+        [
+          { "text": "bot/index.html", "sub": "Crawler policy" },
+          "User-agent: TIDED documentation and robots.txt opt-out rules",
+          { "text": "tided.io/bot", "accent": "teal", "badge": true }
+        ],
+        [
+          { "text": "brand/", "sub": "Identity kit" },
+          "Hammerhead mark (SVG, 1024px PNG, favicon) and Markframe SVGs",
+          { "text": "SELF-HOSTED", "accent": "violet", "badge": true }
+        ],
+        [
+          { "text": "CNAME", "sub": "Custom domain" },
+          "Pins GitHub Pages HTTPS certificate to tided.io",
+          { "text": "HTTPS ONLY", "accent": "blue", "badge": true }
+        ]
+      ]
+    }
+  },
   "attribution": false,
   "divider": true
 }
