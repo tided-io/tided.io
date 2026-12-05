@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f0f1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a0d1c" media="(prefers-color-scheme: dark)">
+<title>TIDED Bot — User-Agent and Opt-Out</title>
+<meta name="description" content="What TIDED/0.1 (+https://tided.io/bot) is, how it respects robots.txt and per-host pacing, and how site operators can opt out.">
+<link rel="icon" href="../brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="../brand/hammerhead.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/hammerhead-1024.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --plum:#241226; --plum-text:#cdbfd0;
+  --ink:#1b1523; --muted:#6a6572; --muted-2:#514b59;
+  --ground:#ffffff; --surface:#f0f1f4; --line:#e3e4e8; --accent:#4a2150;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --ink:#efe9f2; --muted:#a79fae; --muted-2:#c3bbc9;
+  --ground:#140e17; --surface:#1f1623; --line:#2d2232; --accent:#d4a8dc;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:var(--accent)}
+header{border-bottom:1px solid var(--line);padding:18px 0}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--mono);font-weight:700}
+main{padding:48px 0 72px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:10px 0 18px;font-size:clamp(28px,4vw,42px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
+h2{margin:34px 0 12px;font-size:21px;font-weight:500;letter-spacing:-.01em}
+p{margin:0 0 14px;color:var(--muted-2)}
+ul{margin:0 0 16px;padding-left:22px;color:var(--muted-2)}
+li{margin-bottom:8px}
+code{font-family:var(--mono);font-size:0.9em;background:var(--surface);padding:2px 6px;border-radius:4px;color:var(--ink)}
+pre{margin:14px 0 18px;padding:16px 18px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-family:var(--mono);font-size:14px;overflow-x:auto;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="mark" href="../">TIDED</a>
+    <a href="../">Back to tided.io</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <span class="eyebrow">User-Agent &amp; Politeness</span>
+    <h1>TIDED/0.1 (+https://tided.io/bot)</h1>
+    <p>Requests carrying the user agent <code>TIDED/0.1 (+https://tided.io/bot)</code> come from an individual user's local <strong>TIDED</strong> daemon refreshing a URL that the user explicitly declared in their own <code>tided.toml</code> manifest.</p>
+    <p>TIDED is not an internet-wide search crawler and does not harvest sites to train foundation models. Each instance runs on the operator's own machine, checks only declared sources on a schedule, and stores changes locally.</p>
+
+    <h2>Politeness defaults</h2>
+    <ul>
+      <li><strong><code>robots.txt</code> is fetched and honoured per origin</strong> before retrieving pages, including longest-match <code>Allow</code> / <code>Disallow</code> precedence and <code>Crawl-delay</code> directives.</li>
+      <li><strong>Per-origin pacing and concurrency limits</strong> default to 1 concurrent request and a minimum 250&nbsp;ms interval between requests to the same host (raised automatically when <code>Crawl-delay</code> asks for more).</li>
+      <li><strong>Bounded fetches:</strong> responses above the manifest's <code>bytes_per_fetch</code> ceiling are rejected rather than downloaded unboundedly.</li>
+    </ul>
+
+    <h2>How to opt out or slow down TIDED</h2>
+    <p>TIDED matches rules for user-agent token <code>TIDED</code> (case-insensitive) and falls back to <code>*</code>. To disallow TIDED from your site or a path prefix, add to your <code>robots.txt</code>:</p>
+<pre>User-agent: TIDED
+Disallow: /</pre>
+    <p>To allow fetching at a slower cadence, specify a <code>Crawl-delay</code> in seconds (values above 60 seconds cause TIDED to fail closed and skip the origin rather than sleeping):</p>
+<pre>User-agent: TIDED
+Crawl-delay: 10</pre>
+
+    <h2>Questions or abuse reports</h2>
+    <p>Because TIDED runs locally on each user's machine, requests originate from the operator's own network rather than a central TIDED fleet. The core repository is currently in private pre-launch development; to report misbehaving traffic or ask a question publicly, open an issue on <a href="https://github.com/tided-io/tided.io/issues">tided-io/tided.io</a> or contact maintainer <a href="https://github.com/veronaimars">@veronaimars</a> on GitHub.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>TIDED — your sources, kept current, on your machine</span>
+    <a href="../">tided.io</a>
+  </div>
+</footer>
+</body>
+</html>

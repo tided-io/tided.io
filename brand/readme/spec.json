@@ -1,0 +1,124 @@
+{
+  "palette": "spectral-navy",
+  "palette_overrides": {
+    "bg": "#140e17",
+    "card": "#1f1623",
+    "subcard": "#241226",
+    "chip": "#2b1630",
+    "border": "#36253c",
+    "border_light": "#4f2c56",
+    "fg": "#efe9f2",
+    "muted": "#c3bbc9",
+    "dim": "#a79fae",
+    "cyan": "#f28a4a",
+    "blue": "#c084c8",
+    "violet": "#a46aa8",
+    "teal": "#7fcf8e",
+    "amber": "#e0b24a",
+    "coral": "#e86f5c"
+  },
+  "hero": {
+    "wordmark": "TIDED  \u00b7  tided.io",
+    "eyebrow": "PUBLIC PREVIEW SITE  \u00b7  GITHUB PAGES",
+    "mark": {
+      "svg_file": "../hammerhead-animated.svg",
+      "preserve_colors": true,
+      "full_bleed": true,
+      "tile_from": "#75446f",
+      "tile_to": "#351333",
+      "tile_border": "#8d5d88"
+    },
+    "headline": [
+      "Your knowledge engine.",
+      "On your machine."
+    ],
+    "subtitle": [
+      "Static HTML landing page and /bot opt-out notice for TIDED.",
+      "Zero build step: review on a branch, merge to main to publish."
+    ],
+    "alt": "TIDED \u2014 tided.io public preview site",
+    "chips": [
+      {
+        "label": "Static HTML",
+        "accent": "cyan"
+      },
+      {
+        "label": "Light & Dark",
+        "accent": "blue"
+      },
+      {
+        "label": "Zero Build Step",
+        "accent": "teal"
+      }
+    ],
+    "schematic": {
+      "title": "PUBLISH PIPELINE",
+      "left": {
+        "title": "HTML",
+        "sub": "index + /bot"
+      },
+      "center": {
+        "title": "BRANCH",
+        "sub1": "review",
+        "sub2": "merge"
+      },
+      "right": {
+        "title": "PAGES",
+        "sub": "tided.io"
+      },
+      "status": "mode: preview  \u00b7  build deps: 0",
+      "status_accent": "amber",
+      "status_pulse": true
+    }
+  },
+  "nav": [
+    {
+      "label": "Live Site",
+      "url": "https://tided.io",
+      "accent": "cyan"
+    },
+    {
+      "label": "Bot Notice",
+      "url": "https://tided.io/bot",
+      "accent": "teal"
+    },
+    {
+      "label": "Brand Assets",
+      "url": "./brand",
+      "accent": "violet"
+    },
+    {
+      "label": "GitHub Org",
+      "url": "https://github.com/tided-io",
+      "accent": "amber"
+    }
+  ],
+  "cards": [
+    {
+      "slug": "landing",
+      "eyebrow": "PRODUCT PREVIEW",
+      "title": "index.html",
+      "url": "./index.html",
+      "accent": "cyan",
+      "lines": [
+        "Open-core keeper overview, interactive workflow,",
+        "and static product preview for https://tided.io."
+      ],
+      "footer": "STATIC  \u00b7  IBM Plex + plum & heat tokens"
+    },
+    {
+      "slug": "bot",
+      "eyebrow": "CRAWL ETIQUETTE",
+      "title": "bot/index.html",
+      "url": "./bot/index.html",
+      "accent": "teal",
+      "lines": [
+        "User-Agent explanation and clear robots.txt",
+        "opt-out instructions at tided.io/bot."
+      ],
+      "footer": "ROUTE  \u00b7  https://tided.io/bot"
+    }
+  ],
+  "attribution": false,
+  "divider": true
+}
