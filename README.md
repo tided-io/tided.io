@@ -32,8 +32,23 @@ current and serving exact, bounded reads over MCP.
 Static HTML, served by GitHub Pages at https://tided.io. No build step: edit `index.html`, review
 on a branch, and merge to `main`.
 
+<!-- markframe:block:sec-routes:start -->
+<a id="published-routes"></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/section-sec-routes.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/section-sec-routes-light.svg"/><img src="./brand/readme/section-sec-routes.svg" width="100%" alt="01 -- Published Routes &amp; Assets"/></picture>
+</p>
+<!-- markframe:block:sec-routes:end -->
+
 <!-- markframe:block:routes-spec:start -->
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/table-routes-spec.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/table-routes-spec-light.svg"/><img src="./brand/readme/table-routes-spec.svg" width="100%" alt="TABLE 1 — PUBLISHED STATIC ROUTES &amp; ASSETS SERVED BY GITHUB PAGES"/></picture>
 </p>
 <!-- markframe:block:routes-spec:end -->
+
+---
+
+<div align="center">
+
+<sub>Visual modules rendered with [markframe](https://github.com/grassclaw/markframe)</sub>
+
+</div>

@@ -21,7 +21,7 @@
     <text x="14.0" y="197" text-anchor="start" fill="#a79fae" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Identity kit</text>
     <text x="185.0" y="188" text-anchor="start" fill="#efe9f2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400">Hammerhead mark (SVG, 1024px PNG, favicon) and Markframe SVGs</text>
     <rect x="712.5" y="173.5" width="93" height="21" rx="10.5" fill="#241226" stroke="#36253c"/>
-    <text x="759.0" y="188" text-anchor="middle" fill="#a46aa8" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">SELF-HOSTED</text>
+    <text x="759.0" y="188" text-anchor="middle" fill="#b87fbc" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">SELF-HOSTED</text>
     <line x1="0" y1="212.5" x2="820" y2="212.5" stroke="#36253c" stroke-opacity="0.55" stroke-width="1"/>
     <text x="14.0" y="236" text-anchor="start" fill="#efe9f2" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">CNAME</text>
     <text x="14.0" y="255" text-anchor="start" fill="#a79fae" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5">Custom domain</text>
