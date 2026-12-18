@@ -62,6 +62,11 @@
       "accent": "cyan"
     },
     {
+      "label": "Visual Map",
+      "url": "https://tided.io/map",
+      "accent": "blue"
+    },
+    {
       "label": "Bot Notice",
       "url": "https://tided.io/bot",
       "accent": "teal"
@@ -138,6 +143,11 @@
           { "text": "index.html", "sub": "Landing page" },
           "Zero-build static preview with native dark & light theme tokens",
           { "text": "tided.io/", "accent": "cyan", "badge": true }
+        ],
+        [
+          { "text": "map/index.html", "sub": "Discovery canvas" },
+          "Interactive draggable node-and-wire map across all 4 discovery flows",
+          { "text": "tided.io/map", "accent": "blue", "badge": true }
         ],
         [
           { "text": "bot/index.html", "sub": "Crawler policy" },

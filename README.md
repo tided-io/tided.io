@@ -5,6 +5,7 @@
 
 <p align="center">
   <a href="https://tided.io"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-live-site.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-live-site-light.svg"/><img src="./brand/readme/nav-live-site.svg" alt="Live Site"/></picture></a>&nbsp;
+  <a href="https://tided.io/map"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-visual-map.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-visual-map-light.svg"/><img src="./brand/readme/nav-visual-map.svg" alt="Visual Map"/></picture></a>&nbsp;
   <a href="https://tided.io/bot"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-bot-notice.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-bot-notice-light.svg"/><img src="./brand/readme/nav-bot-notice.svg" alt="Bot Notice"/></picture></a>&nbsp;
   <a href="./brand"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-brand-assets.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-brand-assets-light.svg"/><img src="./brand/readme/nav-brand-assets.svg" alt="Brand Assets"/></picture></a>&nbsp;
   <a href="https://github.com/tided-io"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-github-org.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-github-org-light.svg"/><img src="./brand/readme/nav-github-org.svg" alt="GitHub Org"/></picture></a>
