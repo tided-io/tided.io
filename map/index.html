@@ -370,7 +370,8 @@
     <button class="btn" id="btnSeams">Plug-in Seams</button>
     <button class="btn heat" id="btnRun">▶ Animate Flow</button>
 
-    <a class="btn" href="https://github.com/tided-io/tided" style="text-decoration:none">GitHub ↗</a>
+    <a class="btn nav-ext" href="../open-source/" style="text-decoration:none">Open Source</a>
+    <a class="btn nav-ext" href="https://github.com/tided-io/tided" style="text-decoration:none">GitHub ↗</a>
     <div class="seg" id="moodBtns">
       <button class="active" data-mood="plum">Plum</button>
       <button data-mood="seaglass">Sea Glass</button>
@@ -412,7 +413,7 @@ const NODES = [
     id: 'search', x: 42, y: 120,
     kicker: 'BYOK SEARCH', pill: 'PLUG-IN', pillCls: 'pill-plug', seam: true,
     title: 'Seed Search',
-    chips: [['Brave · Google · SearXNG', 'hot'], ['tided-search-<slug>', ''], ['0 snippets · SSRF safe', 'ok']],
+    chips: [['Brave · Google · SearXNG', 'hot'], ['tided-search-&lt;slug&gt;', ''], ['0 snippets · SSRF safe', 'ok']],
     inPort: false, outPort: true,
     note: 'tided.search/v1 · API keys stay strictly here and never enter discover-worker'
   },
@@ -438,7 +439,7 @@ const NODES = [
     id: 'driver', x: 318, y: 345,
     kicker: 'EXTERNAL DRIVER', pill: 'PLUG-IN', pillCls: 'pill-plug', seam: true,
     title: 'Browser / Rust CDP',
-    chips: [['tided-driver-<slug>', 'hot'], ['OxiBrowser · Lightpanda', ''], ['Chrome · Playwright', '']],
+    chips: [['tided-driver-&lt;slug&gt;', 'hot'], ['OxiBrowser · Lightpanda', ''], ['Chrome · Playwright', '']],
     inPort: true, outPort: true,
     note: 'Optional drop-in headless engine speaking discover-worker JSON'
   },
@@ -464,7 +465,7 @@ const NODES = [
     id: 'dig', x: 598, y: 410,
     kicker: 'MODE 3', pill: 'DIG', pillCls: 'pill-open', seam: false,
     title: 'Bounded Deep Dig',
-    chips: [['rel="next" · <main>', 'ok'], ['245 ZIP/PDF leads', 'hot'], ['max-depth · max-pages', '']],
+    chips: [['rel="next" · &lt;main&gt;', 'ok'], ['245 ZIP/PDF leads', 'hot'], ['max-depth · max-pages', '']],
     inPort: true, outPort: true,
     note: 'Skips <nav> chrome & /private/; catalogs files without downloading binaries'
   },
@@ -763,6 +764,9 @@ window.addEventListener('resize', () => {
   renderNodes();
 });
 
+if (window.self !== window.top) {
+  document.querySelectorAll('.nav-ext').forEach(el => { el.style.display = 'none'; });
+}
 scaleLayout();
 renderNodes();
 renderHUD();

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f0f1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a0d1c" media="(prefers-color-scheme: dark)">
+<title>TIDED Open Source — Discovery engine, local keeper &amp; MCP</title>
+<meta name="description" content="Apache-2.0 open-core discovery engine, isolated keeper daemon, read-only stdio MCP server, portable Agent Skill, and stateless Graphula policy gate.">
+<link rel="icon" href="../brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="../brand/hammerhead.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/hammerhead-1024.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --plum:#241226; --plum-2:#4a2150; --plum-text:#cdbfd0;
+  --ink:#1b1523; --muted:#6a6572; --muted-2:#514b59;
+  --ground:#ffffff; --surface:#f0f1f4; --line:#e3e4e8; --line-2:#c4c6cc;
+  --heat:#d9480f; --heat-press:#b93c0a; --heat-tint:#fde8dc; --heat-tint-line:#f2b79a; --heat-on-dark:#f28a4a;
+  --accent:#4a2150; --accent-press:#351333; --accent-ink:#ffffff; --accent-ring:rgba(74,33,80,.18);
+  --bar:rgba(255,255,255,.92); --bar-ink:#1b1523; --bar-muted:#6a6572; --bar-hover:rgba(27,21,35,.06); --bar-line:#e3e4e8;
+  --strip:#f0f1f4; --strip-ink:#514b59; --strip-sep:rgba(27,21,35,.14); --sheet:#ffffff;
+  --bar-btn:#4a2150; --bar-btn-ink:#ffffff; --bar-btn-hover:#351333;
+  --fresh:#2f6b3a; --fresh-tint:#e3f1e6; --fresh-text:#1f5a2c;
+  --grid:rgba(27,21,35,.045);
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --ink:#efe9f2; --muted:#a79fae; --muted-2:#c3bbc9;
+  --ground:#140e17; --surface:#1f1623; --line:#2d2232; --line-2:#3f3146;
+  --heat:#f28a4a; --heat-press:#f7a26c; --heat-tint:#3a1d12; --heat-tint-line:#6b3419;
+  --accent:#7b4a80; --accent-press:#8f5a94; --accent-ink:#ffffff; --accent-ring:rgba(164,106,168,.28);
+  --bar:rgba(36,18,38,.92); --bar-ink:#ffffff; --bar-muted:#cdbfd0; --bar-hover:rgba(255,255,255,.07); --bar-line:rgba(255,255,255,.1);
+  --strip:#1a0d1c; --strip-ink:#cdbfd0; --strip-sep:rgba(255,255,255,.18); --sheet:#241226;
+  --bar-btn:#f1e8f3; --bar-btn-ink:#241226; --bar-btn-hover:#ffffff;
+  --fresh:#7fcf8e; --fresh-tint:#15301b; --fresh-text:#a9e2b3;
+  --grid:rgba(239,233,242,.05);
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --ink:#efe9f2; --muted:#a79fae; --muted-2:#c3bbc9;
+  --ground:#140e17; --surface:#1f1623; --line:#2d2232; --line-2:#3f3146;
+  --heat:#f28a4a; --heat-press:#f7a26c; --heat-tint:#3a1d12; --heat-tint-line:#6b3419;
+  --accent:#7b4a80; --accent-press:#8f5a94; --accent-ink:#ffffff; --accent-ring:rgba(164,106,168,.28);
+  --bar:rgba(36,18,38,.92); --bar-ink:#ffffff; --bar-muted:#cdbfd0; --bar-hover:rgba(255,255,255,.07); --bar-line:rgba(255,255,255,.1);
+  --strip:#1a0d1c; --strip-ink:#cdbfd0; --strip-sep:rgba(255,255,255,.18); --sheet:#241226;
+  --bar-btn:#f1e8f3; --bar-btn-ink:#241226; --bar-btn-hover:#ffffff;
+  --fresh:#7fcf8e; --fresh-tint:#15301b; --fresh-text:#a9e2b3;
+  --grid:rgba(239,233,242,.05);
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.8vw,52px);font-weight:300;line-height:1.08}
+h2{font-size:clamp(24px,3vw,34px);font-weight:300;line-height:1.15}
+h3{font-size:18px;font-weight:500}
+p{margin:0}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-press)}
+.btn.quiet{background:transparent;color:var(--ink);border:1px solid var(--line-2);font-weight:500}
+.btn.quiet:hover{background:var(--surface)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-family:var(--mono);font-size:12px;font-weight:500;white-space:nowrap}
+.pill.fresh{background:var(--fresh-tint);color:var(--fresh-text)}
+.pill.heat{background:var(--heat-tint);color:var(--heat-press);border:1px solid var(--heat-tint-line)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--fresh);flex:none}
+
+/* chrome */
+.band{background:var(--plum);color:#fff}
+.strip{background:var(--strip);color:var(--strip-ink);font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.strip .wrap{display:flex;align-items:center;gap:16px;min-height:34px;flex-wrap:wrap}
+.strip a{text-decoration:none}
+.strip a:hover{color:var(--bar-ink)}
+.strip .sep{width:1px;height:12px;background:var(--strip-sep)}
+.strip .right{margin-left:auto;display:flex;gap:16px;align-items:center}
+
+.site{position:sticky;top:0;z-index:20;background:var(--bar);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:var(--bar-ink)}
+.site::after{content:"";display:block;height:1px;background:var(--bar-line)}
+:root[data-theme="dark"] .site::after{background:linear-gradient(90deg,var(--heat-on-dark) 0,rgba(242,138,74,.35) 28%,rgba(255,255,255,.08) 60%,transparent 100%)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .site::after{background:linear-gradient(90deg,var(--heat-on-dark) 0,rgba(242,138,74,.35) 28%,rgba(255,255,255,.08) 60%,transparent 100%)} }
+.nav{display:flex;align-items:center;gap:8px;min-height:66px}
+.mark{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--bar-ink);margin-right:16px}
+.mark .tile{width:36px;height:40px;border-radius:9px;background:linear-gradient(160deg,var(--plum-2),#2d1631);display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.mark .word{font-family:var(--mono);font-weight:700;font-size:19px;letter-spacing:-.03em;line-height:1}
+.mark .tag{display:block;font-family:var(--sans);font-size:11px;color:var(--bar-muted);font-weight:400;margin-top:3px}
+.menu{display:flex;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
+.menu a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:8px;color:var(--bar-ink);font-size:15px;text-decoration:none;white-space:nowrap}
+.menu a:hover,.menu a.cur{background:var(--bar-hover)}
+.menu a.cur{font-weight:600}
+.tools{margin-left:auto;display:flex;align-items:center;gap:6px}
+.ibtn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 11px;border-radius:8px;color:var(--bar-ink);text-decoration:none;font-size:14px;border:0;background:transparent;font:inherit;cursor:pointer}
+.ibtn:hover{background:var(--bar-hover)}
+.ibtn .n{font-family:var(--mono);font-size:12px;color:var(--bar-muted)}
+.tools .btn{min-height:38px;padding:0 16px;margin-left:6px;background:var(--bar-btn);color:var(--bar-btn-ink)}
+.tools .btn:hover{background:var(--bar-btn-hover)}
+
+/* hero */
+.hero{padding-block:52px 42px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:46px 46px}
+.hero-inner{display:flex;flex-direction:column;gap:20px;max-width:780px}
+.hero .lede{font-size:19px;color:var(--muted-2);max-width:62ch}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+
+/* interactive map showcase */
+section{padding-block:58px}
+section.alt{background:var(--surface)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head .l{display:flex;flex-direction:column;gap:8px;max-width:680px}
+.sec-head p{color:var(--muted-2);font-size:17px}
+.canvas-shell{border-radius:16px;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 18px 50px rgba(20,10,28,.24);background:#0e0914}
+.canvas-frame{display:block;width:100%;height:690px;border:0;background:#0e0914}
+
+/* cards & code */
+.grid-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{padding:24px;border-radius:14px;border:1px solid var(--line);background:var(--ground);display:flex;flex-direction:column;gap:10px}
+.card .k{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--heat);font-weight:500}
+.card p{color:var(--muted-2);font-size:15.5px}
+.card code{font-family:var(--mono);font-size:13.5px;padding:1px 6px;border-radius:6px;background:var(--surface)}
+
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+pre{margin:0;background:var(--plum);color:#efe9f2;border-radius:12px;padding:18px 20px;font-family:var(--mono);font-size:13px;line-height:1.65;overflow-x:auto;border:1px solid rgba(255,255,255,.08)}
+pre .c{color:var(--plum-text)} pre .h{color:var(--heat-on-dark)} pre .g{color:#7fcf8e}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--ground);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface)}
+tr:last-child td{border-bottom:0}
+tr.hi td{background:var(--fresh-tint);color:var(--fresh-text);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+
+.note{padding:20px 24px;border-radius:14px;border:1px solid var(--line-2);background:var(--ground);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.note p{color:var(--muted-2);font-size:15.5px;max-width:72ch}
+
+footer{padding-block:28px 40px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--plum-text)}
+footer .right{margin-left:auto;display:flex;gap:18px}
+footer a{text-decoration:none}
+
+@media (max-width:860px){
+  .menu,.tools .ibtn,.mark .tag,.strip .right{display:none}
+  .grid-4,.two{grid-template-columns:1fr}
+  .canvas-frame{height:520px}
+}
+</style>
+<script>
+(function(){
+  var root=document.documentElement, key='tided-theme';
+  try{var v=localStorage.getItem(key); if(v==='light'||v==='dark') root.setAttribute('data-theme',v);}catch(e){}
+  function label(){ var l=document.getElementById('theme-label'); if(l) l.textContent=root.getAttribute('data-theme')||'system'; }
+  document.addEventListener('DOMContentLoaded',function(){
+    label();
+    var b=document.getElementById('theme'); if(!b) return;
+    b.addEventListener('click',function(){
+      var cur=root.getAttribute('data-theme'), next=cur==='dark'?'light':cur==='light'?null:'dark';
+      if(next) root.setAttribute('data-theme',next); else root.removeAttribute('data-theme');
+      try{ next?localStorage.setItem(key,next):localStorage.removeItem(key);}catch(e){}
+      label();
+    });
+  });
+})();
+</script>
+</head>
+<body>
+<header>
+  <div class="strip">
+    <div class="wrap">
+      <span>TIDED Open Source · Apache-2.0</span>
+      <span class="sep"></span>
+      <span>one static Go binary · zero cloud account</span>
+      <div class="right">
+        <a href="../">home</a>
+        <a href="#visual-map">visual map</a>
+        <a href="#quickstart">quick start</a>
+        <a href="https://github.com/tided-io/tided">github</a>
+      </div>
+    </div>
+  </div>
+  <div class="site">
+    <div class="wrap nav">
+      <a class="mark" href="../" aria-label="TIDED home">
+        <span class="tile"><svg width="22" height="30" viewBox="-24.4 -33.5 454.7 626.1" role="img" aria-label="hammerhead mark"><path fill="#ffffff" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z M 200 325 L 203 325 L 206 328 L 206 331 L 202 334 L 197 330 Z M 200 287 L 205 288 L 210 294 L 209 300 L 202 305 L 196 303 L 193 299 L 194 291 Z M 199 241 L 205 242 L 211 249 L 211 256 L 205 262 L 198 262 L 194 260 L 190 253 L 192 246 Z M 194 201 L 202 199 L 211 204 L 213 208 L 213 214 L 207 222 L 197 223 L 190 217 L 189 208 Z M 197 155 L 205 155 L 209 157 L 214 165 L 213 173 L 209 178 L 205 180 L 197 180 L 192 177 L 189 172 L 189 163 Z"/></svg></span>
+        <span><span class="word">TIDED</span><span class="tag">open-source discovery &amp; keeper</span></span>
+      </a>
+      <ul class="menu" aria-label="Site">
+        <li><a href="../">Overview</a></li>
+        <li><a class="cur" href="./">Open Source</a></li>
+        <li><a href="../map/">Visual Map</a></li>
+        <li><a href="../#pricing">Plans</a></li>
+        <li><a href="../bot/">Bot Notice</a></li>
+      </ul>
+      <div class="tools">
+        <button class="ibtn" id="theme" type="button" aria-label="colour theme">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg>
+          <span class="n" id="theme-label">system</span>
+        </button>
+        <a class="btn" href="https://github.com/tided-io/tided">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="badges">
+        <span class="pill fresh"><span class="dot"></span>Live &amp; Public · Apache-2.0</span>
+        <span class="pill heat">Single Static Go Binary · CGO_ENABLED=0</span>
+      </div>
+      <h1>TIDED Open Source.<br>Discover. Self-heal. Stay grounded.</h1>
+      <p class="lede">Start from a topic, a JS portal URL, or a broken 404 link. TIDED discovers the lowest-noise authoritative feed underneath, tracks real changes with hop-0 conditional GETs, and serves bounded, stamped reads to Claude Code, Codex, Antigravity, and local Hugging Face models.</p>
+      <div class="ctas">
+        <a class="btn" href="https://github.com/tided-io/tided">View tided-io/tided on GitHub ↗</a>
+        <a class="btn quiet" href="#visual-map">Interactive Visual Map</a>
+        <a class="btn quiet" href="#quickstart">Quick Start</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visual-map" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="l">
+        <span class="eyebrow">interactive architecture · live animation</span>
+        <h2>Watch data move across every open seam.</h2>
+        <p>Drag nodes, switch between all four live-verified discovery flows, highlight plug-in seams, or copy the exact CLI command directly from the status strip.</p>
+      </div>
+      <a class="btn quiet" href="../map/">Open Full-Screen Canvas ↗</a>
+    </div>
+    <div class="canvas-shell">
+      <iframe class="canvas-frame" src="../map/" title="TIDED Discovery Engine interactive visual map" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="l">
+        <span class="eyebrow">what is open forever</span>
+        <h2>Complete locally — zero accounts, zero capability gates.</h2>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <span class="k">01 · Composable Discovery</span>
+        <h3>Topic search, thin-SPA radar, 404 recovery &amp; dig</h3>
+        <p>Start from BYOK seed search (<code>brave</code>, <code>google</code>, <code>searxng</code>, or external <code>tided-search-&lt;slug&gt;</code>) or any URL. Crack blank JS portals to official RSS and sitemaps (<code>-mode surface</code>), recover 404 moves (<code>-mode relocate</code>), or dig bounded links and ZIP/PDF leads (<code>-mode dig</code>).</p>
+      </div>
+      <div class="card">
+        <span class="k">02 · Agent-Driven or Graphula Escalation</span>
+        <h3>Atomic single-URL probe + deterministic policy gates</h3>
+        <p>Run <code>tided discover -mode probe -features</code> to get one null-honest JSONL row with classified <code>robots.txt</code> WAF diagnostics, then let your agent pick the next move or pipe straight into <code>tided gate -input -</code> with a 3-valued Graphula graph.</p>
+      </div>
+      <div class="card">
+        <span class="k">03 · Isolated Pluggable Core</span>
+        <h3>Stripped-env subprocesses &amp; Rust/CDP driver seam</h3>
+        <p>Fetchers and external drivers run inside stripped-environment subprocesses without access to <code>$TIDED_HOME</code> or search keys. Snap Chrome, Playwright, or lightweight Rust/Zig CDP browsers into <code>tided-driver-&lt;slug&gt;</code> whenever plain HTTP isn't enough.</p>
+      </div>
+      <div class="card">
+        <span class="k">04 · One Truth Plane Across Every Agent</span>
+        <h3>Portable SKILL.md + read-only stdio MCP</h3>
+        <p>Attach the included <code>skills/tided-discover/SKILL.md</code> to Claude Code, Codex, or Antigravity — or connect any local OpenAI-compatible Hugging Face / Ollama / vLLM server via <code>tided mcp</code>. Every read carries <code>sha256</code>, <code>source</code>, and <code>fresh_as_of</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quickstart" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="l">
+        <span class="eyebrow">build &amp; run · live-verified</span>
+        <h2>From clone to live discovery in four commands.</h2>
+      </div>
+      <a class="btn quiet" href="https://github.com/tided-io/tided/blob/main/docs/user/local-models-and-agents.md">Agents &amp; Local HF Guide ↗</a>
+    </div>
+    <div class="two">
+      <pre><span class="c"># 1. Build static Go binary (macOS, Linux, Windows)</span>
+<span class="c">$</span> git clone https://github.com/tided-io/tided.git &amp;&amp; cd tided
+<span class="c">$</span> CGO_ENABLED=0 go build -o ./tided ./cmd/tided
+
+<span class="c"># 2. Crack a thin JS portal down to its official RSS feed</span>
+<span class="c">$</span> ./tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE
+<span class="g">✓ thin_spa_shell -&gt; https://www.govinfo.gov/rss/uscode.xml (shape = "feed", 304)</span>
+
+<span class="c"># 3. Self-heal a broken 404 link without silently mutating disk</span>
+<span class="c">$</span> ./tided discover -mode relocate https://uscode.house.gov/download/download.shtml
+<span class="g">✓ 404 recovered -&gt; https://uscode.house.gov/download.html (#1 score 79)</span>
+
+<span class="c"># 4. Pipe atomic probe into a Graphula escalation graph</span>
+<span class="c">$</span> ./tided discover -mode probe -features https://uscode.house.gov/download/download.shtml \
+    | ./tided gate -input - -graph examples/policy-gate/discovery-escalation.graphula.json -output action
+<span class="h">✓ action: "run_relocate" (defaulted_records: 0)</span>
+
+<span class="c"># 5. Lock in permanent 304 syncing and serve read-only MCP</span>
+<span class="c">$</span> ./tided sync -once &amp;&amp; ./tided mcp</pre>
+
+      <div>
+        <table aria-label="Stale memory versus TIDED bounded reads">
+          <thead>
+            <tr>
+              <th>Arm (Qwen3-30B-A3B CPU)</th>
+              <th class="num">Correct</th>
+              <th class="num">Stale</th>
+              <th class="num">Avg Tok</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Weights alone</td><td class="num">0/24</td><td class="num">2/24</td><td class="num">115</td></tr>
+            <tr><td>Stale note in context</td><td class="num">0/24</td><td class="num">21/24</td><td class="num">159</td></tr>
+            <tr><td>Stale note + raw fetch</td><td class="num">11/24</td><td class="num">7/24</td><td class="num">2,557</td></tr>
+            <tr><td>Raw fetch_url only</td><td class="num">18/24</td><td class="num">0/24</td><td class="num">5,334</td></tr>
+            <tr class="hi"><td>TIDED bounded MCP</td><td class="num">21/24</td><td class="num">0/24</td><td class="num">1,932</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:12px;font-size:14px;color:var(--muted-2)">Reproducible zero-dependency proof harness included in <a href="https://github.com/tided-io/tided/blob/main/docs/user/grounded-small-models.md" style="text-decoration:underline"><code>docs/user/grounded-small-models.md</code></a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="note">
+      <div>
+        <span class="eyebrow">polite crawling &amp; open boundary</span>
+        <h3 style="margin-top:6px">Honors robots.txt by default. Commercial tiers build cleanly on top.</h3>
+        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>, checks <code>robots.txt</code>, and relies on hop-0 conditional <code>304</code> GETs. Every capability compiled into <code>tided-io/tided</code> runs locally under Apache-2.0 with zero metering; planned commercial workbench, deep spider, and enterprise tiers stay cleanly separate.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="https://github.com/tided-io/tided">Star / Fork on GitHub ↗</a>
+        <a class="btn quiet" href="../bot/">Bot Notice</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <svg width="18" height="25" viewBox="-24.4 -33.5 454.7 626.1" aria-hidden="true"><path fill="#cdbfd0" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z M 200 325 L 203 325 L 206 328 L 206 331 L 202 334 L 197 330 Z M 200 287 L 205 288 L 210 294 L 209 300 L 202 305 L 196 303 L 193 299 L 194 291 Z M 199 241 L 205 242 L 211 249 L 211 256 L 205 262 L 198 262 L 194 260 L 190 253 L 192 246 Z M 194 201 L 202 199 L 211 204 L 213 208 L 213 214 L 207 222 L 197 223 L 190 217 L 189 208 Z M 197 155 L 205 155 L 209 157 L 214 165 L 213 173 L 209 178 L 205 180 L 197 180 L 192 177 L 189 172 L 189 163 Z"/></svg>
+    <span class="mono" style="color:#fff;font-weight:700">TIDED</span>
+    <span>open-core discovery &amp; local keeper · Apache-2.0</span>
+    <div class="right">
+      <a href="../">Overview</a>
+      <a href="../map/">Visual Map</a>
+      <a href="https://github.com/tided-io/tided">GitHub</a>
+      <a href="../bot/">Bot</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
