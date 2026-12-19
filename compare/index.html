@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TIDED — Open Source vs. Pro &amp; Enterprise Interactive Core</title>
+<link rel="icon" href="../brand/favicon.ico" sizes="32x32" />
+<link rel="icon" href="../brand/hammerhead.svg" type="image/svg+xml" />
+<meta name="description" content="Interactive Space-Ocean visualization comparing TIDED Open Source (Apache-2.0) with planned Pro & Premium and Enterprise tiers on the exact same modular core." />
+<style>
+  :root {
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "IBM Plex Mono", Consolas, monospace;
+    --bg: #0c0713;
+    --card: #160e20;
+    --card-2: #1f142c;
+    --border: #392649;
+    --text: #f3ecf8;
+    --muted: #a699b3;
+    --heat: #f28a4a;
+    --plum-hi: #dfa6eb;
+    --fresh: #7fcf8e;
+    --amber: #e6b85c;
+    --blue: #7ab8f5;
+  }
+  body[data-mood="porcelain"] {
+    --bg: #f3f1f6;
+    --card: #ffffff;
+    --card-2: #f6f4f9;
+    --border: #d8d1e0;
+    --text: #1c1424;
+    --muted: #5d5368;
+    --heat: #c9410a;
+    --plum-hi: #6c3474;
+    --fresh: #1f6a32;
+    --amber: #8f5c00;
+    --blue: #1e5aa8;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .shell { max-width: 1460px; margin: 0 auto; padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* Top Marketing Header + Hero Tier Switcher */
+  header {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; position: relative; overflow: hidden;
+  }
+  header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px;
+    background: linear-gradient(90deg, var(--fresh) 0%, var(--plum-hi) 42%, var(--heat) 78%, transparent 100%);
+    opacity: 0.7;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .jewel {
+    width: 40px; height: 40px; border-radius: 11px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(145deg, #75446f, #351333 78%);
+    box-shadow: inset 0 1px 1px rgba(234,208,235,0.55), inset 0 -2px 3px rgba(30,9,29,0.85), 0 4px 14px rgba(53,19,51,0.45);
+  }
+  .brand-h { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* The Star of the Show: Tier Switcher */
+  .tier-switch {
+    display: inline-flex; padding: 4px; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--border); gap: 4px;
+  }
+  .tier-btn {
+    cursor: pointer; border: 1px solid transparent; background: transparent; color: var(--muted);
+    font-family: var(--sans); font-size: 13px; font-weight: 600;
+    padding: 7px 15px; border-radius: 9px; display: inline-flex; align-items: center; gap: 7px;
+    transition: all 0.18s ease; white-space: nowrap;
+  }
+  .tier-btn:hover { color: var(--text); }
+  .tier-btn .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .tier-btn[data-tier="open"].active {
+    background: linear-gradient(145deg, rgba(47, 107, 58, 0.34), rgba(21, 48, 27, 0.72));
+    border-color: rgba(127, 207, 142, 0.65); color: #e9faed;
+    box-shadow: 0 4px 16px rgba(127, 207, 142, 0.22);
+  }
+  .tier-btn[data-tier="pro"].active {
+    background: linear-gradient(145deg, rgba(217, 72, 15, 0.36), rgba(92, 34, 16, 0.76));
+    border-color: rgba(242, 138, 74, 0.72); color: #fff2ea;
+    box-shadow: 0 4px 18px rgba(242, 138, 74, 0.26);
+  }
+  .tier-btn[data-tier="enterprise"].active {
+    background: linear-gradient(145deg, rgba(123, 74, 128, 0.45), rgba(53, 19, 51, 0.85));
+    border-color: rgba(223, 166, 235, 0.72); color: #fbf3ff;
+    box-shadow: 0 4px 18px rgba(223, 166, 235, 0.28);
+  }
+  body[data-mood="porcelain"] .tier-btn[data-tier="open"].active { background: #1f6a32; color: #fff; border-color: #1f6a32; }
+  body[data-mood="porcelain"] .tier-btn[data-tier="pro"].active { background: #c9410a; color: #fff; border-color: #c9410a; }
+  body[data-mood="porcelain"] .tier-btn[data-tier="enterprise"].active { background: #4a2150; color: #fff; border-color: #4a2150; }
+
+  .right-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .seg {
+    display: inline-flex; padding: 3px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border); gap: 2px;
+  }
+  .seg button {
+    cursor: pointer; border: 0; background: transparent; color: var(--muted);
+    font-family: var(--sans); font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 6px;
+  }
+  .seg button.active { background: var(--card-2); color: var(--text); }
+  .btn-sweep {
+    cursor: pointer; border: 1px solid rgba(223,166,235,0.45);
+    background: linear-gradient(145deg, #5c2a62, #38153b); color: #fcf9ff;
+    font-family: var(--sans); font-size: 12px; font-weight: 600; padding: 7px 13px; border-radius: 9px;
+    transition: filter 0.15s ease;
+  }
+  .btn-sweep:hover { filter: brightness(1.12); }
+
+  /* Main Workspace: Space-Ocean Visual + Marketing Tier Story Panel */
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 338px; gap: 14px; align-items: stretch; }
+  @media (max-width: 1120px) { .grid { grid-template-columns: 1fr; } }
+
+  .ocean-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .ocean-bar {
+    padding: 9px 14px; border-bottom: 1px solid var(--border); background: var(--card-2);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11.5px;
+  }
+  .tier-pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 11px;
+  }
+  .ocean-stage { position: relative; width: 100%; height: 620px; overflow: hidden; }
+  .ocean-inner { position: relative; width: 100%; height: 100%; }
+  #spaceCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  #constellation { position: relative; z-index: 5; width: 100%; height: 100%; display: block; }
+
+  .graph-node { cursor: pointer; user-select: none; transition: opacity 0.35s ease; }
+  .graph-node:hover .hover-ring { opacity: 0.9; }
+
+  @keyframes coneBreath { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+  .cone-live { animation: coneBreath 4.2s ease-in-out infinite; }
+  @keyframes edgeStream { to { stroke-dashoffset: -36; } }
+  .edge-stream { stroke-dasharray: 6 12; animation: edgeStream 1.75s linear infinite; }
+  @keyframes sweepPulse { 0% { stroke-dashoffset: 280; opacity: 0.95; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  .pulse-wave { stroke-dasharray: 34 250; animation: sweepPulse 1.1s ease-out forwards; }
+
+  .ocean-foot {
+    padding: 9px 14px; border-top: 1px solid var(--border); background: var(--card-2);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--muted);
+  }
+  .legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+
+  /* Right Marketing Narrative + Inspector Drawer */
+  aside {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 15px 16px; display: flex; flex-direction: column; gap: 13px;
+  }
+  .tier-banner {
+    padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2);
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .tb-kicker { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+  .tb-title { font-size: 17px; font-weight: 700; margin-top: 4px; line-height: 1.22; }
+  .tb-desc { font-size: 12.6px; color: var(--muted); margin-top: 6px; line-height: 1.48; }
+
+  .meter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .meter {
+    padding: 9px 10px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--border);
+  }
+  .meter .v { font-family: var(--mono); font-size: 15px; font-weight: 700; }
+  .meter .l { font-family: var(--mono); font-size: 9.5px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+
+  .diff-box {
+    padding: 12px 13px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .sec-h { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--plum-hi); }
+  .diff-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.4px; }
+  .diff-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.38; color: var(--muted); }
+  .diff-list li strong { color: var(--text); }
+  .badge-mini {
+    font-family: var(--mono); font-size: 9px; font-weight: 700; padding: 1.5px 6px; border-radius: 999px;
+    flex: none; margin-top: 2px; text-transform: uppercase;
+  }
+  .b-open { background: rgba(127,207,142,0.16); color: var(--fresh); }
+  .b-pro  { background: rgba(242,138,74,0.18); color: var(--heat); }
+  .b-ent  { background: rgba(223,166,235,0.18); color: var(--plum-hi); }
+
+  .node-card {
+    padding: 12px 13px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .nc-title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .nc-body { font-size: 12.2px; color: var(--muted); line-height: 1.44; }
+
+  .cta-bar { margin-top: auto; display: flex; flex-direction: column; gap: 7px; }
+  .cta-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none;
+    background: linear-gradient(145deg, #5c2a62, #38153b); color: #fcf9ff; border: 1px solid rgba(223,166,235,0.35);
+    cursor: pointer; transition: filter 0.14s ease;
+  }
+  .cta-btn:hover { filter: brightness(1.1); }
+  .cta-note { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body data-mood="plum">
+<div class="shell">
+
+  <header>
+    <div class="brand">
+      <div class="jewel" aria-hidden="true">
+        <svg viewBox="-24.4 -33.5 454.7 626.1" width="22" height="28"><path fill="#fcf9ff" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z"/></svg>
+      </div>
+      <div>
+        <div class="brand-h">TIDED · Same Modular Core, Three Horizons</div>
+        <div class="brand-p">Keep agent context fresh and stop it from breaking — switch tiers to watch what lights up around the exact same open core.</div>
+      </div>
+    </div>
+
+    <!-- Primary Marketing Tier Switcher -->
+    <div class="tier-switch" id="tierSwitch" role="tablist" aria-label="TIDED edition">
+      <button class="tier-btn active" data-tier="open" role="tab" aria-selected="true">
+        <span class="dot" style="background:#7fcf8e"></span>Open Source
+      </button>
+      <button class="tier-btn" data-tier="pro" role="tab" aria-selected="false">
+        <span class="dot" style="background:#f28a4a"></span>Pro &amp; Premium
+      </button>
+      <button class="tier-btn" data-tier="enterprise" role="tab" aria-selected="false">
+        <span class="dot" style="background:#dfa6eb"></span>Enterprise
+      </button>
+    </div>
+
+    <div class="right-tools">
+      <a class="btn-sweep nav-standalone" href="../" style="text-decoration:none">← tided.io</a>
+      <button class="btn-sweep" id="btnSweep">▶ Send Tide Sweep</button>
+      <div class="seg" id="moodBar">
+        <button class="active" data-mood="plum">Plum</button>
+        <button data-mood="porcelain">Porcelain</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Left: Interactive Space-Ocean Core Constellation -->
+    <section class="ocean-card">
+      <div class="ocean-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="tier-pill" id="barPill"></span>
+          <span id="barSub" style="color:var(--muted)"></span>
+        </div>
+        <span id="barCount" style="color:var(--muted)"></span>
+      </div>
+
+      <div class="ocean-stage">
+        <div class="ocean-inner">
+          <canvas id="spaceCanvas"></canvas>
+          <svg id="constellation" viewBox="0 0 1160 620" role="img" aria-label="TIDED Open Source versus Pro and Enterprise core constellation">
+            <defs>
+              <linearGradient id="plumTile" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#75446f" />
+                <stop offset="76%" stop-color="#351333" />
+              </linearGradient>
+              <linearGradient id="silkWave" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#f2c8fa" stop-opacity="0.16" />
+                <stop offset="55%" stop-color="#dfa6eb" stop-opacity="0.30" />
+                <stop offset="100%" stop-color="#f9d8ff" stop-opacity="0.62" />
+              </linearGradient>
+              <linearGradient id="coneGreen" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#7fcf8e" stop-opacity="0.50" />
+                <stop offset="60%" stop-color="#4e9c7a" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#4e9c7a" stop-opacity="0.02" />
+              </linearGradient>
+              <linearGradient id="coneLilac" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#dfa6eb" stop-opacity="0.52" />
+                <stop offset="60%" stop-color="#7b4a80" stop-opacity="0.20" />
+                <stop offset="100%" stop-color="#7b4a80" stop-opacity="0.02" />
+              </linearGradient>
+              <linearGradient id="coneHeat" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#f28a4a" stop-opacity="0.54" />
+                <stop offset="60%" stop-color="#f28a4a" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#f28a4a" stop-opacity="0.02" />
+              </linearGradient>
+              <linearGradient id="coneAmber" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stop-color="#e6b85c" stop-opacity="0.50" />
+                <stop offset="60%" stop-color="#e6b85c" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#e6b85c" stop-opacity="0.02" />
+              </linearGradient>
+              <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+
+            <g id="layerCones"></g>
+            <g id="layerEdges"></g>
+            <g id="layerPulses"></g>
+            <g id="layerTargets"></g>
+            <g id="layerCore"></g>
+            <g id="layerNodes"></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ocean-foot">
+        <div class="legend">
+          <span class="leg-item"><span class="leg-dot" style="background:#7fcf8e"></span>Open Source (Apache-2.0 · Live Today)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#f28a4a"></span>Pro &amp; Premium Add-ons (Planned)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#dfa6eb"></span>Enterprise &amp; OEM Witnessing (Planned)</span>
+        </div>
+        <span>Click any node to inspect what's open vs. commercial</span>
+      </div>
+    </section>
+
+    <!-- Right: Tier Story + Selected Node Inspector -->
+    <aside>
+      <div class="tier-banner" id="tierBanner">
+        <div class="tb-kicker" id="tbKicker"></div>
+        <div class="tb-title" id="tbTitle"></div>
+        <div class="tb-desc" id="tbDesc"></div>
+      </div>
+
+      <div class="meter-grid">
+        <div class="meter"><div class="v" id="mHorizon"></div><div class="l">Horizon Revealed</div></div>
+        <div class="meter"><div class="v" id="mModules"></div><div class="l">Active Modules</div></div>
+      </div>
+
+      <div class="diff-box">
+        <div class="sec-h" id="diffHeading">WHAT LIGHTS UP IN THIS TIER</div>
+        <ul class="diff-list" id="diffList"></ul>
+      </div>
+
+      <div class="node-card" id="nodeInspector">
+        <div class="nc-title"><span id="niName">Select any node</span><span class="badge-mini b-open" id="niBadge">OPEN</span></div>
+        <div class="nc-body" id="niBody">Click any lens, driver, parser, tool, or output node on the canvas to see how it fits into the Open Source core vs. Pro &amp; Enterprise layers.</div>
+      </div>
+
+      <div class="cta-bar">
+        <a class="cta-btn" id="ctaBtn" href="https://github.com/tided-io/tided" target="_top">Explore Apache-2.0 Core on GitHub ↗</a>
+        <div class="cta-note" id="ctaNote">Zero capability gates · Zero per-page metering · Runs locally</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const CORE = { x: 562, y: 306 };
+
+const TIER_RANK = { open: 1, pro: 2, enterprise: 3 };
+
+const TIERS = {
+  open: {
+    pillBg: "rgba(127,207,142,0.16)", pillFg: "#7fcf8e", pillBorder: "rgba(127,207,142,0.45)",
+    pillText: "OPEN SOURCE · APACHE-2.0 (LIVE)",
+    sub: "Complete local fresh-context engine — zero cloud account, zero metering",
+    kicker: "OPEN CORE · LIVE TODAY",
+    kickerCol: "var(--fresh)",
+    title: "Keep agent context fresh. Stop it from breaking.",
+    desc: "One static Go binary on your machine. Modular HTML5 lenses, hop-0 304 syncing, polite discovery & 404 self-healing, Graphula gates, and compile-time read-only MCP.",
+    diffHeading: "INCLUDED FOREVER IN APACHE-2.0",
+    diffs: [
+      ["open", "Fresh-Context Core:", "Hop-0 304 store, SHA-256 provenance, hard byte/token safety caps & read-only MCP."],
+      ["open", "Modular Lenses & Seams:", "All 6 HTML5 parsers, BYOK search, Graphula gate & pluggable Rust/CDP driver contract."],
+      ["open", "Self-Healing Basics:", "Thin-SPA feed radar, 404 relocation recovery & bounded dig over polite HTTP."],
+    ],
+    cta: "Get TIDED Open Source on GitHub ↗",
+    ctaHref: "https://github.com/tided-io/tided",
+    ctaNote: "Apache-2.0 · CGO_ENABLED=0 · Zero capability gates",
+    coreAura: "#7fcf8e",
+    coreTag: "OPEN CORE · LOCAL",
+  },
+  pro: {
+    pillBg: "rgba(242,138,74,0.18)", pillFg: "#f28a4a", pillBorder: "rgba(242,138,74,0.5)",
+    pillText: "PRO & PREMIUM · PLANNED",
+    sub: "Same open core underneath — adds calm Mac UX, hard-target deep spidering & curated packs",
+    kicker: "PRO & PREMIUM · LAYERED ON OPEN CORE",
+    kickerCol: "var(--heat)",
+    title: "Zero-terminal Mac UX, hard targets & curated freshness.",
+    desc: "Never fork or rewrite your tided.toml. Snap on the native Mac workbench, deep forked-chain spider, and curated living topic packs over the exact same open contracts.",
+    diffHeading: "WHAT UNLOCKS ABOVE OPEN SOURCE",
+    diffs: [
+      ["pro", "Space-Ocean Mac Workbench:", "Visual Tide Table, diff triage, point-and-click lens & Graphula cliff tuning."],
+      ["pro", "Deep Spider & Fork Hunter:", "Active XHR/GraphQL API discovery, JS bundle routes, mobile/headed lenses & fork-chain diff."],
+      ["pro", "Curated Living Packs & Harnesses:", "Maintained domain packs & turnkey local Qwen/Gemma harnesses executed on your machine."],
+    ],
+    cta: "Start on Open Source Today →",
+    ctaHref: "https://tided.io/open-source/",
+    ctaNote: "Commercial desktop workbench, deep spider & packs are in development",
+    coreAura: "#f28a4a",
+    coreTag: "CORE + PRO SPIDER",
+  },
+  enterprise: {
+    pillBg: "rgba(223,166,235,0.18)", pillFg: "#dfa6eb", pillBorder: "rgba(223,166,235,0.55)",
+    pillText: "ENTERPRISE & OEM · PLANNED",
+    sub: "360° multi-vantage witnessing, cryptographic corpus proof & shared fleet governance",
+    kicker: "ENTERPRISE & OEM · FULL 360° STEREO",
+    kickerCol: "var(--plum-hi)",
+    title: "Multi-vantage witnessing, corpus attestation & team fleets.",
+    desc: "Every optical lens fires simultaneously across geo, mobile, and headed vantages — feeding a shared team truth plane with SSO/RBAC, mTLS pools, and cryptographic lineage.",
+    diffHeading: "WHAT UNLOCKS AT ENTERPRISE SCALE",
+    diffs: [
+      ["ent", "Geo-Vantage Witnessing:", "Compare regional & residential branches side-by-side to catch geo-cloaking and redirects."],
+      ["ent", "AI-Corpus Fidelity & Lineage:", "Cryptographic attestation and fleet-wide Living Surface Catalog tracking moves & supersessions."],
+      ["ent", "Shared Fleet & OEM Layer:", "Shared team MCP server, SSO/RBAC, corporate proxy/mTLS pools & OEM spider licensing."],
+    ],
+    cta: "Explore Open Contracts & Design ↗",
+    ctaHref: "https://github.com/tided-io/tided/blob/main/docs/decisions/DR-003-open-source-scope-and-contracts.md",
+    ctaNote: "Built strictly over open wire contracts (DR-003) · Planned",
+    coreAura: "#dfa6eb",
+    coreTag: "360° FLEET WITNESS",
+  }
+};
+
+// Target Horizon on the left: materializes as optical lens cones open across tiers!
+const TARGETS = [
+  { id: "t-docs",   label: "Docs, Feeds & APIs",  sub: "HTML · RSS · 304 ETag",     x: 92, y: 112, minTier: "open",       lensId: "l-http" },
+  { id: "t-moved",  label: "Thin SPAs & 404s",    sub: "Healed feeds & relocations",x: 92, y: 214, minTier: "open",       lensId: "l-heal" },
+  { id: "t-vault",  label: "Local Vault & Repos", sub: "Folders & markdown trees",  x: 92, y: 316, minTier: "open",       lensId: "l-vault" },
+  { id: "t-js",     label: "Mobile & XHR Apps",   sub: "Hydrated DOM & API forks",  x: 92, y: 418, minTier: "pro",        lensId: "l-mobile" },
+  { id: "t-geo",    label: "Geo-Forked Reality",  sub: "Regional pricing & cloaks", x: 92, y: 520, minTier: "enterprise", lensId: "l-geo" },
+];
+
+// Constellation nodes around the compact jewel Hammerhead Core
+const NODES = [
+  // Left Arc: Optical Observation Lenses
+  { id: "l-http",   cat: "lens", tier: "open",       label: "HTTP + 304 Lens",    sub: "Polite RFC 9309",   x: 266, y: 112, cone: "coneGreen", color: "#7fcf8e", targetId: "t-docs",
+    desc: "Included in Open Source: polite hop-0 conditional GETs, robots.txt WAF classification, and bounded byte ceilings." },
+  { id: "l-heal",   cat: "lens", tier: "open",       label: "Self-Heal Radar",    sub: "SPA · 404 · BYOK",  x: 256, y: 214, cone: "coneLilac", color: "#dfa6eb", targetId: "t-moved",
+    desc: "Included in Open Source: cracks thin JS shells down to official RSS/sitemaps, recovers 404 moves, and supports BYOK seed search." },
+  { id: "l-vault",  cat: "lens", tier: "open",       label: "Local Folder Lens",  sub: "Vaults & repos",    x: 254, y: 316, cone: "coneGreen", color: "#7fcf8e", targetId: "t-vault",
+    desc: "Included in Open Source: watches local directories and checked-in docs under the exact same freshness & SHA-256 contract." },
+  { id: "l-mobile", cat: "lens", tier: "pro",        label: "Mobile & XHR Lens",  sub: "Headed + API tap",  x: 258, y: 418, cone: "coneHeat",  color: "#f28a4a", targetId: "t-js",
+    desc: "Pro & Premium (Planned): active headed browser + mobile UA & live XHR/GraphQL API discovery for hostile JS apps." },
+  { id: "l-geo",    cat: "lens", tier: "enterprise", label: "Geo Vantage Lens",   sub: "Multi-region mesh", x: 266, y: 520, cone: "coneAmber", color: "#e6b85c", targetId: "t-geo",
+    desc: "Enterprise Witnessing (Planned): simultaneous multi-region & residential egress lenses revealing geo-fenced content and forked redirects." },
+
+  // Top Arc: Pluggable Acquisition Drivers & Policy
+  { id: "d-http",   cat: "driver", tier: "open", label: "fetch-worker",    sub: "Isolated Go HTTP",  x: 506, y: 76,  color: "#7fcf8e",
+    desc: "Included in Open Source: stripped-environment subprocess with zero access to $TIDED_HOME or search keys." },
+  { id: "d-cdp",    cat: "driver", tier: "open", label: "Driver Seam",     sub: "Chrome · Rust CDP", x: 662, y: 76,  color: "#7fcf8e",
+    desc: "Included in Open Source: open JSON subprocess protocol (tided-driver-<slug>) for Chrome, Playwright, or Rust/Zig CDP browsers." },
+  { id: "d-spider", cat: "driver", tier: "pro",  label: "Deep Spider",     sub: "Fork-chain hunter", x: 818, y: 76,  color: "#f28a4a",
+    desc: "Pro & Premium (Planned): proprietary deep spider, JS bundle route extractor, and multi-hop forked redirect hunter speaking open worker JSON." },
+
+  // Upper-Right Cluster: Gates & Deep Tools
+  { id: "t-gate",   cat: "tool", tier: "open",       label: "Graphula Gate",    sub: "probe | tided gate", x: 786, y: 186, color: "#7fcf8e",
+    desc: "Included in Open Source: exports null-honest JSONL features and pipes straight into deterministic 3-valued Graphula escalation rules." },
+  { id: "t-fork",   cat: "tool", tier: "pro",        label: "Fork-Chain Diff",  sub: "Visual triage + packs", x: 806, y: 280, color: "#f28a4a",
+    desc: "Pro & Premium (Planned): maintained Graphula policy packs and visual structural diff triage across multi-hop redirect forks." },
+  { id: "t-attest", cat: "tool", tier: "enterprise", label: "Corpus Attest",    sub: "Lineage & witnessing", x: 786, y: 374, color: "#dfa6eb",
+    desc: "Enterprise (Planned): cryptographic AI-corpus fidelity attestation and fleet-wide Living Surface Document Lineage Graph." },
+
+  // Bottom Arc: Composable HTML5 Structural Parsers (ALL OPEN SOURCE!)
+  { id: "p-text",   cat: "parser", tier: "open", label: "Text & Spans",   sub: "Byte-span HTML5", x: 506, y: 526, color: "#7fcf8e",
+    desc: "Included in Open Source: pure zero-dep HTML5 parser extracting chrome-stripped text and exact half-open byte spans." },
+  { id: "p-tables", cat: "parser", tier: "open", label: "Tables & Links", sub: "Structured rows",  x: 662, y: 526, color: "#7fcf8e",
+    desc: "Included in Open Source: structured tables, RSS/Atom feeds, sitemaps, and prioritized main-content link indexes." },
+  { id: "p-js",     cat: "parser", tier: "open", label: "JS Hints & Raw", sub: "Static api_hints", x: 818, y: 526, color: "#7fcf8e",
+    desc: "Included in Open Source: non-executing JS lexical scanner for literal API routes, JSON-LD blocks, and SHA-256 raw packages." },
+
+  // Far-Right Column: Truth Plane, UX & Living Intelligence
+  { id: "o-mcp",    cat: "output", tier: "open",       label: "Read-Only MCP",    sub: "SKILL.md · CLI",     x: 1022, y: 146, color: "#7fcf8e",
+    desc: "Included in Open Source: compile-time isolated stdio MCP server + portable SKILL.md for Claude Code, Codex, Antigravity & local HF models." },
+  { id: "o-ui",     cat: "output", tier: "pro",        label: "Mac Workbench",    sub: "Space-Ocean UI",     x: 1022, y: 256, color: "#f28a4a",
+    desc: "Pro & Premium (Planned): calm native macOS desktop workbench over your local open daemon — visual Tide Table, diffs, zero TOML." },
+  { id: "o-packs",  cat: "output", tier: "pro",        label: "Living Packs + AI",sub: "Curated + Qwen/Gemma", x: 1022, y: 366, color: "#f28a4a",
+    desc: "Pro / Subscription (Planned): curated living domain source packs + tuned local Qwen/Gemma harnesses executed cleanly on your machine." },
+  { id: "o-fleet",  cat: "output", tier: "enterprise", label: "Team Fleet MCP",   sub: "SSO · RBAC · mTLS",  x: 1022, y: 476, color: "#dfa6eb",
+    desc: "Enterprise (Planned): shared team grounding server, SSO/RBAC, compliance audit logs, corporate proxy/mTLS pools & OEM integration." },
+];
+
+const MOODS = {
+  plum: {
+    bgTop: "#0e0814", bgMid: "#180f24", bgBot: "#0c1421",
+    star: "rgba(241,234,248,", current: "rgba(223,166,235,",
+    nodeBg: "#1d1427", nodeOff: "#130d1b", stroke: "#442f57",
+    text: "#f3ecf8", muted: "#9e90ad", edgeOff: "rgba(166,153,179,0.16)",
+  },
+  porcelain: {
+    bgTop: "#f5f2f9", bgMid: "#ede9f5", bgBot: "#e7eff5",
+    star: "rgba(74,33,80,", current: "rgba(106,52,103,",
+    nodeBg: "#ffffff", nodeOff: "#f2eff7", stroke: "#cbbbd9",
+    text: "#1c1424", muted: "#5f556b", edgeOff: "rgba(74,33,80,0.15)",
+  }
+};
+
+let currentTier = "open";
+let currentMood = "plum";
+let selectedId = null;
+
+function isUnlocked(nodeTier) {
+  return TIER_RANK[nodeTier] <= TIER_RANK[currentTier];
+}
+
+// --- Calm Space-Ocean Animated Background Canvas ---
+const bgCanvas = document.getElementById("spaceCanvas");
+const bgCtx = bgCanvas.getContext("2d");
+const stars = Array.from({ length: 82 }, (_, i) => ({
+  x: ((i * 197 + 43) % 1000) / 1000,
+  y: ((i * 313 + 71) % 1000) / 1000,
+  r: (i % 4 === 0) ? 1.5 : 0.9,
+  phase: i * 0.7,
+  speed: 0.0004 + (i % 5) * 0.00017,
+}));
+
+function drawBg(t) {
+  const rect = bgCanvas.parentElement.getBoundingClientRect();
+  const w = Math.max(640, rect.width);
+  const h = Math.max(540, rect.height);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (bgCanvas.width !== Math.round(w * dpr) || bgCanvas.height !== Math.round(h * dpr)) {
+    bgCanvas.width = Math.round(w * dpr);
+    bgCanvas.height = Math.round(h * dpr);
+  }
+  bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const m = MOODS[currentMood];
+
+  const g = bgCtx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, m.bgTop); g.addColorStop(0.55, m.bgMid); g.addColorStop(1, m.bgBot);
+  bgCtx.fillStyle = g; bgCtx.fillRect(0, 0, w, h);
+
+  // Subtle tier-reactive core glow pool
+  const glowColor = currentTier === "open"
+    ? (currentMood === "porcelain" ? "rgba(47,107,58,0.12)" : "rgba(78,156,122,0.22)")
+    : currentTier === "pro"
+      ? (currentMood === "porcelain" ? "rgba(217,72,15,0.12)" : "rgba(242,138,74,0.20)")
+      : (currentMood === "porcelain" ? "rgba(108,52,116,0.14)" : "rgba(148,76,164,0.28)");
+
+  const p1 = bgCtx.createRadialGradient(w * 0.48, h * 0.50, 14, w * 0.48, h * 0.50, w * 0.34);
+  p1.addColorStop(0, glowColor); p1.addColorStop(1, "rgba(0,0,0,0)");
+  bgCtx.fillStyle = p1; bgCtx.fillRect(0, 0, w, h);
+
+  // Silk tidal current ribbons
+  for (let k = 0; k < 3; k++) {
+    bgCtx.beginPath();
+    const baseY = h * (0.24 + k * 0.26);
+    for (let x = 0; x <= w; x += 28) {
+      const y = baseY + Math.sin(x * 0.0045 + t * 0.00035 + k * 1.6) * (15 + k * 5);
+      if (x === 0) bgCtx.moveTo(x, y); else bgCtx.lineTo(x, y);
+    }
+    bgCtx.strokeStyle = `${m.current}${currentMood === "porcelain" ? 0.11 : 0.07})`;
+    bgCtx.lineWidth = 1.3; bgCtx.stroke();
+  }
+
+  stars.forEach(s => {
+    const a = (currentMood === "porcelain" ? 0.14 : 0.28) + Math.sin(t * s.speed + s.phase) * 0.14;
+    bgCtx.beginPath(); bgCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+    bgCtx.fillStyle = `${m.star}${Math.max(0.05, a)})`; bgCtx.fill();
+  });
+
+  requestAnimationFrame(drawBg);
+}
+
+function curve(x1, y1, x2, y2) {
+  const mx = (x1 + x2) / 2;
+  return `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+}
+
+function renderConstellation() {
+  const m = MOODS[currentMood];
+  const cfg = TIERS[currentTier];
+
+  // 1. Optical Lens Visibility Cones
+  const cones = document.getElementById("layerCones");
+  cones.innerHTML = NODES.filter(n => n.cat === "lens").map(ln => {
+    const on = isUnlocked(ln.tier);
+    const tgt = TARGETS.find(t => t.id === ln.targetId);
+    if (!tgt) return "";
+    if (!on) {
+      return `<line x1="${ln.x - 16}" y1="${ln.y}" x2="${tgt.x + 70}" y2="${tgt.y}" stroke="${m.edgeOff}" stroke-width="1.2" stroke-dasharray="3 6" />`;
+    }
+    const spread = 32;
+    return `
+      <g class="cone-live" pointer-events="none">
+        <path d="M ${ln.x - 14} ${ln.y} L ${tgt.x + 72} ${tgt.y - spread} L ${tgt.x + 72} ${tgt.y + spread} Z" fill="url(#${ln.cone})" />
+        <line x1="${ln.x - 14}" y1="${ln.y}" x2="${tgt.x + 74}" y2="${tgt.y}" stroke="${ln.color}" stroke-width="1.4" stroke-opacity="0.6" stroke-dasharray="4 6" />
+      </g>
+    `;
+  }).join("");
+
+  // 2. Constellation Edges
+  const edges = document.getElementById("layerEdges");
+  let edgeSvg = "";
+  NODES.forEach(n => {
+    const on = isUnlocked(n.tier);
+    const col = on ? n.color : m.edgeOff;
+    const sw = on ? 1.85 : 1;
+    const cls = on ? "edge-stream" : "";
+    if (n.cat === "lens" || n.cat === "driver" || n.cat === "parser" || n.cat === "tool") {
+      const xStart = n.cat === "lens" ? n.x + 136 : n.x;
+      edgeSvg += `<path d="${curve(xStart, n.y, CORE.x, CORE.y)}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${on ? 0.78 : 0.45}" class="${cls}" />`;
+    } else if (n.cat === "output") {
+      edgeSvg += `<path d="${curve(CORE.x + 52, CORE.y, n.x - 74, n.y)}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${on ? 0.82 : 0.38}" class="${cls}" />`;
+    }
+  });
+  edges.innerHTML = edgeSvg;
+
+  // 3. Target Horizon (materializes when matching tier lens opens!)
+  const tgts = document.getElementById("layerTargets");
+  tgts.innerHTML = `<text x="92" y="42" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">TARGET HORIZON</text>` +
+    TARGETS.map(t => {
+      const seen = isUnlocked(t.minTier);
+      const col = t.minTier === "open" ? "#7fcf8e" : (t.minTier === "pro" ? "#f28a4a" : "#dfa6eb");
+      const lockLabel = t.minTier === "pro" ? "Unlocks in Pro" : "Unlocks in Enterprise";
+      return `
+        <g opacity="${seen ? 1 : 0.36}">
+          <rect x="${t.x - 78}" y="${t.y - 25}" width="156" height="50" rx="10"
+            fill="${seen ? m.nodeBg : m.nodeOff}" stroke="${seen ? col : m.stroke}"
+            stroke-width="${seen ? 1.5 : 1}" stroke-dasharray="${seen ? "" : "4 4"}" />
+          <circle cx="${t.x - 63}" cy="${t.y - 7}" r="4" fill="${seen ? col : m.muted}" />
+          <text x="${t.x - 53}" y="${t.y - 3}" font-size="11.5" font-weight="700" fill="${m.text}">${t.label}</text>
+          <text x="${t.x - 63}" y="${t.y + 13}" font-size="10.2" font-family="ui-monospace,monospace" fill="${seen ? m.muted : col}">${seen ? t.sub : lockLabel}</text>
+        </g>
+      `;
+    }).join("");
+
+  // 4. Compact Jewel Hammerhead Core (Center — ALWAYS THE SAME OPEN CORE!)
+  const coreEl = document.getElementById("layerCore");
+  const isProPlus = currentTier !== "open";
+  const isEnt = currentTier === "enterprise";
+  coreEl.innerHTML = `
+    <g id="coreNode" class="graph-node" transform="translate(${CORE.x}, ${CORE.y})">
+      ${isEnt ? `<circle r="86" fill="none" stroke="#dfa6eb" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.72" />` : ""}
+      ${isProPlus ? `<circle r="74" fill="none" stroke="#f28a4a" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.78" />` : ""}
+      <circle r="62" fill="none" stroke="${cfg.coreAura}" stroke-width="2" opacity="0.82" />
+      <rect x="-46" y="-46" width="92" height="92" rx="22" fill="url(#plumTile)" stroke="${cfg.coreAura}" stroke-width="2" filter="url(#softGlow)" />
+      <path d="M -44 6 Q -10 -6, 12 8 T 44 2 L 44 26 Q 44 44, 26 44 L -26 44 Q -44 44, -44 26 Z" fill="url(#silkWave)" opacity="0.54" />
+      <g transform="translate(-23, -33) scale(0.112)" style="color:#fcf9ff">
+        <path fill="currentColor" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z"/>
+      </g>
+      <rect x="-76" y="54" width="152" height="24" rx="8" fill="${m.nodeBg}" stroke="${cfg.coreAura}" stroke-width="1.2" />
+      <text x="0" y="70" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.text}">${cfg.coreTag}</text>
+    </g>
+  `;
+
+  // 5. All Constellation Nodes
+  const nl = document.getElementById("layerNodes");
+  const headers = `
+    <text x="292" y="42" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">OBSERVATION LENSES</text>
+    <text x="662" y="34" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">ACQUISITION DRIVERS</text>
+    <text x="795" y="146" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">GATES &amp; TOOLS</text>
+    <text x="662" y="484" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">HTML5 PARSERS (ALL OPEN)</text>
+    <text x="1022" y="96" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">TRUTH PLANE &amp; UX</text>
+  `;
+
+  nl.innerHTML = headers + NODES.map(n => {
+    const on = isUnlocked(n.tier);
+    const sel = selectedId === n.id;
+    const tierTag = n.tier === "open" ? "OPEN" : (n.tier === "pro" ? "PRO" : "ENT");
+
+    if (n.cat === "lens") {
+      return `
+        <g class="graph-node" data-id="${n.id}" transform="translate(${n.x}, ${n.y})" opacity="${on ? 1 : 0.42}">
+          <circle class="hover-ring" r="24" fill="${n.color}" opacity="${sel ? 0.24 : (on ? 0.14 : 0.03)}" />
+          <circle r="16" fill="${on ? m.nodeBg : m.nodeOff}" stroke="${sel ? "#fff" : (on ? n.color : m.stroke)}" stroke-width="${sel ? 2.2 : (on ? 1.8 : 1.2)}" stroke-dasharray="${on ? "" : "3 3"}" />
+          ${on
+            ? `<circle r="8.5" fill="${n.color}" fill-opacity="0.34" stroke="${n.color}" stroke-width="1.3"/><circle r="3.5" fill="${n.color}"/>`
+            : `<line x1="-6" y1="-6" x2="6" y2="6" stroke="${m.muted}" stroke-width="1.3"/><line x1="6" y1="-6" x2="-6" y2="6" stroke="${m.muted}" stroke-width="1.3"/>`
+          }
+          <rect x="22" y="-21" width="128" height="42" rx="9" fill="${on ? m.nodeBg : m.nodeOff}" stroke="${sel ? "#fff" : (on ? n.color : m.stroke)}" stroke-width="${sel ? 2 : (on ? 1.3 : 1)}" stroke-dasharray="${on ? "" : "4 3"}" />
+          <text x="31" y="-5" font-size="11.5" font-weight="700" fill="${on ? m.text : m.muted}">${n.label}</text>
+          <text x="31" y="12" font-size="9.8" font-family="ui-monospace,monospace" fill="${on ? n.color : m.muted}">${on ? "● " + n.sub : "🔒 " + tierTag}</text>
+        </g>
+      `;
+    }
+
+    const w = 148, h = 48;
+    return `
+      <g class="graph-node" data-id="${n.id}" transform="translate(${n.x}, ${n.y})" opacity="${on ? 1 : 0.36}">
+        <rect class="hover-ring" x="${-w/2 - 3}" y="${-h/2 - 3}" width="${w + 6}" height="${h + 6}" rx="12" fill="${n.color}" opacity="${sel ? 0.22 : 0}" />
+        <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="10"
+          fill="${on ? m.nodeBg : m.nodeOff}"
+          stroke="${sel ? "#fff" : (on ? n.color : m.stroke)}"
+          stroke-width="${sel ? 2 : (on ? 1.5 : 1)}"
+          stroke-dasharray="${on ? "" : "4 4"}" />
+        <circle cx="${-w/2 + 12}" cy="-7" r="3.8" fill="${on ? n.color : m.muted}" />
+        <text x="${-w/2 + 21}" y="-3" font-size="11.5" font-weight="700" fill="${on ? m.text : m.muted}">${n.label}</text>
+        <text x="${-w/2 + 12}" y="13" font-size="9.8" font-family="ui-monospace,monospace" fill="${on ? m.muted : n.color}">${on ? n.sub : "🔒 " + tierTag + " · " + n.sub}</text>
+      </g>
+    `;
+  }).join("");
+
+  nl.querySelectorAll(".graph-node").forEach(el => {
+    el.addEventListener("click", () => {
+      selectedId = el.dataset.id;
+      renderConstellation();
+      renderNodeInspector();
+    });
+  });
+
+  // Top bar stats
+  const openTgts = TARGETS.filter(t => isUnlocked(t.minTier)).length;
+  const openNodes = NODES.filter(n => isUnlocked(n.tier)).length;
+  const pill = document.getElementById("barPill");
+  pill.style.background = cfg.pillBg;
+  pill.style.color = cfg.pillFg;
+  pill.style.border = `1px solid ${cfg.pillBorder}`;
+  pill.textContent = cfg.pillText;
+  document.getElementById("barSub").textContent = cfg.sub;
+  document.getElementById("barCount").textContent = `${openTgts}/${TARGETS.length} horizon · ${openNodes}/${NODES.length} modules lit`;
+  document.getElementById("mHorizon").textContent = `${openTgts} / ${TARGETS.length}`;
+  document.getElementById("mModules").textContent = `${openNodes} / ${NODES.length}`;
+}
+
+function renderSidebar() {
+  const cfg = TIERS[currentTier];
+  const banner = document.getElementById("tierBanner");
+  banner.style.borderColor = cfg.pillBorder;
+  document.getElementById("tbKicker").textContent = cfg.kicker;
+  document.getElementById("tbKicker").style.color = cfg.kickerCol;
+  document.getElementById("tbTitle").textContent = cfg.title;
+  document.getElementById("tbDesc").textContent = cfg.desc;
+  document.getElementById("diffHeading").textContent = cfg.diffHeading;
+  document.getElementById("diffList").innerHTML = cfg.diffs.map(([kind, bold, txt]) => {
+    const cls = kind === "open" ? "b-open" : (kind === "pro" ? "b-pro" : "b-ent");
+    const lbl = kind === "open" ? "OPEN" : (kind === "pro" ? "PRO" : "ENT");
+    return `<li><span class="badge-mini ${cls}">${lbl}</span><span><strong>${bold}</strong> ${txt}</span></li>`;
+  }).join("");
+
+  const cta = document.getElementById("ctaBtn");
+  cta.textContent = cfg.cta;
+  cta.href = cfg.ctaHref;
+  document.getElementById("ctaNote").textContent = cfg.ctaNote;
+}
+
+function renderNodeInspector() {
+  const n = NODES.find(x => x.id === selectedId);
+  if (!n) return;
+  document.getElementById("niName").textContent = n.label;
+  const b = document.getElementById("niBadge");
+  b.className = "badge-mini " + (n.tier === "open" ? "b-open" : (n.tier === "pro" ? "b-pro" : "b-ent"));
+  b.textContent = n.tier === "open" ? "OPEN SOURCE" : (n.tier === "pro" ? "PRO & PREMIUM" : "ENTERPRISE");
+  document.getElementById("niBody").textContent = n.desc;
+}
+
+function sendSweep() {
+  const pulses = document.getElementById("layerPulses");
+  let html = "";
+  NODES.filter(n => isUnlocked(n.tier)).forEach(n => {
+    const d = n.cat === "output"
+      ? curve(CORE.x + 52, CORE.y, n.x - 74, n.y)
+      : curve(n.cat === "lens" ? n.x + 136 : n.x, n.y, CORE.x, CORE.y);
+    html += `<path class="pulse-wave" d="${d}" fill="none" stroke="#fff6ee" stroke-width="2.6" stroke-linecap="round"/>`;
+  });
+  pulses.innerHTML = html;
+  setTimeout(() => { pulses.innerHTML = ""; }, 1200);
+}
+
+// Wire controls
+document.querySelectorAll("#tierSwitch .tier-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    currentTier = btn.dataset.tier;
+    renderConstellation();
+    renderSidebar();
+    sendSweep();
+  });
+});
+
+document.querySelectorAll("#moodBar button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#moodBar button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMood = btn.dataset.mood;
+    document.body.dataset.mood = currentMood;
+    renderConstellation();
+  });
+});
+
+document.getElementById("btnSweep").addEventListener("click", sendSweep);
+
+
+if (window.self !== window.top) {
+  document.querySelectorAll(".nav-standalone").forEach(el => { el.style.display = "none"; });
+  document.querySelector(".shell").style.padding = "10px 12px 12px";
+}
+const urlParams = new URLSearchParams(location.search);
+const urlMood = urlParams.get("mood");
+if (urlMood === "porcelain" || urlMood === "plum") {
+  currentMood = urlMood;
+  document.body.dataset.mood = currentMood;
+  document.querySelectorAll("#moodBar button").forEach(b => b.classList.toggle("active", b.dataset.mood === currentMood));
+}
+window.addEventListener("message", (ev) => {
+  if (ev.origin !== location.origin) return;
+  const d = ev.data || {};
+  if (d.tier && TIERS[d.tier]) {
+    currentTier = d.tier;
+    document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
+      const on = b.dataset.tier === currentTier;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    renderConstellation();
+    renderSidebar();
+    sendSweep();
+  }
+  if (d.mood === "porcelain" || d.mood === "plum") {
+    currentMood = d.mood;
+    document.body.dataset.mood = currentMood;
+    document.querySelectorAll("#moodBar button").forEach(b => b.classList.toggle("active", b.dataset.mood === currentMood));
+    renderConstellation();
+  }
+});
+const urlTier = urlParams.get("tier");
+if (urlTier && TIERS[urlTier]) {
+  currentTier = urlTier;
+  document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
+    const on = b.dataset.tier === currentTier;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+
+renderConstellation();
+renderSidebar();
+requestAnimationFrame(drawBg);
+setTimeout(sendSweep, 400);
+</script>
+</body>
+</html>

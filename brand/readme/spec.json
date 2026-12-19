@@ -146,8 +146,13 @@
         ],
         [
           { "text": "open-source/", "sub": "TIDED Open Source" },
-          "Apache-2.0 discovery & keeper page with embedded interactive map",
+          "Apache-2.0 fresh-context core page with embedded interactive map",
           { "text": "/open-source", "accent": "teal", "badge": true }
+        ],
+        [
+          { "text": "compare/", "sub": "Tier comparison" },
+          "Interactive Space-Ocean core switcher (Open Source / Pro / Enterprise)",
+          { "text": "/compare", "accent": "amber", "badge": true }
         ],
         [
           { "text": "map/index.html", "sub": "Discovery canvas" },

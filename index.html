@@ -174,6 +174,11 @@ pre .c{color:var(--plum-text)} pre .h{color:var(--heat-on-dark)}
 .tier .price small{font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
 .tier ul{margin:0;padding-left:18px;color:var(--muted-2);font-size:15px;display:flex;flex-direction:column;gap:6px}
 .tier .who{font-size:14px;color:var(--muted)}
+.compare-wrap{max-width:1420px;margin:0 auto 36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.compare-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.compare-shell{border-radius:16px;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 20px 54px rgba(20,10,28,.24);background:#0c0713}
+.compare-frame{display:block;width:100%;height:875px;border:0;background:#0c0713}
+@media (max-width:1120px){ .compare-frame{height:1120px} }
 
 footer{padding-block:28px 40px}
 footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--plum-text)}
@@ -209,6 +214,19 @@ footer a{text-decoration:none}
       if(next) root.setAttribute('data-theme',next); else root.removeAttribute('data-theme');
       try{ next?localStorage.setItem(key,next):localStorage.removeItem(key);}catch(e){}
       label();
+      var cf=document.getElementById('compare-frame');
+      if(cf && cf.contentWindow){ cf.contentWindow.postMessage({mood: next==='light'?'porcelain':'plum'}, location.origin); }
+    });
+    document.querySelectorAll('[data-preview-tier]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        var cf=document.getElementById('compare-frame');
+        var sec=document.getElementById('compare-visual');
+        if(cf && cf.contentWindow && sec){
+          e.preventDefault();
+          cf.contentWindow.postMessage({tier: el.getAttribute('data-preview-tier')}, location.origin);
+          sec.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
     });
     // close an open menu panel when clicking elsewhere
     document.addEventListener('click',function(e){
@@ -426,11 +444,21 @@ competitors        <span class="h">stale   3 d</span></pre>
 
 <section id="pricing" class="alt">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">open core &amp; commercial offerings</span>
-      <h2>Open keeper core. Commercial workbench, deep spider, and witnessing.</h2>
-      <p>The local keeper engine and its clean open crawler and fetch-worker driver protocol are built to be open and complete on your own machine forever. Commercial tiers add a closed-source native desktop workbench, proprietary deep spider and redirect-chain hunter drivers, and enterprise multi-vantage witnessing on top of the same open contracts. Package details are provisional while in development.</p>
+    <div class="compare-top">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">open core &amp; commercial offerings</span>
+        <h2>Same modular core. Three horizons.</h2>
+        <p>The local fresh-context engine is open and complete on your machine forever under Apache-2.0. Switch between <strong>Open Source</strong>, <strong>Pro &amp; Premium</strong>, and <strong>Enterprise</strong> below to see exactly what layers on top of the same open contracts.</p>
+      </div>
+      <a class="btn quiet" href="compare/">Open Full-Screen Compare ↗</a>
     </div>
+  </div>
+  <div class="compare-wrap" id="compare-visual">
+    <div class="compare-shell">
+      <iframe id="compare-frame" class="compare-frame" src="compare/" title="Interactive TIDED Open Source vs Pro and Enterprise Space-Ocean core comparison" loading="lazy"></iframe>
+    </div>
+  </div>
+  <div class="wrap">
     <div class="tiers">
       <div class="tier">
         <span class="eyebrow">open source · live now</span>
@@ -454,7 +482,7 @@ competitors        <span class="h">stale   3 d</span></pre>
           <li>Connects directly to your local open core over documented contracts</li>
         </ul>
         <span class="who">Planned for individuals, researchers, and builders who want calm UX, hard-target spidering, and curated freshness.</span>
-        <a class="btn" href="#modules">Explore module ideas</a>
+        <a class="btn" href="compare/?tier=pro" data-preview-tier="pro">Preview Pro in Visual ↑</a>
       </div>
       <div class="tier">
         <span class="eyebrow">enterprise &amp; oem</span>
@@ -466,7 +494,7 @@ competitors        <span class="h">stale   3 d</span></pre>
           <li>Corporate proxy/mTLS pools and maintained intelligence packs</li>
         </ul>
         <span class="who">Planned for security vendors, SOC/CTI teams, AI data buyers, and engineering fleets at scale.</span>
-        <a class="btn quiet" href="#why">See the principles</a>
+        <a class="btn quiet" href="compare/?tier=enterprise" data-preview-tier="enterprise">Preview Enterprise in Visual ↑</a>
       </div>
     </div>
   </div>
@@ -480,6 +508,7 @@ competitors        <span class="h">stale   3 d</span></pre>
     <span>your sources, kept current, on your machine</span>
     <div class="right">
       <a href="open-source/">Open Source</a>
+      <a href="compare/">Compare</a>
       <a href="map/">Visual Map</a>
       <a href="https://github.com/tided-io/tided">GitHub</a>
       <a href="#pricing">Plans</a>
