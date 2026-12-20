@@ -11,19 +11,22 @@
 <link rel="icon" href="../brand/favicon.ico" sizes="32x32">
 <link rel="icon" href="../brand/hammerhead.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../brand/hammerhead-1024.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --plum:#241226; --plum-2:#4a2150; --plum-text:#cdbfd0;
   --ink:#1b1523; --muted:#6a6572; --muted-2:#514b59;
   --ground:#ffffff; --surface:#f0f1f4; --line:#e3e4e8; --line-2:#c4c6cc;
-  --heat:#d9480f; --heat-press:#b93c0a; --heat-tint:#fde8dc; --heat-tint-line:#f2b79a; --heat-on-dark:#f28a4a;
+  --heat:#c9410a; --heat-press:#a83307; --heat-tint:#fde8dc; --heat-tint-line:#f2b79a; --heat-on-dark:#f28a4a;
   --accent:#4a2150; --accent-press:#351333; --accent-ink:#ffffff; --accent-ring:rgba(74,33,80,.18);
   --bar:rgba(255,255,255,.92); --bar-ink:#1b1523; --bar-muted:#6a6572; --bar-hover:rgba(27,21,35,.06); --bar-line:#e3e4e8;
   --strip:#f0f1f4; --strip-ink:#514b59; --strip-sep:rgba(27,21,35,.14); --sheet:#ffffff;
   --bar-btn:#4a2150; --bar-btn-ink:#ffffff; --bar-btn-hover:#351333;
-  --fresh:#2f6b3a; --fresh-tint:#e3f1e6; --fresh-text:#1f5a2c;
+  --fresh:#1f6a32; --fresh-tint:#e3f1e6; --fresh-text:#1f5a2c;
+  --blue:#1e5aa8; --amber:#8f5c00; --coral:#b33219; --plum-hi:#6c3474;
   --grid:rgba(27,21,35,.045);
+  --stage-bg:#faf9fc; --stage-bg-2:#f1eef6; --stage-card:#ffffff; --stage-card-core:#fdf7ff;
+  --stage-zone:rgba(74,33,80,.035); --stage-edge-pill:#ffffff; --stage-dot:rgba(74,33,80,.12);
   --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
@@ -36,7 +39,10 @@
   --strip:#1a0d1c; --strip-ink:#cdbfd0; --strip-sep:rgba(255,255,255,.18); --sheet:#241226;
   --bar-btn:#f1e8f3; --bar-btn-ink:#241226; --bar-btn-hover:#ffffff;
   --fresh:#7fcf8e; --fresh-tint:#15301b; --fresh-text:#a9e2b3;
+  --blue:#7ab8f5; --amber:#e6b85c; --coral:#e86f5c; --plum-hi:#dfa6eb;
   --grid:rgba(239,233,242,.05);
+  --stage-bg:#0d0713; --stage-bg-2:#160e20; --stage-card:#1b1126; --stage-card-core:#2b1734;
+  --stage-zone:rgba(223,166,235,.04); --stage-edge-pill:#160e1f; --stage-dot:rgba(223,166,235,.14);
   color-scheme:dark } }
 :root[data-theme="dark"]{
   --ink:#efe9f2; --muted:#a79fae; --muted-2:#c3bbc9;
@@ -47,7 +53,10 @@
   --strip:#1a0d1c; --strip-ink:#cdbfd0; --strip-sep:rgba(255,255,255,.18); --sheet:#241226;
   --bar-btn:#f1e8f3; --bar-btn-ink:#241226; --bar-btn-hover:#ffffff;
   --fresh:#7fcf8e; --fresh-tint:#15301b; --fresh-text:#a9e2b3;
+  --blue:#7ab8f5; --amber:#e6b85c; --coral:#e86f5c; --plum-hi:#dfa6eb;
   --grid:rgba(239,233,242,.05);
+  --stage-bg:#0d0713; --stage-bg-2:#160e20; --stage-card:#1b1126; --stage-card-core:#2b1734;
+  --stage-zone:rgba(223,166,235,.04); --stage-edge-pill:#160e1f; --stage-dot:rgba(223,166,235,.14);
   color-scheme:dark }
 
 *{box-sizing:border-box}
@@ -100,20 +109,104 @@ p{margin:0}
 .tools .btn:hover{background:var(--bar-btn-hover)}
 
 /* hero */
-.hero{padding-block:52px 42px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:46px 46px}
-.hero-inner{display:flex;flex-direction:column;gap:20px;max-width:780px}
-.hero .lede{font-size:19px;color:var(--muted-2);max-width:62ch}
+.hero{padding-block:48px 38px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:46px 46px}
+.hero-inner{display:flex;flex-direction:column;gap:18px;max-width:820px}
+.hero .lede{font-size:18.5px;color:var(--muted-2);max-width:66ch}
 .badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
 
-/* interactive map showcase */
-section{padding-block:58px}
+/* sections */
+section{padding-block:54px}
 section.alt{background:var(--surface)}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
-.sec-head .l{display:flex;flex-direction:column;gap:8px;max-width:680px}
-.sec-head p{color:var(--muted-2);font-size:17px}
-.canvas-shell{border-radius:16px;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 18px 50px rgba(20,10,28,.24);background:#0c0712}
-.canvas-frame{display:block;width:100%;height:780px;border:0;background:#0c0712}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head .l{display:flex;flex-direction:column;gap:8px;max-width:740px}
+.sec-head p{color:var(--muted-2);font-size:16.5px}
+
+/* NATIVE INTEGRATED ARCHITECTURE PANEL (ZERO IFRAMES, ZERO SCROLLBARS) */
+.arch-panel{
+  border-radius:18px;overflow:hidden;border:1px solid var(--line-2);
+  background:var(--ground);box-shadow:0 20px 50px -24px rgba(18,9,26,.28);
+}
+.arch-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--line);
+}
+.arch-tabs{
+  display:inline-flex;padding:3px;border-radius:10px;background:var(--ground);
+  border:1px solid var(--line-2);gap:3px;flex-wrap:wrap;
+}
+.arch-tabs button{
+  cursor:pointer;border:0;background:transparent;color:var(--muted-2);
+  font-family:var(--sans);font-size:13.5px;font-weight:600;
+  padding:7px 14px;border-radius:7px;transition:all .14s ease;white-space:nowrap;
+}
+.arch-tabs button:hover{color:var(--ink)}
+.arch-tabs button.active{background:var(--accent);color:var(--accent-ink);box-shadow:0 2px 8px rgba(53,19,51,.25)}
+
+.arch-subbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:9px 16px;background:var(--ground);border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);
+}
+.arch-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.arch-pill{
+  cursor:pointer;border:1px solid var(--line-2);background:var(--surface);color:var(--muted-2);
+  font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;
+  transition:all .14s ease;
+}
+.arch-pill:hover{border-color:var(--plum-hi);color:var(--ink)}
+.arch-pill.active{background:var(--heat-tint);color:var(--heat);border-color:var(--heat-tint-line)}
+.arch-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.arch-leg{display:inline-flex;align-items:center;gap:5px}
+.arch-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+.arch-stage{
+  position:relative;width:100%;
+  background-image:radial-gradient(var(--stage-dot) 1.15px, transparent 1.15px),
+    radial-gradient(circle at 50% 48%, rgba(123,74,128,.12), transparent 58%),
+    linear-gradient(165deg, var(--stage-bg) 0%, var(--stage-bg-2) 100%);
+  background-size:22px 22px, 100% 100%, 100% 100%;
+  padding:10px 10px 8px;
+}
+svg#archSvg{display:block;width:100%;height:auto;overflow:visible;user-select:none}
+@keyframes archFlow{to{stroke-dashoffset:-48}}
+.arch-flow{stroke-dasharray:7 17;animation:archFlow 1.5s linear infinite}
+.arch-flow-slow{stroke-dasharray:5 19;animation:archFlow 2.5s linear infinite}
+.arch-node{cursor:pointer;transition:opacity .16s ease}
+.arch-node:hover .node-rect{stroke:var(--plum-hi);stroke-width:2.2}
+.arch-node.selected .node-rect{stroke:var(--heat) !important;stroke-width:2.5}
+.arch-node.dim{opacity:.22}
+.arch-node:focus{outline:none}
+.arch-node:focus-visible .node-rect{stroke:var(--heat);stroke-width:2.6}
+
+/* Full-width compact detail inspector below diagram (zero horizontal crowding) */
+.arch-detail{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.95fr);
+  gap:20px;padding:18px 20px;background:var(--surface);border-top:1px solid var(--line);
+  align-items:start;
+}
+.det-kicker{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--heat)}
+.det-title{font-size:18px;font-weight:600;margin-top:3px;line-height:1.25;color:var(--ink)}
+.det-desc{font-size:14px;color:var(--muted-2);margin-top:8px;line-height:1.52}
+.det-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.det-link{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--blue);text-decoration:none;
+  padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--ground);
+}
+.det-link:hover{border-color:var(--blue)}
+.det-col h4{margin:0 0 8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.det-list{margin:0;padding-left:16px;font-size:13.5px;color:var(--ink);line-height:1.5}
+.det-list li{margin-bottom:4px}
+.det-code{
+  margin:0;background:var(--plum);color:#efe9f2;border-radius:10px;padding:11px 13px;
+  font-family:var(--mono);font-size:11.8px;line-height:1.55;overflow-x:auto;
+  border:1px solid rgba(255,255,255,.08);white-space:pre-wrap;word-break:break-word;
+}
+.det-note{
+  margin-top:10px;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.45;
+  background:var(--fresh-tint);color:var(--fresh-text);
+}
+.det-note.heat{background:var(--heat-tint);color:var(--heat-press);border:1px solid var(--heat-tint-line)}
 
 /* cards & code */
 .grid-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -123,8 +216,8 @@ section.alt{background:var(--surface)}
 .card code{font-family:var(--mono);font-size:13.5px;padding:1px 6px;border-radius:6px;background:var(--surface)}
 
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
-pre{margin:0;background:var(--plum);color:#efe9f2;border-radius:12px;padding:18px 20px;font-family:var(--mono);font-size:13px;line-height:1.65;overflow-x:auto;border:1px solid rgba(255,255,255,.08)}
-pre .c{color:var(--plum-text)} pre .h{color:var(--heat-on-dark)} pre .g{color:#7fcf8e}
+pre.term{margin:0;background:var(--plum);color:#efe9f2;border-radius:12px;padding:18px 20px;font-family:var(--mono);font-size:13px;line-height:1.65;overflow-x:auto;border:1px solid rgba(255,255,255,.08)}
+pre.term .c{color:var(--plum-text)} pre.term .h{color:var(--heat-on-dark)} pre.term .g{color:#7fcf8e}
 
 table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--ground);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
@@ -141,38 +234,27 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:1
 footer .right{margin-left:auto;display:flex;gap:18px}
 footer a{text-decoration:none}
 
+@media (max-width:920px){
+  .arch-detail{grid-template-columns:1fr}
+}
 @media (max-width:860px){
   .menu,.tools .ibtn,.mark .tag,.strip .right{display:none}
   .grid-4,.two{grid-template-columns:1fr}
-  .canvas-frame{height:520px}
 }
 </style>
 <script>
 (function(){
   var root=document.documentElement, key='tided-theme';
   try{var v=localStorage.getItem(key); if(v==='light'||v==='dark') root.setAttribute('data-theme',v);}catch(e){}
-  function activeMood(){
-    var cur=root.getAttribute('data-theme');
-    if(cur==='light') return 'porcelain';
-    if(cur==='dark') return 'plum';
-    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'porcelain' : 'plum';
-  }
-  function syncFrame(){
-    var f=document.getElementById('arch-frame');
-    if(f && f.contentWindow){ try{ f.contentWindow.postMessage({mood:activeMood()}, location.origin); }catch(e){} }
-  }
   function label(){ var l=document.getElementById('theme-label'); if(l) l.textContent=root.getAttribute('data-theme')||'system'; }
   document.addEventListener('DOMContentLoaded',function(){
     label();
-    var f=document.getElementById('arch-frame');
-    if(f){ f.addEventListener('load', syncFrame); }
     var b=document.getElementById('theme'); if(!b) return;
     b.addEventListener('click',function(){
       var cur=root.getAttribute('data-theme'), next=cur==='dark'?'light':cur==='light'?null:'dark';
       if(next) root.setAttribute('data-theme',next); else root.removeAttribute('data-theme');
       try{ next?localStorage.setItem(key,next):localStorage.removeItem(key);}catch(e){}
       label();
-      syncFrame();
     });
   });
 })();
@@ -184,26 +266,25 @@ footer a{text-decoration:none}
     <div class="wrap">
       <span>TIDED Open Source · Apache-2.0</span>
       <span class="sep"></span>
-      <span>one static Go binary · zero cloud account</span>
+      <span>5 public repos · single static Go binary · zero cloud account</span>
       <div class="right">
         <a href="../">home</a>
-        <a href="#visual-map">visual map</a>
+        <a href="#visual-map">architecture</a>
         <a href="#quickstart">quick start</a>
-        <a href="https://github.com/tided-io/tided">github</a>
+        <a href="https://github.com/tided-io">github</a>
       </div>
     </div>
   </div>
   <div class="site">
     <div class="wrap nav">
       <a class="mark" href="../" aria-label="TIDED home">
-        <span class="tile"><svg width="22" height="30" viewBox="-24.4 -33.5 454.7 626.1" role="img" aria-label="hammerhead mark"><path fill="#ffffff" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z M 200 325 L 203 325 L 206 328 L 206 331 L 202 334 L 197 330 Z M 200 287 L 205 288 L 210 294 L 209 300 L 202 305 L 196 303 L 193 299 L 194 291 Z M 199 241 L 205 242 L 211 249 L 211 256 L 205 262 L 198 262 L 194 260 L 190 253 L 192 246 Z M 194 201 L 202 199 L 211 204 L 213 208 L 213 214 L 207 222 L 197 223 L 190 217 L 189 208 Z M 197 155 L 205 155 L 209 157 L 214 165 L 213 173 L 209 178 L 205 180 L 197 180 L 192 177 L 189 172 L 189 163 Z"/></svg></span>
+        <span class="tile"><svg width="22" height="30" viewBox="-24.4 -33.5 454.7 626.1" role="img" aria-label="hammerhead mark"><path fill="#ffffff" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z"/></svg></span>
         <span><span class="word">TIDED</span><span class="tag">fresh context · modular open core</span></span>
       </a>
       <ul class="menu" aria-label="Site">
         <li><a href="../">Overview</a></li>
         <li><a class="cur" href="./">Open Source</a></li>
         <li><a href="../compare/">Compare Tiers</a></li>
-        <li><a href="../map/">Visual Map</a></li>
         <li><a href="../bot/">Bot Notice</a></li>
       </ul>
       <div class="tools">
@@ -211,7 +292,7 @@ footer a{text-decoration:none}
           <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor" stroke="none"/></svg>
           <span class="n" id="theme-label">system</span>
         </button>
-        <a class="btn" href="https://github.com/tided-io/tided">GitHub Repo ↗</a>
+        <a class="btn" href="https://github.com/tided-io/tided">GitHub ↗</a>
       </div>
     </div>
   </div>
@@ -226,12 +307,12 @@ footer a{text-decoration:none}
         <span class="pill heat">Single Static Go Binary · CGO_ENABLED=0</span>
       </div>
       <h1>Keep agent context fresh.<br>Stop it from breaking.</h1>
-      <p class="lede">TIDED is an Apache-2.0 local knowledge engine built around a modular core — modes, structural HTML5 lenses, hop-0 304 syncing, and compile-time read-only MCP. Built-in polite discovery cracks thin JS portals to clean feeds and heals moved 404 sources so your context stays alive across Claude Code, Codex, Antigravity, and local Hugging Face models.</p>
+      <p class="lede">TIDED is an Apache-2.0 local knowledge engine built around a modular core — modes, structural HTML5 lenses, file-agnostic readers, 63-bit freshness gates, hop-0 304 syncing, and compile-time read-only MCP. Built-in polite discovery cracks thin JS portals and heals moved 404 sources across Claude Code, Codex, Antigravity, and local Hugging Face models.</p>
       <div class="ctas">
         <a class="btn" href="https://github.com/tided-io/tided">tided-io/tided ↗</a>
         <a class="btn quiet" href="https://github.com/tided-io/tided-plugins">tided-plugins ↗</a>
         <a class="btn quiet" href="https://github.com/tided-io/tided-spec">tided-spec ↗</a>
-        <a class="btn quiet" href="#visual-map">Architecture Map</a>
+        <a class="btn quiet" href="#visual-map">Architecture</a>
         <a class="btn quiet" href="#quickstart">Quick Start</a>
       </div>
     </div>
@@ -242,17 +323,32 @@ footer a{text-decoration:none}
   <div class="wrap">
     <div class="sec-head">
       <div class="l">
-        <span class="eyebrow">interactive open-source architecture · 3 live lenses</span>
-        <h2>Explore repos, concentric core + plugins, and live workflows.</h2>
-        <p>Switch between the public repository ecosystem (<code>tided</code>, <code>tided-plugins</code>, <code>tided-spec</code>, <code>graphula</code>), the 3-ring concentric core + isolated plugin map, and four animated end-to-end workflows.</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn quiet" href="./architecture/">Open Full-Screen Architecture ↗</a>
-        <a class="btn quiet" href="../map/">Discovery Flow Canvas ↗</a>
+        <span class="eyebrow">interactive architecture · integrated inline</span>
+        <h2>Repos, concentric core + plugins, and live workflows.</h2>
+        <p>Switch lenses directly in the page — zero pop-outs, zero scrollbars. Click any repository, concentric core ring, plugin seam, or workflow stage to inspect its exact contract and command below.</p>
       </div>
     </div>
-    <div class="canvas-shell">
-      <iframe id="arch-frame" class="canvas-frame" src="./architecture/" title="TIDED Open Source interactive repos, core + plugins, and workflows architecture" loading="lazy"></iframe>
+
+    <div class="arch-panel" aria-label="Interactive TIDED Open Source architecture map">
+      <div class="arch-bar">
+        <div class="arch-tabs" id="archTabs" role="tablist">
+          <button class="active" role="tab" aria-selected="true" data-lens="repos">1 · Repos → Ecosystem</button>
+          <button role="tab" aria-selected="false" data-lens="core">2 · Core + Plugins</button>
+          <button role="tab" aria-selected="false" data-lens="workflows">3 · Live Workflows</button>
+        </div>
+        <div class="arch-pills" id="archPills"></div>
+      </div>
+
+      <div class="arch-subbar">
+        <span id="archStatus">Click any node in the diagram to inspect contracts, verified details, and CLI commands below.</span>
+        <div class="arch-legend" id="archLegend"></div>
+      </div>
+
+      <div class="arch-stage">
+        <svg id="archSvg" viewBox="0 0 1120 560" role="img" aria-label="TIDED Open Source architecture diagram"></svg>
+      </div>
+
+      <div class="arch-detail" id="archDetail" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -269,22 +365,22 @@ footer a{text-decoration:none}
       <div class="card">
         <span class="k">01 · Fresh Bounded Context</span>
         <h3>Current before the question — with cryptographic proof</h3>
-        <p>Keep one declarative <code>tided.toml</code> fresh on your machine with hop-0 conditional <code>304</code> GETs and hard byte/token safety ceilings. Every read over stdio <code>tided mcp</code> carries <code>sha256</code>, <code>source</code>, and <code>fresh_as_of</code> — and the MCP server has zero compile-time network authority.</p>
+        <p>Keep one declarative <code>tided.toml</code> fresh on your machine with hop-0 conditional <code>304</code> GETs, 63-bit operating-window bitmasks, and hard byte/token safety ceilings. Every read over stdio <code>tided mcp</code> carries <code>sha256</code>, <code>source</code>, and <code>fresh_as_of</code> — with zero compile-time network authority.</p>
       </div>
       <div class="card">
-        <span class="k">02 · Modular Core, Not Brittle Scraping</span>
-        <h3>Modes, HTML5 lenses, pluggable drivers &amp; Graphula gates</h3>
-        <p>Replace monolithic scrapers with composable pieces: pure HTML5 byte-span lenses (<code>pagecomp</code>), stripped-env <code>fetch-worker</code> subprocesses, drop-in Rust/Zig CDP or Playwright drivers (<code>tided-driver-&lt;slug&gt;</code>), and stateless 3-valued Graphula policy gates (<code>tided gate -input -</code>).</p>
+        <span class="k">02 · Modular Core + Isolated Plugins</span>
+        <h3>Lenses, file-agnostic readers, drivers &amp; Graphula gates</h3>
+        <p>Compose pure HTML5 byte-span lenses (<code>pagecomp</code>), built-in <code>csv</code>/<code>json-select</code> readers, crash-isolated subprocess plugins from <code>tided-plugins</code> (<code>tided-reader-pdf</code>, <code>tided-driver-*</code>, <code>tided-search-*</code>) speaking <code>tided-spec</code> JSON Schemas, and stateless 3-valued Graphula policy gates.</p>
       </div>
       <div class="card">
         <span class="k">03 · Stops Context From Breaking</span>
-        <h3>Polite discovery &amp; self-healing when sources move</h3>
-        <p>Start from BYOK seed search (<code>brave</code>, <code>google</code>, <code>searxng</code>, or <code>tided-search-&lt;slug&gt;</code>) or any URL. Crack thin JS portals to official RSS/sitemaps (<code>-mode surface</code>), recover broken 404 links (<code>-mode relocate</code>), or run bounded digs (<code>-mode dig</code>) without silently mutating disk.</p>
+        <h3>Polite discovery, CMS sitemaps &amp; 404 self-healing</h3>
+        <p>Start from BYOK seed search (<code>brave</code>, <code>google</code>, <code>searxng</code>) or multi-URL <code>-mode probe</code>. Parse gzipped <code>.xml.gz</code>, Google News <code>&lt;news:news&gt;</code>, Yoast/WordPress/Ghost/Shopify/Wix/SEOPress sitemaps, and strict <code>sitemap.txt</code>; recover broken 404s via <code>-mode relocate</code> without silently mutating disk.</p>
       </div>
       <div class="card">
         <span class="k">04 · One Truth Plane Across Every Agent</span>
-        <h3>Portable SKILL.md + local open-weight models</h3>
-        <p>Attach the included <code>skills/tided-discover/SKILL.md</code> to Claude Code, Codex, or Antigravity — or connect any local OpenAI-compatible Hugging Face / Ollama / vLLM server via <code>tided mcp</code> so small local models stay grounded without blowing context budgets.</p>
+        <h3>3-Layer read-only MCP + local open-weight models</h3>
+        <p>Attach <code>skills/tided-discover/SKILL.md</code> to Claude Code, Codex, or Antigravity — or connect any local Ollama / llama-server / vLLM model via <code>tided mcp</code> with <code>exposure = "structured"</code> raw-prose withholding.</p>
       </div>
     </div>
   </div>
@@ -295,12 +391,12 @@ footer a{text-decoration:none}
     <div class="sec-head">
       <div class="l">
         <span class="eyebrow">build &amp; run · live-verified</span>
-        <h2>From clone to live discovery in four commands.</h2>
+        <h2>From clone to live discovery in five commands.</h2>
       </div>
       <a class="btn quiet" href="https://github.com/tided-io/tided/blob/main/docs/user/local-models-and-agents.md">Agents &amp; Local HF Guide ↗</a>
     </div>
     <div class="two">
-      <pre><span class="c"># 1. Build static Go binary (macOS, Linux, Windows)</span>
+      <pre class="term"><span class="c"># 1. Build static Go binary (macOS, Linux, Windows)</span>
 <span class="c">$</span> git clone https://github.com/tided-io/tided.git &amp;&amp; cd tided
 <span class="c">$</span> CGO_ENABLED=0 go build -o ./tided ./cmd/tided
 
@@ -350,7 +446,7 @@ footer a{text-decoration:none}
       <div>
         <span class="eyebrow">polite crawling &amp; open boundary</span>
         <h3 style="margin-top:6px">Honors robots.txt by default. Commercial tiers build cleanly on top.</h3>
-        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>, checks <code>robots.txt</code>, and relies on hop-0 conditional <code>304</code> GETs. Every capability compiled into <code>tided-io/tided</code> runs locally under Apache-2.0 with zero metering; planned commercial workbench, deep spider, and enterprise tiers stay cleanly separate.</p>
+        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>, checks <code>robots.txt</code>, and relies on hop-0 conditional <code>304</code> GETs. Every capability compiled into <code>tided-io/tided</code>, <code>tided-plugins</code>, and <code>tided-spec</code> runs locally under Apache-2.0 with zero metering; planned commercial workbench, deep spider, and enterprise tiers stay cleanly separate.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href="https://github.com/tided-io/tided">Star / Fork on GitHub ↗</a>
@@ -364,16 +460,722 @@ footer a{text-decoration:none}
 
 <footer class="band">
   <div class="wrap">
-    <svg width="18" height="25" viewBox="-24.4 -33.5 454.7 626.1" aria-hidden="true"><path fill="#cdbfd0" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z M 200 325 L 203 325 L 206 328 L 206 331 L 202 334 L 197 330 Z M 200 287 L 205 288 L 210 294 L 209 300 L 202 305 L 196 303 L 193 299 L 194 291 Z M 199 241 L 205 242 L 211 249 L 211 256 L 205 262 L 198 262 L 194 260 L 190 253 L 192 246 Z M 194 201 L 202 199 L 211 204 L 213 208 L 213 214 L 207 222 L 197 223 L 190 217 L 189 208 Z M 197 155 L 205 155 L 209 157 L 214 165 L 213 173 L 209 178 L 205 180 L 197 180 L 192 177 L 189 172 L 189 163 Z"/></svg>
+    <svg width="18" height="25" viewBox="-24.4 -33.5 454.7 626.1" aria-hidden="true"><path fill="#cdbfd0" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z"/></svg>
     <span class="mono" style="color:#fff;font-weight:700">TIDED</span>
-    <span>open-core discovery &amp; local keeper · Apache-2.0</span>
+    <span>open-core fresh context &amp; discovery · Apache-2.0</span>
     <div class="right">
       <a href="../">Overview</a>
-      <a href="../map/">Visual Map</a>
-      <a href="https://github.com/tided-io/tided">GitHub</a>
+      <a href="../compare/">Compare Tiers</a>
+      <a href="https://github.com/tided-io">GitHub</a>
       <a href="../bot/">Bot</a>
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  const NS = 'http://www.w3.org/2000/svg';
+  const SHARK_D = 'M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z';
+
+  const TONE = {
+    heat:  'var(--heat)',
+    plum:  'var(--plum-hi)',
+    fresh: 'var(--fresh)',
+    blue:  'var(--blue)',
+    amber: 'var(--amber)',
+    coral: 'var(--coral)'
+  };
+
+  let state = { lens: 'repos', coreFilter: 'all', wf: 'discover', selectedId: null };
+
+  // =========================================================================
+  // LENS 1: REPOS -> ECOSYSTEM (1120 x 560, ZERO OVERFLOW)
+  // =========================================================================
+  const REPO_ZONES = [
+    { x: 14, y: 14, w: 278, h: 256, label: 'PUBLIC FRONT DOOR & BRAND' },
+    { x: 14, y: 286, w: 278, h: 260, label: 'OPEN-CORE PR STACK (PRs #9–#13)' },
+    { x: 312, y: 14, w: 496, h: 532, label: 'PUBLIC OPEN-SOURCE REPOS (APACHE-2.0)' },
+    { x: 828, y: 14, w: 278, h: 356, label: 'COMPOSABLE PEERS & AGENTS' },
+    { x: 828, y: 386, w: 278, h: 160, label: 'COMMERCIAL BOUNDARY (DR-003)' }
+  ];
+
+  const REPO_NODES = [
+    {
+      id: 'repo-site', x: 153, y: 94, w: 246, h: 86, tone: 'plum',
+      kicker: 'PUBLIC · GITHUB PAGES', title: 'tided-io/tided.io',
+      lines: ['Public showcase, tier compare', '& /bot crawler identity card.'],
+      badge: 'tided.io',
+      detail: {
+        kicker: 'PUBLIC SITE · tided-io/tided.io', title: 'Public Showcase & Crawler Notice',
+        desc: 'Serves tided.io, this integrated Open Source architecture canvas, the interactive Open vs Pro & Enterprise tier shift at /compare/, and the transparent crawler notice at /bot/.',
+        bullets: ['Single unified design system across dark and light modes', 'Zero third-party trackers or hosted badge dependencies', 'Links directly to all public repositories and schemas'],
+        cmd: 'https://tided.io/open-source/\nhttps://tided.io/compare/\nhttps://tided.io/bot/',
+        links: [['Compare Tiers ↗', '../compare/'], ['Bot Notice ↗', '../bot/']]
+      }
+    },
+    {
+      id: 'repo-org', x: 153, y: 204, w: 246, h: 86, tone: 'plum',
+      kicker: 'PUBLIC · ORG PROFILE', title: 'tided-io/.github',
+      lines: ['Markframe org profile, public repo', 'index, DCO & local CI rules.'],
+      badge: 'Markframe',
+      detail: {
+        kicker: 'ORG GOVERNANCE · tided-io/.github', title: 'Public Organization Profile & Guardrails',
+        desc: 'Presents the public repository ecosystem via Markframe dark/light SVGs and documents Conventional Commits, DCO Signed-off-by, and reproducible local sh hack/ci.sh gates.',
+        bullets: ['Lists strictly public Apache-2.0 repositories', 'Zero hosted CI sprawl — every repo carries one local gate'],
+        cmd: 'https://github.com/tided-io',
+        links: [['tided-io Org ↗', 'https://github.com/tided-io']]
+      }
+    },
+    {
+      id: 'repo-prs', x: 153, y: 418, w: 246, h: 190, tone: 'amber',
+      kicker: 'IN REVIEW · tided-io/tided', title: 'Active PR Stack (#9–#13)',
+      lines: ['#9  DR-007..009 drafts', '#10 Reader interface + exposure', '#11 63-bit freshness + Graphula', '#12 Discover feed & delay fixes', '#13 Gzip, News & CMS sitemaps'],
+      badge: 'all CI green',
+      detail: {
+        kicker: 'OPEN-CORE ROADMAP · tided-io/tided', title: 'Audited Open-Core Feature Stack',
+        desc: 'Every PR carries atomic DCO commits, independent pre-push audits, cross-OS CGO_ENABLED=0 builds, -race tests, and real Graphula acceptance proofs.',
+        bullets: [
+          'PR #9: Draft DR-007 (Freshness), DR-008 (3-Layer MCP), DR-009 (Reader & Ecosystem)',
+          'PR #10: internal/reader (csv, json-select, subprocess runner) + exposure=structured MCP fence',
+          'PR #11: internal/freshness (63-bit active-window bitmask, DST-exact clocks) + Graphula gates',
+          'PR #12 & #13: oEmbed filter, feed ranking, Crawl-delay caps, multi-URL probe, .xml.gz, Google News, 8+ CMS mappers, sitemap.txt'
+        ],
+        cmd: 'gh pr list --repo tided-io/tided --state open',
+        links: [['View Open PRs ↗', 'https://github.com/tided-io/tided/pulls']]
+      }
+    },
+    {
+      id: 'repo-spec', x: 560, y: 96, w: 380, h: 98, tone: 'blue',
+      kicker: 'CONTRACT REPO · APACHE-2.0', title: 'tided-io/tided-spec',
+      lines: ['6 Draft 2020-12 JSON Schemas & 8 golden fixtures', 'governing Core, Plugins, Freshness, Envelope & TOML.'],
+      badge: '6 schemas · 0 deps',
+      detail: {
+        kicker: 'CONTRACT REPO · tided-io/tided-spec', title: 'Canonical Open Wire Schemas',
+        desc: 'Single source of truth for every cross-process wire contract so Go, Rust, Python, or Zig plugins integrate cleanly without importing TIDED internals.',
+        bullets: [
+          'reader-request & reader-response (tided.reader/v1)',
+          'freshness-config & freshness-features (63-bit bitmask + 3 clocks)',
+          'envelope (provenance + exposure=structured) & tided-toml',
+          'Zero-dependency validator verified in sh hack/ci.sh (8/8 fixtures)'
+        ],
+        cmd: 'git clone https://github.com/tided-io/tided-spec.git\ncd tided-spec && sh hack/ci.sh',
+        links: [['tided-spec on GitHub ↗', 'https://github.com/tided-io/tided-spec']],
+        note: 'Additive evolution: optional fields use omitempty so older harnesses stay compatible.'
+      }
+    },
+    {
+      id: 'repo-core', x: 560, y: 280, w: 416, h: 138, tone: 'heat', isCore: true,
+      kicker: 'CORE ENGINE · APACHE-2.0 · SINGLE STATIC GO BINARY', title: 'tided-io/tided',
+      lines: ['7-pkg zero-dep core substrate + Reader interface +', '63-bit Freshness + Polite Discovery & CMS Sitemaps +', 'Compile-time Read-Only 3-Layer MCP Server.'],
+      badge: '16 Go pkgs · CGO_ENABLED=0',
+      detail: {
+        kicker: 'CORE REPO · tided-io/tided', title: 'Fresh, Bounded Context Engine',
+        desc: 'Keeps external web sources, feeds, CSV/JSON/PDF artifacts, and sitemaps fresh locally with hop-0 304 syncing, hard byte/token ceilings, and crash-isolated workers.',
+        bullets: [
+          'Ring 1 Substrate (7 pkgs): fetch, pagecomp, store, manifest, envelope, budget, robots',
+          'Ring 2 Engines: discover, reader, freshness, policy, mcpserver, search, news, upkeep',
+          'Compile-time read-only MCP: internal/mcpserver imports zero fetch/discover/search packages',
+          'Cross-OS static binaries: macOS arm64, Linux amd64, Windows amd64 (CGO_ENABLED=0)'
+        ],
+        cmd: 'git clone https://github.com/tided-io/tided.git\ncd tided && sh hack/ci.sh',
+        links: [['tided on GitHub ↗', 'https://github.com/tided-io/tided']],
+        note: 'Zero capability gates or metering — every local workflow stays Apache-2.0 forever.',
+        noteTone: 'heat'
+      }
+    },
+    {
+      id: 'repo-plugins', x: 560, y: 468, w: 380, h: 102, tone: 'fresh',
+      kicker: 'PLUGIN REPO · APACHE-2.0 · CRASH-ISOLATED', title: 'tided-io/tided-plugins',
+      lines: ['Standalone subprocess plugins over tided-spec JSON:', 'tided-reader-pdf · tided-driver-* · tided-search-*'],
+      badge: 'stripped env · pure Go',
+      detail: {
+        kicker: 'PLUGIN ECOSYSTEM · tided-io/tided-plugins', title: 'Isolated Subprocess Readers, Drivers & Search',
+        desc: 'Format-specific readers, custom browser drivers, and BYOK search adapters run as standalone child binaries so hostile files never crash or bloat the core keeper.',
+        bullets: [
+          'readers/pdf (tided-reader-pdf): pure-Go zero-dep PDF reader with /ASCII85Decode + /FlateDecode pipelines, indirect /Length, /ToUnicode CMaps, 8 MiB zip-bomb ceiling',
+          'tided-driver-<slug>: external browser/CDP or custom acquisition drivers',
+          'tided-search-<slug>: external BYOK seed search adapters (least-privilege env)'
+        ],
+        cmd: 'git clone https://github.com/tided-io/tided-plugins.git\ncd tided-plugins && sh hack/ci.sh',
+        links: [['tided-plugins on GitHub ↗', 'https://github.com/tided-io/tided-plugins']],
+        note: 'All 3-OS CGO_ENABLED=0 builds + -race tests verified in sh hack/ci.sh.'
+      }
+    },
+    {
+      id: 'peer-graphula', x: 967, y: 94, w: 246, h: 86, tone: 'blue',
+      kicker: 'EXTERNAL OPEN CORE · RUST', title: 'Graphula-io/graphula',
+      lines: ['Stateless 3-valued formula gate', '(determined / unresolved / conflicted).'],
+      badge: 'tided gate',
+      detail: {
+        kicker: 'COMPOSABLE PEER · graphula', title: 'Deterministic 3-Valued Policy Gates',
+        desc: 'Consumes null-honest JSONL from tided features or tided discover -mode probe -features for deterministic escalation and freshness routing without spending LLM tokens.',
+        bullets: ['discovery-escalation.graphula.json & freshness-policy.graphula.json included in examples/policy-gate/', 'Strictly optional — TIDED works standalone without graphula'],
+        cmd: 'tided discover -mode probe -features <urls...> \\\n  | tided gate -input - -graph discovery-escalation.graphula.json',
+        links: [['graphula ↗', 'https://github.com/Graphula-io/graphula']]
+      }
+    },
+    {
+      id: 'peer-lookup', x: 967, y: 198, w: 246, h: 86, tone: 'blue',
+      kicker: 'EXTERNAL OPEN CORE · RUST', title: 'graphula-lookup',
+      lines: ['Exact rational 2D regime atlas &', 'cliff-straddling uncertainty boxes.'],
+      badge: 'box-query',
+      detail: {
+        kicker: 'COMPOSABLE PEER · graphula-lookup', title: 'Cliff-Safe Uncertainty Atlases',
+        desc: 'Compiles freshness-rules.csv into an exact rational regime atlas so imprecise date-only headers are evaluated as intervals (invariant vs cliff_straddling).',
+        bullets: ['Proves whether an uncertainty box stays in one regime or straddles a staleness cliff', 'Zero floating-point drift (exact rational geometry)'],
+        cmd: 'graphula-lookup box-query --atlas freshness-atlas.json --x 6900 --dx 600 --y 0 --dy 0',
+        links: [['graphula-lookup ↗', 'https://github.com/Graphula-io/graphula-lookup']]
+      }
+    },
+    {
+      id: 'peer-agents', x: 967, y: 304, w: 246, h: 88, tone: 'fresh',
+      kicker: 'AGENT AGNOSTIC · MCP + SKILL', title: 'Claude · Codex · Antigravity',
+      lines: ['Plus local Hugging Face / Qwen', 'via read-only tided mcp & SKILL.md.'],
+      badge: 'read-only MCP',
+      detail: {
+        kicker: 'DOWNSTREAM CONSUMERS', title: 'One Local Truth Plane Across Every Agent',
+        desc: 'Any MCP host or local open-weight model server reads stamped, budget-bounded context without holding crawler credentials or network write authority.',
+        bullets: ['Tools: tided_status, tided_read, tided_grep + resources/list & resources/read', 'Portable skills/tided-discover/SKILL.md works across coding agents'],
+        cmd: 'tided mcp -project my-feeds'
+      }
+    },
+    {
+      id: 'peer-tiers', x: 967, y: 472, w: 246, h: 108, tone: 'coral', dashed: true,
+      kicker: 'PLANNED COMMERCIAL · DR-003', title: 'Pro · Deep Spider · Enterprise',
+      lines: ['macOS Space-Ocean UI, active XHR/', 'GraphQL & hosted liveness streams,', 'curated packs & team attestation.'],
+      badge: 'same open seams',
+      detail: {
+        kicker: 'DR-003 COMMERCIAL BOUNDARY', title: 'Clean Open-Core vs Commercial Tiers',
+        desc: 'Planned commercial tiers build strictly above the open wire contracts — never gating local CLI, MCP, readers, freshness, or polite discovery.',
+        bullets: ['Pro Workbench: native macOS Space-Ocean UI & visual rule builder', 'Pro Deep Spider: active XHR/GraphQL & hosted certificate/DNS liveness streams', 'Enterprise: multi-vantage witnessing, lineage graphs, SSO/RBAC, team MCP'],
+        cmd: 'See full comparison at https://tided.io/compare/',
+        links: [['Compare Open vs Pro & Enterprise ↗', '../compare/']],
+        note: 'Local safety budgets are never billing meters (DR-003).',
+        noteTone: 'heat'
+      }
+    }
+  ];
+
+  const REPO_EDGES = [
+    { from: 'repo-spec', to: 'repo-core', color: 'var(--blue)', anim: true, label: 'JSON Schemas' },
+    { from: 'repo-spec', to: 'repo-plugins', color: 'var(--blue)', anim: true, curve: 185, label: 'tided.reader/v1' },
+    { from: 'repo-core', to: 'repo-plugins', color: 'var(--fresh)', anim: true, label: 'stdin/stdout JSON' },
+    { from: 'repo-core', to: 'peer-graphula', color: 'var(--heat)', anim: true, label: 'features JSONL' },
+    { from: 'repo-core', to: 'peer-lookup', color: 'var(--blue)', anim: false, label: 'rules CSV' },
+    { from: 'repo-core', to: 'peer-agents', color: 'var(--fresh)', anim: true, label: 'read-only MCP' },
+    { from: 'repo-site', to: 'repo-core', color: 'var(--plum-hi)', anim: false },
+    { from: 'repo-org', to: 'repo-core', color: 'var(--plum-hi)', anim: false },
+    { from: 'repo-prs', to: 'repo-core', color: 'var(--amber)', anim: true, label: 'PRs #9–#13' },
+    { from: 'repo-plugins', to: 'peer-tiers', color: 'var(--coral)', anim: false, dashed: true, label: 'open seams' }
+  ];
+
+  // =========================================================================
+  // LENS 2: CONCENTRIC CORE + PLUGINS (1120 x 560)
+  // =========================================================================
+  const CX = 560, CY = 280;
+  const R1X = 186, R1Y = 110;
+  const R2X = 342, R2Y = 188;
+  const R3X = 462, R3Y = 232;
+
+  function polar(rx, ry, deg) {
+    const rad = (deg - 90) * Math.PI / 180;
+    return { x: Math.round(CX + rx * Math.cos(rad)), y: Math.round(CY + ry * Math.sin(rad)) };
+  }
+
+  const CORE_NODES = [
+    // Ring 1 (6 substrate nodes representing 7 zero-dep Go pkgs)
+    { id: 'c-fetch', ring: 'core', deg: 326, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/fetch', lines: ['fetch-worker · hop-0 304'],
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/fetch', desc: 'Isolated stripped-env fetch-worker runner with hop-0 conditional GET validation, HTTP/Chrome tiers, and external driver/reader dispatch.', bullets: ['Hop-0 validator security prevents cross-origin capture and bounce leaks', 'Crash containment keeps daemon and store alive when a worker fails'], cmd: 'tided sync -once' } },
+    { id: 'c-pagecomp', ring: 'core', deg: 26, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/pagecomp', lines: ['HTML5 lenses · spans'],
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/pagecomp', desc: 'Zero-dependency HTML5 structural lens extractor (tided.page-components/v1) emitting tables, links, boilerplate-stripped prose, exact byte spans, and static JS api_hints.', bullets: ['Zero JS execution; honest JSON null for unobserved lenses'], cmd: 'tided parse -mode components page.html' } },
+    { id: 'c-envelope', ring: 'core', deg: 88, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/envelope', lines: ['sha256 · exposure gate'],
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/envelope', desc: 'Wraps every read slice with fresh_as_of, changed_since, sha256, bytes, tokens_estimate, stale, truncated, and canonical IsRawProsePath/URI enforcement.', bullets: ['Enforces hard read budgets via internal/budget', 'Shared refusal rules across CLI and MCP'], cmd: 'tided read <module> -max-bytes 16384' } },
+    { id: 'c-store', ring: 'core', deg: 148, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/store', lines: ['versions · keep_raw'],
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/store', desc: 'Atomic local filesystem store holding versioned snapshots (keep_versions), conditional validators, reader indexes, optional keep_raw, and freshness clocks.', bullets: ['Preserves last good snapshot on error while flagging stale: true'], cmd: 'tided status -project my-feeds' } },
+    { id: 'c-manifest', ring: 'core', deg: 212, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/manifest', lines: ['strict tided.toml'],
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/manifest', desc: 'Strict TOML loader rejecting unknown keys fail-closed. Configures shapes, budgets, [module.freshness], reader + reader_options, keep_raw, and exposure.', bullets: ['Zero silent typo acceptance; validates finite floats and bounded intervals'], cmd: 'tided apply tided.toml' } },
+    { id: 'c-budget', ring: 'core', deg: 272, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'budget + robots', lines: ['caps · Crawl-delay'],
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/budget & internal/robots', desc: 'Hard local safety caps (bytes_per_fetch, bytes_per_read, tokens_per_read) and RFC 9309 robots.txt parser distinguishing WAF HTML challenges from explicit disallow.', bullets: ['Never billing or metering — strictly local safety ceilings (DR-003)'], cmd: 'bytes_per_fetch = "16MB"\nbytes_per_read = "64KB"\ntokens_per_read = 16000' } },
+
+    // Ring 2 (6 Open-Core Engines)
+    { id: 'e-discover', ring: 'engines', deg: 356, w: 172, h: 66, tone: 'plum', kicker: 'RING 2 · PR #12 + #13', title: 'internal/discover', lines: ['probe · surface · relocate', '.xml.gz · News · 8+ CMS'],
+      detail: { kicker: 'RING 2 · DISCOVERY & SELF-HEAL', title: 'internal/discover', desc: 'Polite HTTP/RSS/sitemap/404 discovery engine inside an isolated discover-worker. Handles multi-URL probe, bounded gzip sitemaps, Google News <news:news>, 8+ CMS mappers, locale demotion, and sitemap.txt.', bullets: ['WordPress oEmbed exclusion & primary /feed/ ranking', 'High Crawl-delay budget scaling & 404 relocation recovery'], cmd: 'tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE' } },
+    { id: 'e-reader', ring: 'engines', deg: 48, w: 162, h: 66, tone: 'plum', kicker: 'RING 2 · PR #10', title: 'internal/reader', lines: ['Reader interface · csv', 'json-select · keep_raw'],
+      detail: { kicker: 'RING 2 · FILE-AGNOSTIC READERS', title: 'internal/reader (DR-009)', desc: 'Converts CSV, JSON, PDF, or binary artifacts into deterministic structured indexes via a single Go interface and isolated external subprocess runner.', bullets: ['Built-in stdlib csv & json-select; external tided-reader-<slug> via tided.reader/v1'], cmd: 'reader = "csv"\nexposure = "structured"' } },
+    { id: 'e-mcp', ring: 'engines', deg: 112, w: 168, h: 66, tone: 'plum', kicker: 'RING 2 · DR-008', title: 'internal/mcpserver', lines: ['3-Layer Read-Only MCP', 'exposure=structured'],
+      detail: { kicker: 'RING 2 · AGENT BOUNDARY', title: 'internal/mcpserver', desc: 'Compile-time read-only stdio MCP server (zero fetch/discover/search imports) enforcing Layer 1 nonce framing and Layer 2 exposure=structured raw-prose withholding.', bullets: ['Immune to clientInfo.name="cli" spoofing and tided_grep raw leaks'], cmd: 'tided mcp -project my-feeds' } },
+    { id: 'e-freshness', ring: 'engines', deg: 178, w: 172, h: 66, tone: 'plum', kicker: 'RING 2 · PR #11', title: 'internal/freshness', lines: ['63-bit active bitmask', '3 clocks · DST-exact'],
+      detail: { kicker: 'RING 2 · FRESHNESS ENGINE', title: 'internal/freshness (DR-007)', desc: 'Compiles operating windows into a compact 63-bit bitmask (8 flags + 7 weekdays + 48 half-hour slots) with DST-exact elapsed clocks and embedded time/tzdata.', bullets: ['Separates fetched_at, version_captured_at, and null-honest source_as_of', 'Fail-closed error tier & optional background_refresh'], cmd: 'tided features -project my-feeds' } },
+    { id: 'e-policy', ring: 'engines', deg: 232, w: 162, h: 66, tone: 'plum', kicker: 'RING 2 · GATES', title: 'internal/policy', lines: ['features JSONL +', 'graphula/v1 bridge'],
+      detail: { kicker: 'RING 2 · FORMULA POLICY BRIDGE', title: 'internal/policy', desc: 'Exports null-honest JSONL rows from stored modules or live probes and invokes external graphula deterministically via tided gate.', bullets: ['Supports -graph projection and stdin piping (tided gate -input -)'], cmd: 'tided gate -input - -graph policy.graphula.json' } },
+    { id: 'e-search', ring: 'engines', deg: 294, w: 168, h: 66, tone: 'plum', kicker: 'RING 2 · LOOPS', title: 'search · news · upkeep', lines: ['BYOK seed search +', 'bounded loops'],
+      detail: { kicker: 'RING 2 · SEEDING & LOOPS', title: 'internal/search, internal/news & internal/upkeep', desc: 'BYOK seed search (Brave, Google CSE, SearXNG — zero SERP scraping, SSRF fail-closed) plus bounded news and reference upkeep loops.', bullets: ['Search API keys never enter discover-worker (least-privilege env)'], cmd: 'tided discover -search brave -query "CISA KEV" -mode surface' } },
+
+    // Ring 3 (5 Out-of-process Plugins, Contracts & Peers)
+    { id: 'p-pdf', ring: 'plugins', deg: 38, w: 158, h: 62, tone: 'fresh', kicker: 'tided-plugins', title: 'tided-reader-pdf', lines: ['Pure-Go PDF + CMap'],
+      detail: { kicker: 'ISOLATED PLUGIN · tided-plugins', title: 'tided-reader-pdf', desc: 'Zero-dep pure-Go PDF reader running in an isolated child process: /ASCII85Decode + /FlateDecode pipelines, indirect /Length, /ToUnicode CMaps, 8 MiB zip-bomb ceiling.', bullets: ['Speaks tided.reader/v1 JSON over stdin/stdout with stripped env'], cmd: 'reader = "pdf"\nkeep_raw = true\nexposure = "structured"' } },
+    { id: 'p-drivers', ring: 'plugins', deg: 320, w: 158, h: 62, tone: 'fresh', kicker: 'tided-plugins', title: 'driver-* & search-*', lines: ['CDP · Playwright · BYOK'],
+      detail: { kicker: 'ISOLATED PLUGINS · tided-plugins', title: 'tided-driver-<slug> & tided-search-<slug>', desc: 'Drop-in external acquisition drivers and search adapters isolated from the core binary.', bullets: ['Strict slug validation; crash containment preserves store'], cmd: 'driver = "cdp-rust"' } },
+    { id: 'p-agents', ring: 'plugins', deg: 94, w: 158, h: 62, tone: 'fresh', kicker: 'CONSUMERS', title: 'AI Agents & Local HF', lines: ['Claude · Codex · Qwen'],
+      detail: { kicker: 'CONSUMERS', title: 'Agent-Agnostic Context Delivery', desc: 'Works identically across Claude Code, Codex, Antigravity, and local Ollama / llama-server / vLLM setups.', bullets: ['Read-only MCP + portable SKILL.md'], cmd: 'tided mcp -project my-feeds' } },
+    { id: 'p-spec', ring: 'plugins', deg: 146, w: 158, h: 62, tone: 'blue', kicker: 'tided-spec', title: 'tided-spec (6)', lines: ['Draft 2020-12 Schemas'],
+      detail: { kicker: 'CONTRACTS · tided-spec', title: 'Canonical Open JSON Schemas', desc: 'Versioned Draft 2020-12 JSON Schemas + golden valid/invalid fixtures validated with zero external dependencies.', bullets: ['Shared contract across tided, tided-plugins, and external tools'], cmd: 'cd tided-spec && sh hack/ci.sh' } },
+    { id: 'p-graphula', ring: 'plugins', deg: 214, w: 158, h: 62, tone: 'blue', kicker: 'GRAPHULA-IO', title: 'graphula + lookup', lines: ['3-valued · cliff boxes'],
+      detail: { kicker: 'COMPOSABLE OPEN PEERS', title: 'graphula & graphula-lookup', desc: 'Deterministic Rust formula engine and exact rational 2D cliff-uncertainty lookup.', bullets: ['Zero LLM tokens spent on routine triage or freshness verdicts'], cmd: 'graphula-lookup compile-rules --rules freshness-rules.csv --out atlas.json' } }
+  ];
+
+  // =========================================================================
+  // LENS 3: 4 LIVE WORKFLOWS (1120 x 560, CLEAN 2-ROW FLOW)
+  // =========================================================================
+  const WORKFLOWS = {
+    discover: {
+      label: 'A · Discover & Sitemaps',
+      status: 'Workflow A: Multi-URL probe → Graphula escalation → CMS sitemaps (.xml.gz / Google News / locale rank) → 404 relocate → reviewable TOML.',
+      zones: [
+        { x: 16, y: 18, w: 1088, h: 248, label: 'PHASE 1 · ATOMIC MULTI-URL PROBE → DETERMINISTIC GRAPHULA TRIAGE → POLITE SURFACE & SITEMAPS' },
+        { x: 16, y: 292, w: 1088, h: 250, label: 'PHASE 2 · SIGNAL RANKING, BOUNDED DIG, 404 SELF-HEAL & PROPOSAL-ONLY MANIFEST' }
+      ],
+      nodes: [
+        { id: 'wa-1', step: '1', x: 160, y: 146, w: 248, h: 120, tone: 'heat', kicker: 'MULTI-URL PROBE', title: 'tided discover -mode probe', lines: ['1..N URLs or BYOK search.', 'Strictly 1 robots + 1 GET.', 'Emits null-honest JSONL.'], badge: '-features',
+          detail: { kicker: 'WORKFLOW A · STEP 1', title: 'Atomic Multi-URL Probe', desc: 'Observes each seed URL without recursion: HTTP status, robots outcome (catching WAF HTML challenges), Crawl-delay, feed count, thin SPA shell, and frame gaps.', bullets: ['Shared batch deadline; partial HTTP errors never abort batch', 'Worker crashes fail closed immediately'], cmd: 'tided discover -mode probe -features -timeout 90s https://www.govinfo.gov/app/collection/USCODE https://uscode.house.gov/download/download.shtml' } },
+        { id: 'wa-2', step: '2', x: 560, y: 146, w: 266, h: 120, tone: 'blue', kicker: 'GRAPHULA GATE', title: 'tided gate (escalation)', lines: ['Stateless 3-valued routing:', 'adopt_feed · surface · dig ·', 'adopt_non_html · relocate.'], badge: '0 defaulted',
+          detail: { kicker: 'WORKFLOW A · STEP 2', title: 'Deterministic Escalation Gate', desc: 'Evaluates discovery-escalation.graphula.json over probe JSONL so agents only escalate to heavier tiers when structural signals require it.', bullets: ['Zero LLM tokens spent on triage', 'Null-honest features prevent false defaults'], cmd: 'tided discover -mode probe -features <urls...> | tided gate -input - -graph examples/policy-gate/discovery-escalation.graphula.json -output action' } },
+        { id: 'wa-3', step: '3', x: 944, y: 146, w: 264, h: 120, tone: 'plum', kicker: 'CMS SITEMAP PARSER', title: 'surface · Sitemap Ecosystems', lines: ['Bounded .xml.gz (8 MiB cap),', 'Google News <news:news>,', '8+ CMS mappers, sitemap.txt.'], badge: 'PR #13',
+          detail: { kicker: 'WORKFLOW A · STEP 3', title: 'Sitemap Ecosystem & Corridor Parsing', desc: 'Parses Sitemaps.org XML, gzipped sitemaps, Google News 48h publication corridors, RSS/Atom/JSON Feed sitemaps, and strict plain-text sitemaps with XML depth/namespace isolation.', bullets: ['Blocks <image:loc> pollution and guards Astro empty xmlns:news', 'Polite once-per-origin CMS fallback (/sitemap_index.xml, /wp-sitemap.xml, /sitemaps.xml, /sitemap.txt)'], cmd: 'tided discover -mode surface -json https://www.govinfo.gov/app/collection/USCODE' } },
+        { id: 'wa-4', step: '4', x: 186, y: 420, w: 280, h: 122, tone: 'heat', kicker: 'RANK & POLITENESS', title: 'Feed, Locale & Delay Budgets', lines: ['Excludes WP oEmbed; ranks', '/feed/ #1; demotes non-match', 'locales; Crawl-delay safe.'], badge: 'PR #12 + #13',
+          detail: { kicker: 'WORKFLOW A · STEP 4', title: 'Polite Budgets & Signal Priority', desc: 'Sizes sitemap timeouts for Crawl-delay >= 10s, ranks newest UTC <lastmod> shards first, demotes nested regional locales on root seeds, and strips oEmbed noise.', bullets: ['Per-host locale isolation prevents cross-origin leaks', 'Never times out expanding archived multi-year shards'], cmd: 'limits_hit: ["sitemap_crawl_delay_capped"]' } },
+        { id: 'wa-5', step: '5', x: 560, y: 420, w: 270, h: 122, tone: 'amber', kicker: '404 / 410 SELF-HEAL', title: 'tided discover -mode relocate', lines: ['Scores sitemap URLs +', '<news:title> + 404 body +', 'legacy stems; verifies 200.'], badge: 'score 79 #1',
+          detail: { kicker: 'WORKFLOW A · STEP 5', title: 'Deterministic 404 Relocation Recovery', desc: 'Recovers moved sources using URL slug similarity, Google News <news:title>, 404 page navigation links, legacy extension stems (.shtml -> .html), and parent walks.', bullets: ['Verifies top candidates live for HTTP 200 + evidence SHA-256'], cmd: 'tided discover -mode relocate https://uscode.house.gov/download/download.shtml' } },
+        { id: 'wa-6', step: '6', x: 932, y: 420, w: 274, h: 122, tone: 'fresh', kicker: 'PROPOSAL ONLY', title: 'tided discover -emit-toml', lines: ['Emits one valid tided.toml', 'proposal (never auto-writes', 'disk or mutates store).'], badge: 'reviewable',
+          detail: { kicker: 'WORKFLOW A · STEP 6', title: 'Reviewable Manifest Proposal', desc: 'Synthesizes a clean, manifest.Load-verified tided.toml block ready for git review without ever modifying local config behind your back.', bullets: ['Multi-URL probes merge cleanly into one [project] manifest'], cmd: 'tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE' } }
+      ],
+      edges: [
+        { from: 'wa-1', to: 'wa-2', color: 'var(--heat)', anim: true, label: 'JSONL' },
+        { from: 'wa-2', to: 'wa-3', color: 'var(--blue)', anim: true, label: 'action' },
+        { from: 'wa-3', to: 'wa-4', color: 'var(--plum-hi)', anim: true, label: 'rank + cap' },
+        { from: 'wa-4', to: 'wa-5', color: 'var(--amber)', anim: true, label: 'on 404' },
+        { from: 'wa-5', to: 'wa-6', color: 'var(--fresh)', anim: true, label: 'verified 200' }
+      ]
+    },
+
+    reader: {
+      label: 'B · Sync & Reader Plugins',
+      status: 'Workflow B: Polite hop-0 304 fetch inside stripped-env fetch-worker → built-in CSV/JSON or isolated tided-reader-pdf → atomic store.',
+      zones: [
+        { x: 16, y: 18, w: 1088, h: 248, label: 'STEP 1–2 · POLITE CONDITIONAL SYNC INSIDE CRASH-ISOLATED fetch-worker' },
+        { x: 16, y: 292, w: 1088, h: 250, label: 'STEP 3–4 · FILE-AGNOSTIC Go Reader INTERFACE (CORE + tided-plugins) → ATOMIC STORE' }
+      ],
+      nodes: [
+        { id: 'wb-1', step: '1', x: 240, y: 146, w: 340, h: 118, tone: 'heat', kicker: 'MANIFEST & SCHEDULER', title: 'tided sync -once / daemon', lines: ['Strict tided.toml (reader, keep_raw,', 'exposure) + robots.txt + per-origin', 'pacing + bytes_per_fetch cap.'], badge: 'CGO_ENABLED=0',
+          detail: { kicker: 'WORKFLOW B · STEP 1', title: 'Manifest-Driven Sync', desc: 'Validates tided.toml strictly (rejecting typos fail-closed) and dispatches each due module into its own stripped-env fetch-worker process.', bullets: ['Supports http, chrome, and external tided-driver-<slug>'], cmd: 'tided sync -once' } },
+        { id: 'wb-2', step: '2', x: 800, y: 146, w: 380, h: 118, tone: 'heat', kicker: 'ISOLATED fetch-worker', title: 'Hop-0 Conditional GET (304)', lines: ['Sends & captures ETag / Last-Modified', 'strictly at hop == 0. Rejects unsolicited', '304s. Crash containment protects store.'], badge: 'zero-diff 304',
+          detail: { kicker: 'WORKFLOW B · STEP 2', title: 'Hop-0 Conditional GET Security', desc: 'Prevents cross-origin validator capture, A->B->A bounce leaks, and infinite-304 loops while eliminating redundant downloads.', bullets: ['Prior good snapshot is preserved on error with stale: true'], cmd: 'If-None-Match / If-Modified-Since (hop == 0 only)' } },
+        { id: 'wb-3', step: '3a', x: 204, y: 420, w: 290, h: 122, tone: 'plum', kicker: 'CORE BUILT-IN (STDLIB)', title: 'reader = "csv" | "json-select"', lines: ['Column projection, sort_by,', 'max_rows & JSON field select.', 'Zero third-party deps.'], badge: 'built-in',
+          detail: { kicker: 'WORKFLOW B · STEP 3A', title: 'Built-in Stdlib Readers', desc: 'Turns large raw CSV or JSON feeds (like CISA KEV) into compact, schema-stable indexes before storage and agent delivery.', bullets: ['Keeps bulky raw arrays out of agent context windows'], cmd: 'reader = "json-select"\n[module.reader_options]\nselect = ["title", "catalogVersion", "count"]' } },
+        { id: 'wb-4', step: '3b', x: 560, y: 420, w: 300, h: 122, tone: 'fresh', kicker: 'ISOLATED tided-plugins', title: 'tided-reader-pdf (v1)', lines: ['Subprocess over stdin/stdout.', '/ASCII85 + /Flate pipelines,', 'indirect /Length & ToUnicode.'], badge: '8 MiB cap',
+          detail: { kicker: 'WORKFLOW B · STEP 3B', title: 'Isolated External PDF Reader', desc: 'Pure-Go zero-dep PDF extractor running in an isolated child process with stripped env and 8 MiB decompressed zip-bomb ceiling.', bullets: ['Extracts ISO 32000-1 /ModDate as RFC3339 source_as_of', 'Fail-closed on encrypted or malformed PDFs'], cmd: 'reader = "pdf"\nkeep_raw = true\nexposure = "structured"' } },
+        { id: 'wb-5', step: '4', x: 924, y: 420, w: 288, h: 122, tone: 'blue', kicker: 'ATOMIC LOCAL STORE', title: 'index + shielded raw', lines: ['Structured index is default.', 'Optional keep_raw stays', 'withheld from structured MCP.'], badge: 'sha256',
+          detail: { kicker: 'WORKFLOW B · STEP 4', title: 'Separated Structured Index & Raw Bytes', desc: 'Agents read concise structured extractions; operators retain local raw artifacts when keep_raw = true without exposing raw prose to MCP.', bullets: ['Boilerplate-stripped change detection avoids noisy version churn'], cmd: 'tided read <module> -project my-feeds' } }
+      ],
+      edges: [
+        { from: 'wb-1', to: 'wb-2', color: 'var(--heat)', anim: true, label: 'stripped env' },
+        { from: 'wb-2', to: 'wb-3', color: 'var(--plum-hi)', anim: true, label: 'csv / json' },
+        { from: 'wb-2', to: 'wb-4', color: 'var(--fresh)', anim: true, label: 'tided.reader/v1' },
+        { from: 'wb-3', to: 'wb-5', color: 'var(--blue)', anim: true },
+        { from: 'wb-4', to: 'wb-5', color: 'var(--fresh)', anim: true, label: 'ReaderOutput' }
+      ]
+    },
+
+    freshness: {
+      label: 'C · 63-Bit Freshness & Graphula',
+      status: 'Workflow C: 63-bit operating-window bitmask + DST-exact 3 clocks → null-honest features JSONL → Graphula 3-valued gate + graphula-lookup cliff boxes.',
+      zones: [
+        { x: 16, y: 18, w: 1088, h: 248, label: 'STEP 1–2 · 63-BIT PACKED BITMASK & DST-EXACT 3 CLOCKS → NULL-HONEST FEATURE EXPORT' },
+        { x: 16, y: 292, w: 1088, h: 250, label: 'STEP 3 · DUAL DETERMINISTIC POLICY EVALUATION (graphula + graphula-lookup)' }
+      ],
+      nodes: [
+        { id: 'wc-1', step: '1', x: 196, y: 146, w: 298, h: 122, tone: 'heat', kicker: '[module.freshness] · DR-007', title: '63-Bit Window Bitmask', lines: ['8 flags + 7 weekdays + 48', 'half-hour slots + embedded', 'tzdata (down to 1s sched).'], badge: 'DST-exact',
+          detail: { kicker: 'WORKFLOW C · STEP 1', title: 'Compact 63-Bit Operating-Window Mask', desc: 'Encodes resolution, weekdays, half-hour slots, exact ranges, and optional background_refresh into a single integer exported to Graphula.', bullets: ['Embedded time/tzdata ensures identical math on macOS, Linux, and Windows'], cmd: '[module.freshness]\ntimezone = "America/New_York"\ndays = ["Mon","Tue","Wed","Thu","Fri"]\nhours = ["09:00-17:00"]\nfresh_for = "1h"' } },
+        { id: 'wc-2', step: '2', x: 560, y: 146, w: 296, h: 122, tone: 'plum', kicker: '3 INDEPENDENT CLOCKS', title: 'ActiveElapsed & Tiers', lines: ['fetched_at · version_captured', '· source_as_of (null-honest).', 'Fail-closed errored tier.'], badge: 'active_now',
+          detail: { kicker: 'WORKFLOW C · STEP 2', title: 'Active Aging, Silence & Error Tiers', desc: 'Pauses aging outside configured hours, separates silent sources from failed fetches, and never fakes "0" when source_as_of is absent.', bullets: ['ZoneBounds/FixedZone handles DST spring-forward and fall-back accurately'], cmd: 'active_now=true active_age_s=14 source_age_s=null' } },
+        { id: 'wc-3', step: '3', x: 924, y: 146, w: 292, h: 122, tone: 'heat', kicker: 'tided features JSONL', title: 'Policy Feature Export', lines: ['Canonical graphula/v1 rows', 'matching tided-spec JSON', 'Schema (null-honest).'], badge: 'graphula/v1',
+          detail: { kicker: 'WORKFLOW C · STEP 3', title: 'Null-Honest Feature JSONL', desc: 'Streams one canonical JSONL row per module directly into tided gate or graphula-lookup.', bullets: ['Validated against freshness-features.schema.json in tided-spec'], cmd: 'tided features -project my-feeds | tided gate -input - -graph freshness-policy.graphula.json' } },
+        { id: 'wc-4', step: '4a', x: 310, y: 420, w: 430, h: 122, tone: 'blue', kicker: 'graphula · 3-VALUED LOGIC', title: 'freshness-policy.graphula.json', lines: ['Off-hours -> determined(trust).', 'Active + null source_as_of ->', 'unresolved(missing: source_age_s).'], badge: '0 defaulted',
+          detail: { kicker: 'WORKFLOW C · STEP 4A', title: 'Deterministic 3-Valued Verdicts', desc: 'Covers all 5 freshness triggers (first_catchup, time_based, event_based corridor, forced, material_change) with partial-query early exit.', bullets: ['Zero silent defaults — missing evidence surfaces explicitly as unresolved'], cmd: 'tided gate -input - -graph examples/policy-gate/freshness-policy.graphula.json -output verdict' } },
+        { id: 'wc-5', step: '4b', x: 810, y: 420, w: 430, h: 122, tone: 'fresh', kicker: 'graphula-lookup · RATIONAL 2D ATLAS', title: 'freshness-rules.csv → box-query', lines: ['Safe interval -> invariant(trust, H=0).', 'Boundary -> cliff_straddling([refresh,', 'trust], H=0.8113, escalate=true).'], badge: '4 regimes / 4 cliffs',
+          detail: { kicker: 'WORKFLOW C · STEP 4B', title: 'Cliff-Safe Uncertainty Boxes', desc: 'Evaluates date-only HTTP headers as exact rational intervals instead of pretending a date has second-level precision.', bullets: ['Flags cliff-straddling intervals for targeted refresh instead of guessing'], cmd: 'graphula-lookup box-query --atlas freshness-atlas.json --x 6900 --dx 600 --y 0 --dy 0' } }
+      ],
+      edges: [
+        { from: 'wc-1', to: 'wc-2', color: 'var(--heat)', anim: true, label: 'bitmask' },
+        { from: 'wc-2', to: 'wc-3', color: 'var(--plum-hi)', anim: true, label: '3 clocks' },
+        { from: 'wc-3', to: 'wc-4', color: 'var(--blue)', anim: true, label: 'JSONL batch' },
+        { from: 'wc-3', to: 'wc-5', color: 'var(--fresh)', anim: true, label: 'box-query' }
+      ]
+    },
+
+    mcp: {
+      label: 'D · 3-Layer Read-Only MCP',
+      status: 'Workflow D: Local store → stamped envelope → 3-Layer defense (nonce fence, exposure=structured, compile-time zero-network MCP) → any agent.',
+      zones: [
+        { x: 16, y: 18, w: 1088, h: 248, label: 'LOCAL SNAPSHOT → STAMPED BOUNDED ENVELOPE → 3-LAYER UNTRUSTED-CONTENT FENCE (DR-008)' },
+        { x: 16, y: 292, w: 1088, h: 250, label: 'COMPILE-TIME READ-ONLY MCP DELIVERY TO ANY AGENT OR LOCAL MODEL' }
+      ],
+      nodes: [
+        { id: 'wd-1', step: '1', x: 196, y: 146, w: 286, h: 120, tone: 'heat', kicker: 'LOCAL SNAPSHOTS', title: 'store → internal/envelope', lines: ['Stamps sha256, fresh_as_of,', 'changed_since, stale, bytes,', 'tokens_estimate & truncated.'], badge: 'hard caps',
+          detail: { kicker: 'WORKFLOW D · STEP 1', title: 'Bounded Provenance Envelope', desc: 'Reads strictly from local disk snapshots under bytes_per_read and tokens_per_read ceilings — never triggering outbound HTTP fetches on agent reads.', bullets: ['Surfaces staleness and truncation explicitly in metadata'], cmd: 'tided read <module> -max-bytes 16384' } },
+        { id: 'wd-2', step: 'L1', x: 560, y: 146, w: 286, h: 120, tone: 'amber', kicker: 'LAYER 1 · DR-008', title: 'Metadata + Nonce Fence', lines: ['Separates trusted JSON meta', 'from untrusted content behind', 'a per-read nonce tag.'], badge: 'CLI framing=none',
+          detail: { kicker: 'LAYER 1 · CONTENT FRAMING', title: 'Two-Block Metadata + Nonce Boundary', desc: 'Isolates untrusted web text for LLM callers while keeping sha256 computed over unaltered bytes and leaving CLI output clean by default.', bullets: ['Reduces prompt-injection confusion between envelope fields and remote text'] } },
+        { id: 'wd-3', step: 'L2', x: 924, y: 146, w: 290, h: 120, tone: 'heat', kicker: 'LAYER 2 · PR #10', title: 'exposure = "structured"', lines: ['Hides /raw in resources/list,', 'blocks tided_read & tided_grep', 'raw even on spoofed "cli".'], badge: 'spoof-proof',
+          detail: { kicker: 'LAYER 2 · CONSTRAINED OUTPUT', title: 'exposure = "structured" Enforcement', desc: 'For high-stakes modules, MCP agents only see deterministic reader output — raw prose is refused across resources/list, resources/read, tided_read, and tided_grep.', bullets: ['Immune to clientInfo.name="cli" spoofing over MCP'], cmd: 'exposure = "structured"' } },
+        { id: 'wd-4', step: 'L3', x: 310, y: 420, w: 420, h: 122, tone: 'fresh', kicker: 'LAYER 3 · COMPILE-TIME BOUNDARY', title: 'Zero-Network internal/mcpserver', lines: ['Imports ZERO fetch, discover, or search', 'packages. Physically cannot crawl, fetch,', 'or mutate tided.toml during tool calls.'], badge: 'read-only',
+          detail: { kicker: 'LAYER 3 · ARCHITECTURAL ISOLATION', title: 'Compile-Time Read-Only MCP', desc: 'Even under prompt injection, tided mcp has zero compiled code paths to make outbound requests or modify manifests.', bullets: ['Strict separation from proposal-only tided discover'] } },
+        { id: 'wd-5', step: '2', x: 810, y: 420, w: 420, h: 122, tone: 'blue', kicker: 'STDIO JSON-RPC · AGENT AGNOSTIC', title: 'Claude · Codex · Antigravity · Qwen', lines: ['Tools: tided_status · tided_read · tided_grep', 'Resources: tided://<project>/<module>', 'Zero crawler credentials in agent env.'], badge: 'tided mcp',
+          detail: { kicker: 'WORKFLOW D · DELIVERY', title: 'Grounded Context for Any Agent', desc: 'One local MCP server powers cloud coding agents and local open-weight models alike without blowing context windows.', bullets: ['21/24 correct with 0/24 stale at 1,932 avg tokens in Qwen3-30B-A3B benchmark'], cmd: 'tided mcp -project my-feeds' } }
+      ],
+      edges: [
+        { from: 'wd-1', to: 'wd-2', color: 'var(--amber)', anim: true, label: 'envelope' },
+        { from: 'wd-2', to: 'wd-3', color: 'var(--heat)', anim: true, label: 'filter raw' },
+        { from: 'wd-3', to: 'wd-4', color: 'var(--fresh)', anim: true, label: 'read-only' },
+        { from: 'wd-4', to: 'wd-5', color: 'var(--blue)', anim: true, label: 'MCP stdio' }
+      ]
+    }
+  };
+
+  // =========================================================================
+  // RESPONSIVE PURE-SVG RENDERER (ZERO CLIPPING, ZERO SCROLLBARS)
+  // =========================================================================
+  const svg = document.getElementById('archSvg');
+  const pillsEl = document.getElementById('archPills');
+  const statusEl = document.getElementById('archStatus');
+  const legendEl = document.getElementById('archLegend');
+  const detailEl = document.getElementById('archDetail');
+
+  function el(tag, attrs) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    return e;
+  }
+
+  function addText(parent, x, y, text, attrs) {
+    const t = el('text', Object.assign({ x, y }, attrs || {}));
+    t.textContent = text;
+    parent.appendChild(t);
+    return t;
+  }
+
+  function drawZones(zones) {
+    zones.forEach(z => {
+      svg.appendChild(el('rect', {
+        x: z.x, y: z.y, width: z.w, height: z.h, rx: 14,
+        fill: 'var(--stage-zone)', stroke: 'var(--line-2)', 'stroke-width': 1, 'stroke-dasharray': '5 5'
+      }));
+      addText(svg, z.x + 12, z.y + 18, z.label, {
+        fill: 'var(--muted)', 'font-family': 'var(--mono)', 'font-size': 9.5, 'font-weight': 700, 'letter-spacing': '0.08em'
+      });
+    });
+  }
+
+  function drawEdges(edges, byId) {
+    edges.forEach(e => {
+      const a = byId[e.from], b = byId[e.to];
+      if (!a || !b) return;
+      let d, lx, ly;
+      if (e.curve) {
+        const mx = (a.x + b.x) / 2 + e.curve;
+        const my = (a.y + b.y) / 2;
+        d = `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`;
+        lx = (a.x + b.x) / 2 + e.curve * 0.52;
+        ly = my;
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y;
+        d = `M ${a.x} ${a.y} C ${a.x + dx * 0.42} ${a.y + dy * 0.12}, ${b.x - dx * 0.42} ${b.y - dy * 0.12}, ${b.x} ${b.y}`;
+        lx = (a.x + b.x) / 2;
+        ly = (a.y + b.y) / 2;
+      }
+      const p = el('path', {
+        d, fill: 'none', stroke: e.color || 'var(--line-2)',
+        'stroke-width': 1.7, 'stroke-opacity': e.dashed ? 0.55 : 0.42
+      });
+      if (e.dashed) p.setAttribute('stroke-dasharray', '5 5');
+      svg.appendChild(p);
+      if (e.anim) {
+        svg.appendChild(el('path', {
+          d, fill: 'none', stroke: e.color || 'var(--heat)',
+          'stroke-width': 2.5, 'stroke-opacity': 0.92, 'stroke-linecap': 'round', class: 'arch-flow'
+        }));
+      }
+      if (e.label) {
+        const lw = Math.max(58, e.label.length * 6.2 + 16);
+        svg.appendChild(el('rect', {
+          x: lx - lw / 2, y: ly - 9.5, width: lw, height: 19, rx: 6,
+          fill: 'var(--stage-edge-pill)', stroke: 'var(--line-2)', 'stroke-width': 1
+        }));
+        addText(svg, lx, ly + 3.2, e.label, {
+          fill: 'var(--muted-2)', 'font-family': 'var(--mono)', 'font-size': 9.2,
+          'font-weight': 600, 'text-anchor': 'middle'
+        });
+      }
+    });
+  }
+
+  function drawCard(n, onPick) {
+    const g = el('g', {
+      class: 'arch-node' + (state.selectedId === n.id ? ' selected' : '') + (n.dim ? ' dim' : ''),
+      role: 'button', tabindex: '0', 'aria-label': n.title
+    });
+    const x0 = n.x - n.w / 2, y0 = n.y - n.h / 2;
+    const toneColor = TONE[n.tone || 'plum'] || 'var(--plum-hi)';
+    const rect = el('rect', {
+      class: 'node-rect', x: x0, y: y0, width: n.w, height: n.h, rx: 11,
+      fill: n.isCore ? 'var(--stage-card-core)' : 'var(--stage-card)',
+      stroke: toneColor, 'stroke-width': n.isCore ? 2 : 1.4, 'stroke-opacity': 0.72
+    });
+    if (n.dashed) rect.setAttribute('stroke-dasharray', '5 4');
+    g.appendChild(rect);
+
+    // Subtle top accent bar
+    g.appendChild(el('rect', {
+      x: x0 + 10, y: y0, width: Math.min(54, n.w - 20), height: 2.5, rx: 1.2,
+      fill: toneColor
+    }));
+
+    const padX = x0 + 12;
+    let curY = y0 + 17;
+
+    // Kicker + optional step pill
+    addText(g, padX, curY, n.kicker, {
+      fill: toneColor, 'font-family': 'var(--mono)', 'font-size': 8.6, 'font-weight': 700, 'letter-spacing': '0.07em'
+    });
+    if (n.step) {
+      const sx = x0 + n.w - 17, sy = y0 + 15;
+      g.appendChild(el('circle', { cx: sx, cy: sy, r: 9.5, fill: 'var(--heat)' }));
+      addText(g, sx, sy + 3.2, n.step, {
+        fill: '#ffffff', 'font-family': 'var(--mono)', 'font-size': 9.2, 'font-weight': 700, 'text-anchor': 'middle'
+      });
+    }
+
+    // Optional mini shark on core hero card
+    let titleX = padX;
+    if (n.isCore) {
+      const m = el('g', { transform: `translate(${x0 + n.w - 44}, ${y0 + 14})` });
+      m.appendChild(el('rect', { width: 32, height: 36, rx: 8, fill: '#4a2150' }));
+      const sh = el('g', { transform: 'translate(6,5) scale(0.05)' });
+      sh.appendChild(el('path', { d: SHARK_D, fill: '#ffffff', 'fill-rule': 'evenodd' }));
+      m.appendChild(sh);
+      g.appendChild(m);
+    }
+
+    // Title
+    curY += 17;
+    addText(g, titleX, curY, n.title, {
+      fill: 'var(--ink)', 'font-family': 'var(--sans)', 'font-size': n.isCore ? 14.5 : 12.6, 'font-weight': 700
+    });
+
+    // Body lines
+    (n.lines || []).forEach((ln, idx) => {
+      curY += idx === 0 ? 15 : 13.5;
+      addText(g, padX, curY, ln, {
+        fill: 'var(--muted-2)', 'font-family': 'var(--sans)', 'font-size': 10.6
+      });
+    });
+
+    // Bottom badge pill
+    if (n.badge) {
+      const bw = Math.min(n.w - 24, Math.max(58, n.badge.length * 5.9 + 14));
+      const by = y0 + n.h - 22;
+      g.appendChild(el('rect', {
+        x: padX, y: by, width: bw, height: 15, rx: 4,
+        fill: 'var(--stage-zone)', stroke: toneColor, 'stroke-width': 0.9, 'stroke-opacity': 0.55
+      }));
+      addText(g, padX + 7, by + 10.6, n.badge, {
+        fill: toneColor, 'font-family': 'var(--mono)', 'font-size': 8.6, 'font-weight': 600
+      });
+    }
+
+    const pick = () => { state.selectedId = n.id; onPick(n.detail); render(); };
+    g.addEventListener('click', pick);
+    g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+    svg.appendChild(g);
+  }
+
+  function renderDetail(d) {
+    if (!d) return;
+    const linksHtml = (d.links && d.links.length)
+      ? `<div class="det-links">${d.links.map(([lbl, href]) => `<a class="det-link" href="${href}">${lbl}</a>`).join('')}</div>`
+      : '';
+    const bulletsHtml = (d.bullets && d.bullets.length)
+      ? `<ul class="det-list">${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+      : '<p class="det-desc" style="margin:0">Click any connected node to compare boundaries.</p>';
+    const cmdHtml = d.cmd
+      ? `<pre class="det-code">${d.cmd.replace(/</g, '&lt;')}</pre>`
+      : '';
+    const noteHtml = d.note
+      ? `<div class="det-note ${d.noteTone || ''}">${d.note}</div>`
+      : '';
+
+    detailEl.innerHTML = `
+      <div class="det-col">
+        <div class="det-kicker">${d.kicker || 'TIDED OPEN SOURCE'}</div>
+        <div class="det-title">${d.title || ''}</div>
+        <p class="det-desc">${d.desc || ''}</p>
+        ${linksHtml}
+      </div>
+      <div class="det-col">
+        <h4>Key Contracts &amp; Capabilities</h4>
+        ${bulletsHtml}
+      </div>
+      <div class="det-col">
+        <h4>Command / Verification</h4>
+        ${cmdHtml}${noteHtml}
+      </div>
+    `;
+  }
+
+  function renderRepos() {
+    pillsEl.innerHTML = '';
+    statusEl.textContent = '5 public repositories (Apache-2.0) + composable Graphula peers + hard DR-003 commercial boundary.';
+    legendEl.innerHTML = `
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--heat)"></span>Core Repo</span>
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--blue)"></span>Schemas &amp; Graphula</span>
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--fresh)"></span>Plugins &amp; Agents</span>
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--coral)"></span>Commercial Line</span>
+    `;
+    drawZones(REPO_ZONES);
+    const byId = Object.fromEntries(REPO_NODES.map(n => [n.id, n]));
+    drawEdges(REPO_EDGES, byId);
+    REPO_NODES.forEach(n => drawCard(n, renderDetail));
+    const cur = byId[state.selectedId] || byId['repo-core'];
+    state.selectedId = cur.id;
+    renderDetail(cur.detail);
+  }
+
+  function renderCore() {
+    pillsEl.innerHTML = [['all', 'All 3 Rings'], ['core', 'Ring 1 · Substrate'], ['engines', 'Ring 2 · Engines'], ['plugins', 'Ring 3 · Plugins & Peers']]
+      .map(([k, lbl]) => `<button class="arch-pill ${state.coreFilter === k ? 'active' : ''}" data-cf="${k}">${lbl}</button>`).join('');
+    pillsEl.querySelectorAll('[data-cf]').forEach(b => b.addEventListener('click', () => { state.coreFilter = b.dataset.cf; render(); }));
+    statusEl.textContent = 'Hammerhead core at dead center — Ring 1 zero-dep substrate, Ring 2 engines, Ring 3 out-of-process plugins & schemas.';
+    legendEl.innerHTML = `
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--heat)"></span>Ring 1 Substrate</span>
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--plum-hi)"></span>Ring 2 Engines</span>
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--fresh)"></span>Ring 3 Plugins</span>
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--blue)"></span>Schemas &amp; Graphula</span>
+    `;
+
+    // Concentric guide rings
+    [
+      { rx: R1X, ry: R1Y, color: 'var(--heat)', op: 0.48, dash: '' },
+      { rx: R2X, ry: R2Y, color: 'var(--plum-hi)', op: 0.36, dash: '6 5' },
+      { rx: R3X, ry: R3Y, color: 'var(--fresh)', op: 0.28, dash: '3 6' }
+    ].forEach(r => {
+      svg.appendChild(el('ellipse', {
+        cx: CX, cy: CY, rx: r.rx, ry: r.ry, fill: 'none',
+        stroke: r.color, 'stroke-width': 1.4, 'stroke-opacity': r.op, 'stroke-dasharray': r.dash
+      }));
+    });
+
+    const placed = CORE_NODES.map(n => {
+      const [rx, ry] = n.ring === 'core' ? [R1X, R1Y] : n.ring === 'engines' ? [R2X, R2Y] : [R3X, R3Y];
+      const p = polar(rx, ry, n.deg);
+      const dim = state.coreFilter !== 'all' && state.coreFilter !== n.ring;
+      return Object.assign({}, n, { x: p.x, y: p.y, dim });
+    });
+
+    placed.forEach(n => {
+      if (n.dim) return;
+      const stroke = TONE[n.tone] || 'var(--plum-hi)';
+      svg.appendChild(el('line', {
+        x1: CX, y1: CY, x2: n.x, y2: n.y,
+        stroke, 'stroke-width': n.ring === 'core' ? 1.5 : 1.1, 'stroke-opacity': n.ring === 'core' ? 0.35 : 0.22
+      }));
+      if (n.ring === 'core' || state.selectedId === n.id) {
+        svg.appendChild(el('line', {
+          x1: CX, y1: CY, x2: n.x, y2: n.y,
+          stroke, 'stroke-width': 2.2, 'stroke-opacity': 0.85, class: 'arch-flow-slow'
+        }));
+      }
+    });
+
+    // Dead-center Hammerhead Nucleus
+    const nuc = el('g', { class: 'arch-node' + (state.selectedId === 'nucleus' ? ' selected' : ''), role: 'button', tabindex: '0', 'aria-label': 'TIDED Core Nucleus' });
+    nuc.appendChild(el('circle', { class: 'node-rect', cx: CX, cy: CY, r: 52, fill: '#351333', stroke: 'var(--heat)', 'stroke-width': 2.2 }));
+    const sh = el('g', { transform: `translate(${CX - 15}, ${CY - 34}) scale(0.072)` });
+    sh.appendChild(el('path', { d: SHARK_D, fill: '#fcf9ff', 'fill-rule': 'evenodd' }));
+    nuc.appendChild(sh);
+    addText(nuc, CX, CY + 24, 'TIDED CORE', { fill: '#ffe3d1', 'font-family': 'var(--mono)', 'font-size': 9.2, 'font-weight': 700, 'text-anchor': 'middle', 'letter-spacing': '0.1em' });
+    addText(nuc, CX, CY + 36, 'CGO_ENABLED=0', { fill: '#cdbfd0', 'font-family': 'var(--mono)', 'font-size': 7.8, 'text-anchor': 'middle' });
+    const nucDetail = {
+      kicker: 'CONCENTRIC NUCLEUS · tided-io/tided', title: 'Single Static Go Core Binary',
+      desc: 'One static binary with zero CGO, zero circular dependencies, and strict process/privilege boundaries. Every outer engine and out-of-process plugin radiates cleanly from the 7 core packages.',
+      bullets: ['Ring 1 (Substrate): fetch, pagecomp, envelope, store, manifest, budget, robots', 'Ring 2 (Engines): discover, reader, freshness, policy, mcpserver, search, news, upkeep', 'Ring 3 (Plugins & Peers): tided-reader-pdf, driver-*, search-*, tided-spec, graphula, AI agents'],
+      cmd: 'CGO_ENABLED=0 go build -o ./tided ./cmd/tided',
+      note: 'Adding a new plugin or sitemap parser never weakens compile-time read-only MCP isolation.'
+    };
+    nuc.addEventListener('click', () => { state.selectedId = 'nucleus'; renderDetail(nucDetail); render(); });
+    svg.appendChild(nuc);
+
+    placed.forEach(n => drawCard(n, renderDetail));
+    const cur = placed.find(n => n.id === state.selectedId);
+    if (cur) renderDetail(cur.detail);
+    else if (state.selectedId === 'nucleus') renderDetail(nucDetail);
+    else { state.selectedId = 'e-discover'; renderDetail(placed.find(n => n.id === 'e-discover').detail); }
+  }
+
+  function renderWorkflows() {
+    const wf = WORKFLOWS[state.wf];
+    pillsEl.innerHTML = Object.entries(WORKFLOWS).map(([k, v]) =>
+      `<button class="arch-pill ${state.wf === k ? 'active' : ''}" data-wf="${k}">${v.label}</button>`
+    ).join('');
+    pillsEl.querySelectorAll('[data-wf]').forEach(b => b.addEventListener('click', () => {
+      state.wf = b.dataset.wf;
+      state.selectedId = WORKFLOWS[state.wf].nodes[0].id;
+      render();
+    }));
+    statusEl.textContent = wf.status;
+    legendEl.innerHTML = '';
+
+    drawZones(wf.zones);
+    const byId = Object.fromEntries(wf.nodes.map(n => [n.id, n]));
+    drawEdges(wf.edges, byId);
+    wf.nodes.forEach(n => drawCard(n, renderDetail));
+    const cur = byId[state.selectedId] || wf.nodes[0];
+    state.selectedId = cur.id;
+    renderDetail(cur.detail);
+  }
+
+  function render() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    if (state.lens === 'repos') renderRepos();
+    else if (state.lens === 'core') renderCore();
+    else renderWorkflows();
+  }
+
+  document.querySelectorAll('#archTabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#archTabs button').forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      state.lens = btn.dataset.lens;
+      state.selectedId = null;
+      render();
+    });
+  });
+
+  // Support optional URL query (?lens=core|workflows&wf=freshness)
+  const q = new URLSearchParams(location.search);
+  if (q.get('wf') && WORKFLOWS[q.get('wf')]) state.wf = q.get('wf');
+  if (['repos', 'core', 'workflows'].includes(q.get('lens'))) {
+    state.lens = q.get('lens');
+    document.querySelectorAll('#archTabs button').forEach(b => {
+      const on = b.dataset.lens === state.lens;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  render();
+})();
+</script>
 </body>
 </html>
