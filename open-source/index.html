@@ -566,8 +566,8 @@ footer a{text-decoration:none}
     {
       id: 'repo-core', x: 560, y: 280, w: 416, h: 138, tone: 'heat', isCore: true,
       kicker: 'CORE ENGINE · APACHE-2.0 · SINGLE STATIC GO BINARY', title: 'tided-io/tided',
-      lines: ['7-pkg zero-dep core substrate + Reader interface +', '63-bit Freshness + Polite Discovery & CMS Sitemaps +', 'Compile-time Read-Only 3-Layer MCP Server.'],
-      badge: '16 Go pkgs · CGO_ENABLED=0',
+      lines: ['7-pkg Go core substrate + Reader interface +', '63-bit Freshness + Polite Discovery & CMS Sitemaps +', 'Compile-time Read-Only 3-Layer MCP Server.'],
+      badge: '17 Go pkgs · CGO_ENABLED=0',
       detail: {
         kicker: 'CORE REPO · tided-io/tided', title: 'Fresh, Bounded Context Engine',
         desc: 'Keeps external web sources, feeds, CSV/JSON/PDF artifacts, and sitemaps fresh locally with hop-0 304 syncing, hard byte/token ceilings, and crash-isolated workers.',
@@ -586,15 +586,15 @@ footer a{text-decoration:none}
     {
       id: 'repo-plugins', x: 560, y: 468, w: 380, h: 102, tone: 'fresh',
       kicker: 'PLUGIN REPO · APACHE-2.0 · CRASH-ISOLATED', title: 'tided-io/tided-plugins',
-      lines: ['Standalone subprocess plugins over tided-spec JSON:', 'tided-reader-pdf · tided-driver-* · tided-search-*'],
+      lines: ['Standalone subprocess plugins over tided-spec JSON:', 'tided-reader-pdf shipped · driver/search seams ready'],
       badge: 'stripped env · pure Go',
       detail: {
         kicker: 'PLUGIN ECOSYSTEM · tided-io/tided-plugins', title: 'Isolated Subprocess Readers, Drivers & Search',
         desc: 'Format-specific readers, custom browser drivers, and BYOK search adapters run as standalone child binaries so hostile files never crash or bloat the core keeper.',
         bullets: [
-          'readers/pdf (tided-reader-pdf): pure-Go zero-dep PDF reader with /ASCII85Decode + /FlateDecode pipelines, indirect /Length, /ToUnicode CMaps, 8 MiB zip-bomb ceiling',
-          'tided-driver-<slug>: external browser/CDP or custom acquisition drivers',
-          'tided-search-<slug>: external BYOK seed search adapters (least-privilege env)'
+          'readers/pdf (tided-reader-pdf, shipped): pure-Go zero-dep PDF reader with /ASCII85Decode + /FlateDecode + /ObjStm pipelines, indirect /Length, bounded /ToUnicode CMaps, 8 MiB zip-bomb ceiling',
+          'tided-driver-<slug> (seam ready): plug-in external browser/CDP or custom acquisition drivers',
+          'tided-search-<slug> (seam ready): plug-in external BYOK seed search adapters (least-privilege env)'
         ],
         cmd: 'git clone https://github.com/tided-io/tided-plugins.git\ncd tided-plugins && sh hack/ci.sh',
         links: [['tided-plugins on GitHub ↗', 'https://github.com/tided-io/tided-plugins']],
@@ -635,7 +635,7 @@ footer a{text-decoration:none}
       detail: {
         kicker: 'DOWNSTREAM CONSUMERS', title: 'One Local Truth Plane Across Every Agent',
         desc: 'Any MCP host or local open-weight model server reads stamped, budget-bounded context without holding crawler credentials or network write authority.',
-        bullets: ['Tools: tided_status, tided_read, tided_grep + resources/list & resources/read', 'Portable skills/tided-discover/SKILL.md works across coding agents'],
+        bullets: ['Tools: tided_list, tided_read, tided_grep + resources/list & resources/read', 'Portable skills/tided-discover/SKILL.md works across coding agents'],
         cmd: 'tided mcp -project my-feeds'
       }
     },
@@ -683,23 +683,23 @@ footer a{text-decoration:none}
   }
 
   const CORE_NODES = [
-    // Ring 1 (6 substrate nodes representing 7 zero-dep Go pkgs)
+    // Ring 1 (6 substrate nodes representing 7 Go core pkgs)
     { id: 'c-fetch', ring: 'core', deg: 326, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/fetch', lines: ['fetch-worker · hop-0 304'],
-      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/fetch', desc: 'Isolated stripped-env fetch-worker runner with hop-0 conditional GET validation, HTTP/Chrome tiers, and external driver/reader dispatch.', bullets: ['Hop-0 validator security prevents cross-origin capture and bounce leaks', 'Crash containment keeps daemon and store alive when a worker fails'], cmd: 'tided sync -once' } },
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/fetch', desc: 'Isolated stripped-env fetch-worker runner with dial-time SSRF protection, hop-0 conditional GET validation, HTTP/Chrome tiers, and external driver/reader dispatch.', bullets: ['Dial-time netguard blocks loopback/IMDS/private LAN and DNS rebinding', 'Hop-0 validator security prevents cross-origin capture and bounce leaks'], cmd: 'tided sync -once' } },
     { id: 'c-pagecomp', ring: 'core', deg: 26, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/pagecomp', lines: ['HTML5 lenses · spans'],
-      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/pagecomp', desc: 'Zero-dependency HTML5 structural lens extractor (tided.page-components/v1) emitting tables, links, boilerplate-stripped prose, exact byte spans, and static JS api_hints.', bullets: ['Zero JS execution; honest JSON null for unobserved lenses'], cmd: 'tided parse -mode components page.html' } },
-    { id: 'c-envelope', ring: 'core', deg: 88, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/envelope', lines: ['sha256 · exposure gate'],
-      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/envelope', desc: 'Wraps every read slice with fresh_as_of, changed_since, sha256, bytes, tokens_estimate, stale, truncated, and canonical IsRawProsePath/URI enforcement.', bullets: ['Enforces hard read budgets via internal/budget', 'Shared refusal rules across CLI and MCP'], cmd: 'tided read <module> -max-bytes 16384' } },
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/pagecomp', desc: 'Deterministic HTML5 structural lens extractor (tided.page-components/v1) emitting tables, links, boilerplate-stripped prose, exact byte spans, and static JS api_hints.', bullets: ['Zero JS execution; honest JSON null for unobserved lenses'], cmd: 'tided parse page.html' } },
+    { id: 'c-envelope', ring: 'core', deg: 88, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/envelope', lines: ['sha256 · nonce fence'],
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/envelope', desc: 'Wraps every read slice with fresh_as_of, changed_since, source_as_of, sha256, bytes, tokens_estimate, stale, truncated, DR-008 Layer 1 nonce framing, and canonical IsRawProsePath/URI enforcement.', bullets: ['Enforces hard read budgets via internal/budget', 'Shared refusal & nonce neutralization rules across CLI and MCP'], cmd: 'tided read <module> -max-bytes 16384' } },
     { id: 'c-store', ring: 'core', deg: 148, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/store', lines: ['versions · keep_raw'],
-      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/store', desc: 'Atomic local filesystem store holding versioned snapshots (keep_versions), conditional validators, reader indexes, optional keep_raw, and freshness clocks.', bullets: ['Preserves last good snapshot on error while flagging stale: true'], cmd: 'tided status -project my-feeds' } },
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/store', desc: 'Locked local filesystem store holding versioned snapshots (keep_versions), conditional validators, reader indexes, optional keep_raw, and freshness clocks.', bullets: ['Preserves last good snapshot on error while flagging stale: true'], cmd: 'tided status -project my-feeds' } },
     { id: 'c-manifest', ring: 'core', deg: 212, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'internal/manifest', lines: ['strict tided.toml'],
-      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/manifest', desc: 'Strict TOML loader rejecting unknown keys fail-closed. Configures shapes, budgets, [module.freshness], reader + reader_options, keep_raw, and exposure.', bullets: ['Zero silent typo acceptance; validates finite floats and bounded intervals'], cmd: 'tided apply tided.toml' } },
+      detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/manifest', desc: 'Strict TOML loader rejecting unknown keys fail-closed across root, [project], [budget], and [[module]]. Configures shapes, budgets, [module.freshness], reader + reader_options, keep_raw, and exposure.', bullets: ['Zero silent typo acceptance; validates budget sizes, folder confinement, and finite floats'], cmd: 'tided sync -once' } },
     { id: 'c-budget', ring: 'core', deg: 272, w: 146, h: 60, tone: 'heat', kicker: 'RING 1 · CORE', title: 'budget + robots', lines: ['caps · Crawl-delay'],
       detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/budget & internal/robots', desc: 'Hard local safety caps (bytes_per_fetch, bytes_per_read, tokens_per_read) and RFC 9309 robots.txt parser distinguishing WAF HTML challenges from explicit disallow.', bullets: ['Never billing or metering — strictly local safety ceilings (DR-003)'], cmd: 'bytes_per_fetch = "16MB"\nbytes_per_read = "64KB"\ntokens_per_read = 16000' } },
 
     // Ring 2 (6 Open-Core Engines)
-    { id: 'e-discover', ring: 'engines', deg: 356, w: 172, h: 66, tone: 'plum', kicker: 'RING 2 · DISCOVER', title: 'internal/discover', lines: ['probe · surface · relocate', '.xml.gz · News · 8+ CMS'],
-      detail: { kicker: 'RING 2 · DISCOVERY & SELF-HEAL', title: 'internal/discover', desc: 'Polite HTTP/RSS/sitemap/404 discovery engine inside an isolated discover-worker. Handles multi-URL probe, bounded gzip sitemaps, Google News <news:news>, 8+ CMS mappers, locale demotion, and sitemap.txt.', bullets: ['WordPress oEmbed exclusion & primary /feed/ ranking', 'High Crawl-delay budget scaling & 404 relocation recovery'], cmd: 'tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE' } },
+    { id: 'e-discover', ring: 'engines', deg: 356, w: 172, h: 66, tone: 'plum', kicker: 'RING 2 · DISCOVER', title: 'internal/discover', lines: ['probe · surface · relocate', '.xml.gz · News · CMS'],
+      detail: { kicker: 'RING 2 · DISCOVERY & SELF-HEAL', title: 'internal/discover', desc: 'Polite HTTP/RSS/sitemap/404 discovery engine inside an isolated discover-worker. Handles multi-URL probe, bounded gzip sitemaps, Google News <news:news>, CMS sitemap heuristics, locale demotion, and sitemap.txt.', bullets: ['WordPress oEmbed exclusion & primary /feed/ ranking', 'High Crawl-delay budget scaling & 404 relocation recovery'], cmd: 'tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE' } },
     { id: 'e-reader', ring: 'engines', deg: 48, w: 162, h: 66, tone: 'plum', kicker: 'RING 2 · DR-009', title: 'internal/reader', lines: ['Reader interface · csv', 'json-select · keep_raw'],
       detail: { kicker: 'RING 2 · FILE-AGNOSTIC READERS', title: 'internal/reader (DR-009)', desc: 'Converts CSV, JSON, PDF, or binary artifacts into deterministic structured indexes via a single Go interface and isolated external subprocess runner.', bullets: ['Built-in stdlib csv & json-select; external tided-reader-<slug> via tided.reader/v1'], cmd: 'reader = "csv"\nexposure = "structured"' } },
     { id: 'e-mcp', ring: 'engines', deg: 112, w: 168, h: 66, tone: 'plum', kicker: 'RING 2 · DR-008', title: 'internal/mcpserver', lines: ['3-Layer Read-Only MCP', 'exposure=structured'],
@@ -740,7 +740,7 @@ footer a{text-decoration:none}
           detail: { kicker: 'WORKFLOW A · STEP 1', title: 'Atomic Multi-URL Probe', desc: 'Observes each seed URL without recursion: HTTP status, robots outcome (catching WAF HTML challenges), Crawl-delay, feed count, thin SPA shell, and frame gaps.', bullets: ['Shared batch deadline; partial HTTP errors never abort batch', 'Worker crashes fail closed immediately'], cmd: 'tided discover -mode probe -features -timeout 90s https://www.govinfo.gov/app/collection/USCODE https://uscode.house.gov/download/download.shtml' } },
         { id: 'wa-2', step: '2', x: 560, y: 146, w: 266, h: 120, tone: 'blue', kicker: 'GRAPHULA GATE', title: 'tided gate (escalation)', lines: ['Stateless 3-valued routing:', 'adopt_feed · surface · dig ·', 'adopt_non_html · relocate.'], badge: '0 defaulted',
           detail: { kicker: 'WORKFLOW A · STEP 2', title: 'Deterministic Escalation Gate', desc: 'Evaluates discovery-escalation.graphula.json over probe JSONL so agents only escalate to heavier tiers when structural signals require it.', bullets: ['Zero LLM tokens spent on triage', 'Null-honest features prevent false defaults'], cmd: 'tided discover -mode probe -features <urls...> | tided gate -input - -graph examples/policy-gate/discovery-escalation.graphula.json -output action' } },
-        { id: 'wa-3', step: '3', x: 944, y: 146, w: 264, h: 120, tone: 'plum', kicker: 'CMS SITEMAP PARSER', title: 'surface · Sitemap Ecosystems', lines: ['Bounded .xml.gz (8 MiB cap),', 'Google News <news:news>,', '8+ CMS mappers, sitemap.txt.'], badge: 'on main',
+        { id: 'wa-3', step: '3', x: 944, y: 146, w: 264, h: 120, tone: 'plum', kicker: 'CMS SITEMAP PARSER', title: 'surface · Sitemap Ecosystems', lines: ['Bounded .xml.gz (8 MiB cap),', 'Google News <news:news>,', 'CMS heuristics, sitemap.txt.'], badge: 'on main',
           detail: { kicker: 'WORKFLOW A · STEP 3', title: 'Sitemap Ecosystem & Corridor Parsing', desc: 'Parses Sitemaps.org XML, gzipped sitemaps, Google News 48h publication corridors, RSS/Atom/JSON Feed sitemaps, and strict plain-text sitemaps with XML depth/namespace isolation.', bullets: ['Blocks <image:loc> pollution and guards Astro empty xmlns:news', 'Polite once-per-origin CMS fallback (/sitemap_index.xml, /wp-sitemap.xml, /sitemaps.xml, /sitemap.txt)'], cmd: 'tided discover -mode surface -json https://www.govinfo.gov/app/collection/USCODE' } },
         { id: 'wa-4', step: '4', x: 186, y: 420, w: 280, h: 122, tone: 'heat', kicker: 'RANK & POLITENESS', title: 'Feed, Locale & Delay Budgets', lines: ['Excludes WP oEmbed; ranks', '/feed/ #1; demotes non-match', 'locales; Crawl-delay safe.'], badge: 'on main',
           detail: { kicker: 'WORKFLOW A · STEP 4', title: 'Polite Budgets & Signal Priority', desc: 'Sizes sitemap timeouts for Crawl-delay >= 10s, ranks newest UTC <lastmod> shards first, demotes nested regional locales on root seeds, and strips oEmbed noise.', bullets: ['Per-host locale isolation prevents cross-origin leaks', 'Never times out expanding archived multi-year shards'], cmd: 'limits_hit: ["sitemap_crawl_delay_capped"]' } },
@@ -800,8 +800,8 @@ footer a{text-decoration:none}
           detail: { kicker: 'WORKFLOW C · STEP 2', title: 'Active Aging, Silence & Error Tiers', desc: 'Pauses aging outside configured hours, separates silent sources from failed fetches, and never fakes "0" when source_as_of is absent.', bullets: ['ZoneBounds/FixedZone handles DST spring-forward and fall-back accurately'], cmd: 'active_now=true active_age_s=14 source_age_s=null' } },
         { id: 'wc-3', step: '3', x: 924, y: 146, w: 292, h: 122, tone: 'heat', kicker: 'tided features JSONL', title: 'Policy Feature Export', lines: ['Canonical graphula/v1 rows', 'matching tided-spec JSON', 'Schema (null-honest).'], badge: 'graphula/v1',
           detail: { kicker: 'WORKFLOW C · STEP 3', title: 'Null-Honest Feature JSONL', desc: 'Streams one canonical JSONL row per module directly into tided gate or graphula-lookup.', bullets: ['Validated against freshness-features.schema.json in tided-spec'], cmd: 'tided features -project my-feeds | tided gate -input - -graph freshness-policy.graphula.json' } },
-        { id: 'wc-4', step: '4a', x: 310, y: 420, w: 430, h: 122, tone: 'blue', kicker: 'graphula · 3-VALUED LOGIC', title: 'freshness-policy.graphula.json', lines: ['Off-hours -> determined(trust).', 'Active + null source_as_of ->', 'unresolved(missing: source_age_s).'], badge: '0 defaulted',
-          detail: { kicker: 'WORKFLOW C · STEP 4A', title: 'Deterministic 3-Valued Verdicts', desc: 'Covers all 5 freshness triggers (first_catchup, time_based, event_based corridor, forced, material_change) with partial-query early exit.', bullets: ['Zero silent defaults — missing evidence surfaces explicitly as unresolved'], cmd: 'tided gate -input - -graph examples/policy-gate/freshness-policy.graphula.json -output verdict' } },
+        { id: 'wc-4', step: '4a', x: 310, y: 420, w: 430, h: 122, tone: 'blue', kicker: 'graphula · 3-VALUED LOGIC', title: 'freshness-policy.graphula.json', lines: ['Off-hours -> determined(trust_off_hours).', 'Dated -> trust / caveat; undated ->', 'unresolved(missing: source_age_s).'], badge: '0 defaulted',
+          detail: { kicker: 'WORKFLOW C · STEP 4A', title: 'Deterministic 3-Valued Verdicts', desc: 'Evaluates first_catchup, 404/410 relocation, event invalidation, error holds, silence warnings, off-hours trust, active-age SLA, and source_age_s caveats with partial-query early exit.', bullets: ['Zero silent defaults — missing evidence surfaces explicitly as unresolved'], cmd: 'tided gate -input - -graph examples/policy-gate/freshness-policy.graphula.json -output verdict' } },
         { id: 'wc-5', step: '4b', x: 810, y: 420, w: 430, h: 122, tone: 'fresh', kicker: 'graphula-lookup · RATIONAL 2D ATLAS', title: 'freshness-rules.csv → box-query', lines: ['Safe interval -> invariant(trust, H=0).', 'Boundary -> cliff_straddling([refresh,', 'trust], H=0.8113, escalate=true).'], badge: '4 regimes / 4 cliffs',
           detail: { kicker: 'WORKFLOW C · STEP 4B', title: 'Cliff-Safe Uncertainty Boxes', desc: 'Evaluates date-only HTTP headers as exact rational intervals instead of pretending a date has second-level precision.', bullets: ['Flags cliff-straddling intervals for targeted refresh instead of guessing'], cmd: 'graphula-lookup box-query --atlas freshness-atlas.json --x 6900 --dx 600 --y 0 --dy 0' } }
       ],
@@ -829,7 +829,7 @@ footer a{text-decoration:none}
           detail: { kicker: 'LAYER 2 · CONSTRAINED OUTPUT', title: 'exposure = "structured" Enforcement', desc: 'For high-stakes modules, MCP agents only see deterministic reader output — raw prose is refused across resources/list, resources/read, tided_read, and tided_grep.', bullets: ['Immune to clientInfo.name="cli" spoofing over MCP'], cmd: 'exposure = "structured"' } },
         { id: 'wd-4', step: 'L3', x: 310, y: 420, w: 420, h: 122, tone: 'fresh', kicker: 'LAYER 3 · COMPILE-TIME BOUNDARY', title: 'Zero-Network internal/mcpserver', lines: ['Imports ZERO fetch, discover, or search', 'packages. Physically cannot crawl, fetch,', 'or mutate tided.toml during tool calls.'], badge: 'read-only',
           detail: { kicker: 'LAYER 3 · ARCHITECTURAL ISOLATION', title: 'Compile-Time Read-Only MCP', desc: 'Even under prompt injection, tided mcp has zero compiled code paths to make outbound requests or modify manifests.', bullets: ['Strict separation from proposal-only tided discover'] } },
-        { id: 'wd-5', step: '2', x: 810, y: 420, w: 420, h: 122, tone: 'blue', kicker: 'STDIO JSON-RPC · AGENT AGNOSTIC', title: 'Claude · Codex · Antigravity · Qwen', lines: ['Tools: tided_status · tided_read · tided_grep', 'Resources: tided://<project>/<module>', 'Zero crawler credentials in agent env.'], badge: 'tided mcp',
+        { id: 'wd-5', step: '2', x: 810, y: 420, w: 420, h: 122, tone: 'blue', kicker: 'STDIO JSON-RPC · AGENT AGNOSTIC', title: 'Claude · Codex · Antigravity · Qwen', lines: ['Tools: tided_list · tided_read · tided_grep', 'Resources: tided://<project>/<module>', 'Zero crawler credentials in agent env.'], badge: 'tided mcp',
           detail: { kicker: 'WORKFLOW D · DELIVERY', title: 'Grounded Context for Any Agent', desc: 'One local MCP server powers cloud coding agents and local open-weight models alike without blowing context windows.', bullets: ['21/24 correct with 0/24 stale at 1,932 avg tokens in Qwen3-30B-A3B benchmark'], cmd: 'tided mcp -project my-feeds' } }
       ],
       edges: [
