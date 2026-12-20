@@ -493,7 +493,7 @@ footer a{text-decoration:none}
   // =========================================================================
   const REPO_ZONES = [
     { x: 14, y: 14, w: 278, h: 256, label: 'PUBLIC FRONT DOOR & BRAND' },
-    { x: 14, y: 286, w: 278, h: 260, label: 'OPEN-CORE PR STACK (PRs #9–#13)' },
+    { x: 14, y: 286, w: 278, h: 260, label: 'SHIPPED ON MAIN (PRs #9–#13)' },
     { x: 312, y: 14, w: 496, h: 532, label: 'PUBLIC OPEN-SOURCE REPOS (APACHE-2.0)' },
     { x: 828, y: 14, w: 278, h: 356, label: 'COMPOSABLE PEERS & AGENTS' },
     { x: 828, y: 386, w: 278, h: 160, label: 'COMMERCIAL BOUNDARY (DR-003)' }
@@ -527,21 +527,21 @@ footer a{text-decoration:none}
       }
     },
     {
-      id: 'repo-prs', x: 153, y: 418, w: 246, h: 190, tone: 'amber',
-      kicker: 'IN REVIEW · tided-io/tided', title: 'Active PR Stack (#9–#13)',
-      lines: ['#9  DR-007..009 drafts', '#10 Reader interface + exposure', '#11 63-bit freshness + Graphula', '#12 Discover feed & delay fixes', '#13 Gzip, News & CMS sitemaps'],
-      badge: 'all CI green',
+      id: 'repo-prs', x: 153, y: 418, w: 246, h: 190, tone: 'fresh',
+      kicker: 'SHIPPED ON MAIN · tided-io/tided', title: 'Landed Core Stack (#9–#13)',
+      lines: ['#9  DR-007..009 decisions', '#10 Reader interface + exposure', '#11 63-bit freshness + Graphula', '#12 Discover feed & delay fixes', '#13 Gzip, News & CMS sitemaps'],
+      badge: 'merged · CI green',
       detail: {
-        kicker: 'OPEN-CORE ROADMAP · tided-io/tided', title: 'Audited Open-Core Feature Stack',
-        desc: 'Every PR carries atomic DCO commits, independent pre-push audits, cross-OS CGO_ENABLED=0 builds, -race tests, and real Graphula acceptance proofs.',
+        kicker: 'SHIPPED ON MAIN · tided-io/tided', title: 'Landed Open-Core Feature Stack',
+        desc: 'All five open-core PRs are rebased and merged on main with atomic DCO commits, independent pre-push audits, cross-OS CGO_ENABLED=0 builds, -race tests, and real Graphula acceptance proofs.',
         bullets: [
-          'PR #9: Draft DR-007 (Freshness), DR-008 (3-Layer MCP), DR-009 (Reader & Ecosystem)',
-          'PR #10: internal/reader (csv, json-select, subprocess runner) + exposure=structured MCP fence',
-          'PR #11: internal/freshness (63-bit active-window bitmask, DST-exact clocks) + Graphula gates',
-          'PR #12 & #13: oEmbed filter, feed ranking, Crawl-delay caps, multi-URL probe, .xml.gz, Google News, 8+ CMS mappers, sitemap.txt'
+          'PR #9 (merged): DR-007 (Freshness), DR-008 (3-Layer MCP), DR-009 (Reader & Ecosystem) + R-52..R-58',
+          'PR #10 (merged): internal/reader (csv, json-select, subprocess runner) + exposure=structured MCP fence',
+          'PR #11 (merged): internal/freshness (63-bit active-window bitmask, DST-exact clocks) + Graphula gates',
+          'PR #12 & #13 (merged): oEmbed filter, feed ranking, Crawl-delay caps, multi-URL probe, .xml.gz, Google News, 8+ CMS mappers, sitemap.txt'
         ],
-        cmd: 'gh pr list --repo tided-io/tided --state open',
-        links: [['View Open PRs ↗', 'https://github.com/tided-io/tided/pulls']]
+        cmd: 'git clone https://github.com/tided-io/tided.git && cd tided && sh hack/ci.sh',
+        links: [['View Merged PRs ↗', 'https://github.com/tided-io/tided/pulls?q=is%3Apr+is%3Amerged']]
       }
     },
     {
@@ -665,7 +665,7 @@ footer a{text-decoration:none}
     { from: 'repo-core', to: 'peer-agents', color: 'var(--fresh)', anim: true, label: 'read-only MCP' },
     { from: 'repo-site', to: 'repo-core', color: 'var(--plum-hi)', anim: false },
     { from: 'repo-org', to: 'repo-core', color: 'var(--plum-hi)', anim: false },
-    { from: 'repo-prs', to: 'repo-core', color: 'var(--amber)', anim: true, label: 'PRs #9–#13' },
+    { from: 'repo-prs', to: 'repo-core', color: 'var(--fresh)', anim: false, label: 'merged #9–#13' },
     { from: 'repo-plugins', to: 'peer-tiers', color: 'var(--coral)', anim: false, dashed: true, label: 'open seams' }
   ];
 
@@ -698,13 +698,13 @@ footer a{text-decoration:none}
       detail: { kicker: 'RING 1 · CORE SUBSTRATE', title: 'internal/budget & internal/robots', desc: 'Hard local safety caps (bytes_per_fetch, bytes_per_read, tokens_per_read) and RFC 9309 robots.txt parser distinguishing WAF HTML challenges from explicit disallow.', bullets: ['Never billing or metering — strictly local safety ceilings (DR-003)'], cmd: 'bytes_per_fetch = "16MB"\nbytes_per_read = "64KB"\ntokens_per_read = 16000' } },
 
     // Ring 2 (6 Open-Core Engines)
-    { id: 'e-discover', ring: 'engines', deg: 356, w: 172, h: 66, tone: 'plum', kicker: 'RING 2 · PR #12 + #13', title: 'internal/discover', lines: ['probe · surface · relocate', '.xml.gz · News · 8+ CMS'],
+    { id: 'e-discover', ring: 'engines', deg: 356, w: 172, h: 66, tone: 'plum', kicker: 'RING 2 · DISCOVER', title: 'internal/discover', lines: ['probe · surface · relocate', '.xml.gz · News · 8+ CMS'],
       detail: { kicker: 'RING 2 · DISCOVERY & SELF-HEAL', title: 'internal/discover', desc: 'Polite HTTP/RSS/sitemap/404 discovery engine inside an isolated discover-worker. Handles multi-URL probe, bounded gzip sitemaps, Google News <news:news>, 8+ CMS mappers, locale demotion, and sitemap.txt.', bullets: ['WordPress oEmbed exclusion & primary /feed/ ranking', 'High Crawl-delay budget scaling & 404 relocation recovery'], cmd: 'tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE' } },
-    { id: 'e-reader', ring: 'engines', deg: 48, w: 162, h: 66, tone: 'plum', kicker: 'RING 2 · PR #10', title: 'internal/reader', lines: ['Reader interface · csv', 'json-select · keep_raw'],
+    { id: 'e-reader', ring: 'engines', deg: 48, w: 162, h: 66, tone: 'plum', kicker: 'RING 2 · DR-009', title: 'internal/reader', lines: ['Reader interface · csv', 'json-select · keep_raw'],
       detail: { kicker: 'RING 2 · FILE-AGNOSTIC READERS', title: 'internal/reader (DR-009)', desc: 'Converts CSV, JSON, PDF, or binary artifacts into deterministic structured indexes via a single Go interface and isolated external subprocess runner.', bullets: ['Built-in stdlib csv & json-select; external tided-reader-<slug> via tided.reader/v1'], cmd: 'reader = "csv"\nexposure = "structured"' } },
     { id: 'e-mcp', ring: 'engines', deg: 112, w: 168, h: 66, tone: 'plum', kicker: 'RING 2 · DR-008', title: 'internal/mcpserver', lines: ['3-Layer Read-Only MCP', 'exposure=structured'],
       detail: { kicker: 'RING 2 · AGENT BOUNDARY', title: 'internal/mcpserver', desc: 'Compile-time read-only stdio MCP server (zero fetch/discover/search imports) enforcing Layer 1 nonce framing and Layer 2 exposure=structured raw-prose withholding.', bullets: ['Immune to clientInfo.name="cli" spoofing and tided_grep raw leaks'], cmd: 'tided mcp -project my-feeds' } },
-    { id: 'e-freshness', ring: 'engines', deg: 178, w: 172, h: 66, tone: 'plum', kicker: 'RING 2 · PR #11', title: 'internal/freshness', lines: ['63-bit active bitmask', '3 clocks · DST-exact'],
+    { id: 'e-freshness', ring: 'engines', deg: 178, w: 172, h: 66, tone: 'plum', kicker: 'RING 2 · DR-007', title: 'internal/freshness', lines: ['63-bit active bitmask', '3 clocks · DST-exact'],
       detail: { kicker: 'RING 2 · FRESHNESS ENGINE', title: 'internal/freshness (DR-007)', desc: 'Compiles operating windows into a compact 63-bit bitmask (8 flags + 7 weekdays + 48 half-hour slots) with DST-exact elapsed clocks and embedded time/tzdata.', bullets: ['Separates fetched_at, version_captured_at, and null-honest source_as_of', 'Fail-closed error tier & optional background_refresh'], cmd: 'tided features -project my-feeds' } },
     { id: 'e-policy', ring: 'engines', deg: 232, w: 162, h: 66, tone: 'plum', kicker: 'RING 2 · GATES', title: 'internal/policy', lines: ['features JSONL +', 'graphula/v1 bridge'],
       detail: { kicker: 'RING 2 · FORMULA POLICY BRIDGE', title: 'internal/policy', desc: 'Exports null-honest JSONL rows from stored modules or live probes and invokes external graphula deterministically via tided gate.', bullets: ['Supports -graph projection and stdin piping (tided gate -input -)'], cmd: 'tided gate -input - -graph policy.graphula.json' } },
@@ -740,9 +740,9 @@ footer a{text-decoration:none}
           detail: { kicker: 'WORKFLOW A · STEP 1', title: 'Atomic Multi-URL Probe', desc: 'Observes each seed URL without recursion: HTTP status, robots outcome (catching WAF HTML challenges), Crawl-delay, feed count, thin SPA shell, and frame gaps.', bullets: ['Shared batch deadline; partial HTTP errors never abort batch', 'Worker crashes fail closed immediately'], cmd: 'tided discover -mode probe -features -timeout 90s https://www.govinfo.gov/app/collection/USCODE https://uscode.house.gov/download/download.shtml' } },
         { id: 'wa-2', step: '2', x: 560, y: 146, w: 266, h: 120, tone: 'blue', kicker: 'GRAPHULA GATE', title: 'tided gate (escalation)', lines: ['Stateless 3-valued routing:', 'adopt_feed · surface · dig ·', 'adopt_non_html · relocate.'], badge: '0 defaulted',
           detail: { kicker: 'WORKFLOW A · STEP 2', title: 'Deterministic Escalation Gate', desc: 'Evaluates discovery-escalation.graphula.json over probe JSONL so agents only escalate to heavier tiers when structural signals require it.', bullets: ['Zero LLM tokens spent on triage', 'Null-honest features prevent false defaults'], cmd: 'tided discover -mode probe -features <urls...> | tided gate -input - -graph examples/policy-gate/discovery-escalation.graphula.json -output action' } },
-        { id: 'wa-3', step: '3', x: 944, y: 146, w: 264, h: 120, tone: 'plum', kicker: 'CMS SITEMAP PARSER', title: 'surface · Sitemap Ecosystems', lines: ['Bounded .xml.gz (8 MiB cap),', 'Google News <news:news>,', '8+ CMS mappers, sitemap.txt.'], badge: 'PR #13',
+        { id: 'wa-3', step: '3', x: 944, y: 146, w: 264, h: 120, tone: 'plum', kicker: 'CMS SITEMAP PARSER', title: 'surface · Sitemap Ecosystems', lines: ['Bounded .xml.gz (8 MiB cap),', 'Google News <news:news>,', '8+ CMS mappers, sitemap.txt.'], badge: 'on main',
           detail: { kicker: 'WORKFLOW A · STEP 3', title: 'Sitemap Ecosystem & Corridor Parsing', desc: 'Parses Sitemaps.org XML, gzipped sitemaps, Google News 48h publication corridors, RSS/Atom/JSON Feed sitemaps, and strict plain-text sitemaps with XML depth/namespace isolation.', bullets: ['Blocks <image:loc> pollution and guards Astro empty xmlns:news', 'Polite once-per-origin CMS fallback (/sitemap_index.xml, /wp-sitemap.xml, /sitemaps.xml, /sitemap.txt)'], cmd: 'tided discover -mode surface -json https://www.govinfo.gov/app/collection/USCODE' } },
-        { id: 'wa-4', step: '4', x: 186, y: 420, w: 280, h: 122, tone: 'heat', kicker: 'RANK & POLITENESS', title: 'Feed, Locale & Delay Budgets', lines: ['Excludes WP oEmbed; ranks', '/feed/ #1; demotes non-match', 'locales; Crawl-delay safe.'], badge: 'PR #12 + #13',
+        { id: 'wa-4', step: '4', x: 186, y: 420, w: 280, h: 122, tone: 'heat', kicker: 'RANK & POLITENESS', title: 'Feed, Locale & Delay Budgets', lines: ['Excludes WP oEmbed; ranks', '/feed/ #1; demotes non-match', 'locales; Crawl-delay safe.'], badge: 'on main',
           detail: { kicker: 'WORKFLOW A · STEP 4', title: 'Polite Budgets & Signal Priority', desc: 'Sizes sitemap timeouts for Crawl-delay >= 10s, ranks newest UTC <lastmod> shards first, demotes nested regional locales on root seeds, and strips oEmbed noise.', bullets: ['Per-host locale isolation prevents cross-origin leaks', 'Never times out expanding archived multi-year shards'], cmd: 'limits_hit: ["sitemap_crawl_delay_capped"]' } },
         { id: 'wa-5', step: '5', x: 560, y: 420, w: 270, h: 122, tone: 'amber', kicker: '404 / 410 SELF-HEAL', title: 'tided discover -mode relocate', lines: ['Scores sitemap URLs +', '<news:title> + 404 body +', 'legacy stems; verifies 200.'], badge: 'score 79 #1',
           detail: { kicker: 'WORKFLOW A · STEP 5', title: 'Deterministic 404 Relocation Recovery', desc: 'Recovers moved sources using URL slug similarity, Google News <news:title>, 404 page navigation links, legacy extension stems (.shtml -> .html), and parent walks.', bullets: ['Verifies top candidates live for HTTP 200 + evidence SHA-256'], cmd: 'tided discover -mode relocate https://uscode.house.gov/download/download.shtml' } },
@@ -825,7 +825,7 @@ footer a{text-decoration:none}
           detail: { kicker: 'WORKFLOW D · STEP 1', title: 'Bounded Provenance Envelope', desc: 'Reads strictly from local disk snapshots under bytes_per_read and tokens_per_read ceilings — never triggering outbound HTTP fetches on agent reads.', bullets: ['Surfaces staleness and truncation explicitly in metadata'], cmd: 'tided read <module> -max-bytes 16384' } },
         { id: 'wd-2', step: 'L1', x: 560, y: 146, w: 286, h: 120, tone: 'amber', kicker: 'LAYER 1 · DR-008', title: 'Metadata + Nonce Fence', lines: ['Separates trusted JSON meta', 'from untrusted content behind', 'a per-read nonce tag.'], badge: 'CLI framing=none',
           detail: { kicker: 'LAYER 1 · CONTENT FRAMING', title: 'Two-Block Metadata + Nonce Boundary', desc: 'Isolates untrusted web text for LLM callers while keeping sha256 computed over unaltered bytes and leaving CLI output clean by default.', bullets: ['Reduces prompt-injection confusion between envelope fields and remote text'] } },
-        { id: 'wd-3', step: 'L2', x: 924, y: 146, w: 290, h: 120, tone: 'heat', kicker: 'LAYER 2 · PR #10', title: 'exposure = "structured"', lines: ['Hides /raw in resources/list,', 'blocks tided_read & tided_grep', 'raw even on spoofed "cli".'], badge: 'spoof-proof',
+        { id: 'wd-3', step: 'L2', x: 924, y: 146, w: 290, h: 120, tone: 'heat', kicker: 'LAYER 2 · DR-008', title: 'exposure = "structured"', lines: ['Hides /raw in resources/list,', 'blocks tided_read & tided_grep', 'raw even on spoofed "cli".'], badge: 'spoof-proof',
           detail: { kicker: 'LAYER 2 · CONSTRAINED OUTPUT', title: 'exposure = "structured" Enforcement', desc: 'For high-stakes modules, MCP agents only see deterministic reader output — raw prose is refused across resources/list, resources/read, tided_read, and tided_grep.', bullets: ['Immune to clientInfo.name="cli" spoofing over MCP'], cmd: 'exposure = "structured"' } },
         { id: 'wd-4', step: 'L3', x: 310, y: 420, w: 420, h: 122, tone: 'fresh', kicker: 'LAYER 3 · COMPILE-TIME BOUNDARY', title: 'Zero-Network internal/mcpserver', lines: ['Imports ZERO fetch, discover, or search', 'packages. Physically cannot crawl, fetch,', 'or mutate tided.toml during tool calls.'], badge: 'read-only',
           detail: { kicker: 'LAYER 3 · ARCHITECTURAL ISOLATION', title: 'Compile-Time Read-Only MCP', desc: 'Even under prompt injection, tided mcp has zero compiled code paths to make outbound requests or modify manifests.', bullets: ['Strict separation from proposal-only tided discover'] } },
