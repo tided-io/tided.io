@@ -112,8 +112,8 @@ section.alt{background:var(--surface)}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
 .sec-head .l{display:flex;flex-direction:column;gap:8px;max-width:680px}
 .sec-head p{color:var(--muted-2);font-size:17px}
-.canvas-shell{border-radius:16px;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 18px 50px rgba(20,10,28,.24);background:#0e0914}
-.canvas-frame{display:block;width:100%;height:690px;border:0;background:#0e0914}
+.canvas-shell{border-radius:16px;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 18px 50px rgba(20,10,28,.24);background:#0c0712}
+.canvas-frame{display:block;width:100%;height:780px;border:0;background:#0c0712}
 
 /* cards & code */
 .grid-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -151,15 +151,28 @@ footer a{text-decoration:none}
 (function(){
   var root=document.documentElement, key='tided-theme';
   try{var v=localStorage.getItem(key); if(v==='light'||v==='dark') root.setAttribute('data-theme',v);}catch(e){}
+  function activeMood(){
+    var cur=root.getAttribute('data-theme');
+    if(cur==='light') return 'porcelain';
+    if(cur==='dark') return 'plum';
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'porcelain' : 'plum';
+  }
+  function syncFrame(){
+    var f=document.getElementById('arch-frame');
+    if(f && f.contentWindow){ try{ f.contentWindow.postMessage({mood:activeMood()}, location.origin); }catch(e){} }
+  }
   function label(){ var l=document.getElementById('theme-label'); if(l) l.textContent=root.getAttribute('data-theme')||'system'; }
   document.addEventListener('DOMContentLoaded',function(){
     label();
+    var f=document.getElementById('arch-frame');
+    if(f){ f.addEventListener('load', syncFrame); }
     var b=document.getElementById('theme'); if(!b) return;
     b.addEventListener('click',function(){
       var cur=root.getAttribute('data-theme'), next=cur==='dark'?'light':cur==='light'?null:'dark';
       if(next) root.setAttribute('data-theme',next); else root.removeAttribute('data-theme');
       try{ next?localStorage.setItem(key,next):localStorage.removeItem(key);}catch(e){}
       label();
+      syncFrame();
     });
   });
 })();
@@ -215,8 +228,10 @@ footer a{text-decoration:none}
       <h1>Keep agent context fresh.<br>Stop it from breaking.</h1>
       <p class="lede">TIDED is an Apache-2.0 local knowledge engine built around a modular core — modes, structural HTML5 lenses, hop-0 304 syncing, and compile-time read-only MCP. Built-in polite discovery cracks thin JS portals to clean feeds and heals moved 404 sources so your context stays alive across Claude Code, Codex, Antigravity, and local Hugging Face models.</p>
       <div class="ctas">
-        <a class="btn" href="https://github.com/tided-io/tided">View tided-io/tided on GitHub ↗</a>
-        <a class="btn quiet" href="#visual-map">Interactive Visual Map</a>
+        <a class="btn" href="https://github.com/tided-io/tided">tided-io/tided ↗</a>
+        <a class="btn quiet" href="https://github.com/tided-io/tided-plugins">tided-plugins ↗</a>
+        <a class="btn quiet" href="https://github.com/tided-io/tided-spec">tided-spec ↗</a>
+        <a class="btn quiet" href="#visual-map">Architecture Map</a>
         <a class="btn quiet" href="#quickstart">Quick Start</a>
       </div>
     </div>
@@ -227,14 +242,17 @@ footer a{text-decoration:none}
   <div class="wrap">
     <div class="sec-head">
       <div class="l">
-        <span class="eyebrow">interactive architecture · live animation</span>
-        <h2>Watch data move across every open seam.</h2>
-        <p>Drag nodes, switch between all four live-verified discovery flows, highlight plug-in seams, or copy the exact CLI command directly from the status strip.</p>
+        <span class="eyebrow">interactive open-source architecture · 3 live lenses</span>
+        <h2>Explore repos, concentric core + plugins, and live workflows.</h2>
+        <p>Switch between the public repository ecosystem (<code>tided</code>, <code>tided-plugins</code>, <code>tided-spec</code>, <code>graphula</code>), the 3-ring concentric core + isolated plugin map, and four animated end-to-end workflows.</p>
       </div>
-      <a class="btn quiet" href="../map/">Open Full-Screen Canvas ↗</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn quiet" href="./architecture/">Open Full-Screen Architecture ↗</a>
+        <a class="btn quiet" href="../map/">Discovery Flow Canvas ↗</a>
+      </div>
     </div>
     <div class="canvas-shell">
-      <iframe class="canvas-frame" src="../map/" title="TIDED Discovery Engine interactive visual map" loading="lazy"></iframe>
+      <iframe id="arch-frame" class="canvas-frame" src="./architecture/" title="TIDED Open Source interactive repos, core + plugins, and workflows architecture" loading="lazy"></iframe>
     </div>
   </div>
 </section>
