@@ -586,17 +586,18 @@ footer a{text-decoration:none}
     {
       id: 'repo-plugins', x: 560, y: 468, w: 380, h: 102, tone: 'fresh',
       kicker: 'PLUGIN REPO · APACHE-2.0 · CRASH-ISOLATED', title: 'tided-io/tided-plugins',
-      lines: ['Standalone subprocess plugins over tided-spec JSON:', 'tided-reader-pdf shipped · driver/search seams ready'],
+      lines: ['Standalone subprocess plugins over tided-spec JSON:', 'PDF reader · pure-Go CDP & Playwright drivers shipped'],
       badge: 'stripped env · pure Go',
       detail: {
         kicker: 'PLUGIN ECOSYSTEM · tided-io/tided-plugins', title: 'Isolated Subprocess Readers, Drivers & Search',
         desc: 'Format-specific readers, custom browser drivers, and BYOK search adapters run as standalone child binaries so hostile files never crash or bloat the core keeper.',
         bullets: [
           'readers/pdf (tided-reader-pdf, shipped): pure-Go zero-dep PDF reader with /ASCII85Decode + /FlateDecode + /ObjStm pipelines, indirect /Length, bounded /ToUnicode CMaps, 8 MiB zip-bomb ceiling',
-          'tided-driver-<slug> (seam ready): plug-in external browser/CDP or custom acquisition drivers',
+          'drivers/cdp (tided-driver-cdp, shipped): pure-Go zero-dep Chrome DevTools Protocol driver with real HTTP status detection, render_wait timers, CSS selector wait, and viewport/full-page PNG snapshots',
+          'drivers/playwright (tided-driver-playwright, shipped): isolated Playwright adapter with render timers, selector wait, SSRF guard, and full-page PNG snapshots',
           'tided-search-<slug> (seam ready): plug-in external BYOK seed search adapters (least-privilege env)'
         ],
-        cmd: 'git clone https://github.com/tided-io/tided-plugins.git\ncd tided-plugins && sh hack/ci.sh',
+        cmd: '(cd drivers/cdp && CGO_ENABLED=0 go build -o ../../tided-driver-cdp .)\nTIDED_DRIVER_CDP=./tided-driver-cdp tided fetch https://example.com -driver cdp -render-wait 2s -full-page -screenshot-out page.png',
         links: [['tided-plugins on GitHub ↗', 'https://github.com/tided-io/tided-plugins']],
         note: 'All 3-OS CGO_ENABLED=0 builds + -race tests verified in sh hack/ci.sh.'
       }
@@ -714,8 +715,8 @@ footer a{text-decoration:none}
     // Ring 3 (5 Out-of-process Plugins, Contracts & Peers)
     { id: 'p-pdf', ring: 'plugins', deg: 38, w: 158, h: 62, tone: 'fresh', kicker: 'tided-plugins', title: 'tided-reader-pdf', lines: ['Pure-Go PDF + CMap'],
       detail: { kicker: 'ISOLATED PLUGIN · tided-plugins', title: 'tided-reader-pdf', desc: 'Zero-dep pure-Go PDF reader running in an isolated child process: /ASCII85Decode + /FlateDecode pipelines, indirect /Length, /ToUnicode CMaps, 8 MiB zip-bomb ceiling.', bullets: ['Speaks tided.reader/v1 JSON over stdin/stdout with stripped env'], cmd: 'reader = "pdf"\nkeep_raw = true\nexposure = "structured"' } },
-    { id: 'p-drivers', ring: 'plugins', deg: 320, w: 158, h: 62, tone: 'fresh', kicker: 'tided-plugins', title: 'driver-* & search-*', lines: ['CDP · Playwright · BYOK'],
-      detail: { kicker: 'ISOLATED PLUGINS · tided-plugins', title: 'tided-driver-<slug> & tided-search-<slug>', desc: 'Drop-in external acquisition drivers and search adapters isolated from the core binary.', bullets: ['Strict slug validation; crash containment preserves store'], cmd: 'driver = "cdp-rust"' } },
+    { id: 'p-drivers', ring: 'plugins', deg: 320, w: 158, h: 62, tone: 'fresh', kicker: 'tided-plugins', title: 'cdp · playwright', lines: ['JS Render · PNG · BYOK'],
+      detail: { kicker: 'ISOLATED PLUGINS · tided-plugins', title: 'tided-driver-cdp, tided-driver-playwright & search-*', desc: 'Shipped pure-Go CDP and Node Playwright drivers isolated from the core binary, with render_wait timers, real HTTP status checks, and full-page PNG snapshots.', bullets: ['Strict slug validation; crash containment preserves store'], cmd: 'tided fetch https://example.com -driver cdp -render-wait 2s -full-page -screenshot-out page.png' } },
     { id: 'p-agents', ring: 'plugins', deg: 94, w: 158, h: 62, tone: 'fresh', kicker: 'CONSUMERS', title: 'AI Agents & Local HF', lines: ['Claude · Codex · Qwen'],
       detail: { kicker: 'CONSUMERS', title: 'Agent-Agnostic Context Delivery', desc: 'Works identically across Claude Code, Codex, Antigravity, and local Ollama / llama-server / vLLM setups.', bullets: ['Read-only MCP + portable SKILL.md'], cmd: 'tided mcp -project my-feeds' } },
     { id: 'p-spec', ring: 'plugins', deg: 146, w: 158, h: 62, tone: 'blue', kicker: 'tided-spec', title: 'tided-spec (6)', lines: ['Draft 2020-12 Schemas'],
