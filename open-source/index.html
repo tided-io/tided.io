@@ -397,8 +397,8 @@ footer a{text-decoration:none}
     </div>
     <div class="two">
       <pre class="term"><span class="c"># 1. Build static Go binary (macOS, Linux, Windows)</span>
-<span class="c">$</span> git clone https://github.com/tided-io/tided.git &amp;&amp; cd tided
-<span class="c">$</span> CGO_ENABLED=0 go build -o ./tided ./cmd/tided
+<span class="c">$</span> brew install tided-io/tided/tided   <span class="c"># or: CGO_ENABLED=0 go build -o ./tided ./cmd/tided</span>
+<span class="c">$</span> tided install                      <span class="c"># optional per-user launchd / systemd daemon</span>
 
 <span class="c"># 2. Crack a thin JS portal down to its official RSS feed</span>
 <span class="c">$</span> ./tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE
@@ -547,16 +547,16 @@ footer a{text-decoration:none}
     {
       id: 'repo-spec', x: 560, y: 96, w: 380, h: 98, tone: 'blue',
       kicker: 'CONTRACT REPO · APACHE-2.0', title: 'tided-io/tided-spec',
-      lines: ['6 Draft 2020-12 JSON Schemas & 8 golden fixtures', 'governing Core, Plugins, Freshness, Envelope & TOML.'],
-      badge: '6 schemas · 0 deps',
+      lines: ['8 Draft 2020-12 JSON Schemas & 11 golden fixtures', 'governing Core, Plugins, Recipes, Corridor, Envelope & TOML.'],
+      badge: '8 schemas · 0 deps',
       detail: {
         kicker: 'CONTRACT REPO · tided-io/tided-spec', title: 'Canonical Open Wire Schemas',
         desc: 'Single source of truth for every cross-process wire contract so Go, Rust, Python, or Zig plugins integrate cleanly without importing TIDED internals.',
         bullets: [
           'reader-request & reader-response (tided.reader/v1)',
           'freshness-config & freshness-features (63-bit bitmask + 3 clocks)',
-          'envelope (provenance + exposure=structured) & tided-toml',
-          'Zero-dependency validator verified in sh hack/ci.sh (8/8 fixtures)'
+          'fetch-recipe.v1 (adaptive driver/JS-wait criteria) & corridor-event.v1 (invalidation + 404 hint)',
+          'envelope (provenance + exposure=structured) & tided-toml (auth + fallback_drivers); 11/11 fixtures PASS'
         ],
         cmd: 'git clone https://github.com/tided-io/tided-spec.git\ncd tided-spec && sh hack/ci.sh',
         links: [['tided-spec on GitHub ↗', 'https://github.com/tided-io/tided-spec']],
@@ -566,18 +566,18 @@ footer a{text-decoration:none}
     {
       id: 'repo-core', x: 560, y: 280, w: 416, h: 138, tone: 'heat', isCore: true,
       kicker: 'CORE ENGINE · APACHE-2.0 · SINGLE STATIC GO BINARY', title: 'tided-io/tided',
-      lines: ['7-pkg Go core substrate + Reader interface +', '63-bit Freshness + Polite Discovery & CMS Sitemaps +', 'Compile-time Read-Only 3-Layer MCP Server.'],
-      badge: '17 Go pkgs · CGO_ENABLED=0',
+      lines: ['7-pkg Go core substrate + Adaptive Fetch Recipes +', 'Corridor Watchers, Versions/Diff/Removals & Sitemaps +', 'Compile-time Read-Only MCP + resources.subscribe.'],
+      badge: '18 Go pkgs · CGO_ENABLED=0',
       detail: {
         kicker: 'CORE REPO · tided-io/tided', title: 'Fresh, Bounded Context Engine',
-        desc: 'Keeps external web sources, feeds, CSV/JSON/PDF artifacts, and sitemaps fresh locally with hop-0 304 syncing, hard byte/token ceilings, and crash-isolated workers.',
+        desc: 'Keeps external web sources, feeds, CSV/JSON/PDF/XLSX/DOCX artifacts, and sitemaps fresh locally with hop-0 304 syncing, adaptive driver/JS-wait recipes, hard byte/token ceilings, and crash-isolated workers.',
         bullets: [
           'Ring 1 Substrate (7 pkgs): fetch, pagecomp, store, manifest, envelope, budget, robots',
-          'Ring 2 Engines: discover, reader, freshness, policy, mcpserver, search, news, upkeep',
-          'Compile-time read-only MCP: internal/mcpserver imports zero fetch/discover/search packages',
-          'Cross-OS static binaries: macOS arm64, Linux amd64, Windows amd64 (CGO_ENABLED=0)'
+          'Ring 2 Engines: discover, corridor, reader, freshness, policy, mcpserver, search, news, upkeep',
+          'Adaptive fetch recipes (fallback_drivers + persisted driver/JS-wait criteria), R-58 versions/diff/removals, and R-13 MCP resources.subscribe',
+          'Install today via brew install tided-io/tided/tided (source Formula) or 3-OS static CGO_ENABLED=0 binaries'
         ],
-        cmd: 'git clone https://github.com/tided-io/tided.git\ncd tided && sh hack/ci.sh',
+        cmd: 'brew install tided-io/tided/tided\ntided recipe show && tided versions mymod && tided diff mymod',
         links: [['tided on GitHub ↗', 'https://github.com/tided-io/tided']],
         note: 'Zero capability gates or metering — every local workflow stays Apache-2.0 forever.',
         noteTone: 'heat'
@@ -586,13 +586,13 @@ footer a{text-decoration:none}
     {
       id: 'repo-plugins', x: 560, y: 468, w: 380, h: 102, tone: 'fresh',
       kicker: 'PLUGIN REPO · APACHE-2.0 · CRASH-ISOLATED', title: 'tided-io/tided-plugins',
-      lines: ['Standalone subprocess plugins over tided-spec JSON:', 'PDF reader · pure-Go CDP & Playwright drivers shipped'],
+      lines: ['Standalone subprocess plugins over tided-spec JSON:', 'PDF · XLSX · DOCX readers + pure-Go CDP & Playwright'],
       badge: 'stripped env · pure Go',
       detail: {
         kicker: 'PLUGIN ECOSYSTEM · tided-io/tided-plugins', title: 'Isolated Subprocess Readers, Drivers & Search',
         desc: 'Format-specific readers, custom browser drivers, and BYOK search adapters run as standalone child binaries so hostile files never crash or bloat the core keeper.',
         bullets: [
-          'readers/pdf (tided-reader-pdf, shipped): pure-Go zero-dep PDF reader with /ASCII85Decode + /FlateDecode + /ObjStm pipelines, indirect /Length, bounded /ToUnicode CMaps, 8 MiB zip-bomb ceiling',
+          'readers/pdf, readers/xlsx & readers/docx (shipped): pure-Go zero-dep extractors (CMaps, OOXML sheets/tables, /ModDate & core.xml timestamps, zip-bomb caps)',
           'drivers/cdp (tided-driver-cdp, shipped): pure-Go zero-dep Chrome DevTools Protocol driver with real HTTP status detection, render_wait timers, CSS selector wait, and viewport/full-page PNG snapshots',
           'drivers/playwright (tided-driver-playwright, shipped): isolated Playwright adapter with render timers, selector wait, SSRF guard, and full-page PNG snapshots',
           'tided-search-<slug> (seam ready): plug-in external BYOK seed search adapters (least-privilege env)'
@@ -830,7 +830,7 @@ footer a{text-decoration:none}
           detail: { kicker: 'LAYER 2 · CONSTRAINED OUTPUT', title: 'exposure = "structured" Enforcement', desc: 'For high-stakes modules, MCP agents only see deterministic reader output — raw prose is refused across resources/list, resources/read, tided_read, and tided_grep.', bullets: ['Immune to clientInfo.name="cli" spoofing over MCP'], cmd: 'exposure = "structured"' } },
         { id: 'wd-4', step: 'L3', x: 310, y: 420, w: 420, h: 122, tone: 'fresh', kicker: 'LAYER 3 · COMPILE-TIME BOUNDARY', title: 'Zero-Network internal/mcpserver', lines: ['Imports ZERO fetch, discover, or search', 'packages. Physically cannot crawl, fetch,', 'or mutate tided.toml during tool calls.'], badge: 'read-only',
           detail: { kicker: 'LAYER 3 · ARCHITECTURAL ISOLATION', title: 'Compile-Time Read-Only MCP', desc: 'Even under prompt injection, tided mcp has zero compiled code paths to make outbound requests or modify manifests.', bullets: ['Strict separation from proposal-only tided discover'] } },
-        { id: 'wd-5', step: '2', x: 810, y: 420, w: 420, h: 122, tone: 'blue', kicker: 'STDIO JSON-RPC · AGENT AGNOSTIC', title: 'Claude · Codex · Antigravity · Qwen', lines: ['Tools: tided_list · tided_read · tided_grep', 'Resources: tided://<project>/<module>', 'Zero crawler credentials in agent env.'], badge: 'tided mcp',
+        { id: 'wd-5', step: '2', x: 810, y: 420, w: 420, h: 122, tone: 'blue', kicker: 'STDIO JSON-RPC · AGENT AGNOSTIC', title: 'Claude · Codex · Antigravity · Qwen', lines: ['Tools: list · read · grep · versions · diff · removals', 'Resources: tided://... + resources.subscribe push', 'Zero crawler credentials in agent env.'], badge: 'tided mcp',
           detail: { kicker: 'WORKFLOW D · DELIVERY', title: 'Grounded Context for Any Agent', desc: 'One local MCP server powers cloud coding agents and local open-weight models alike without blowing context windows.', bullets: ['21/24 correct with 0/24 stale at 1,932 avg tokens in Qwen3-30B-A3B benchmark'], cmd: 'tided mcp -project my-feeds' } }
       ],
       edges: [
