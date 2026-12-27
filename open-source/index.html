@@ -213,7 +213,7 @@ svg#archSvg{display:block;width:100%;height:auto;overflow:visible;user-select:no
 .card{padding:24px;border-radius:14px;border:1px solid var(--line);background:var(--ground);display:flex;flex-direction:column;gap:10px}
 .card .k{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--heat);font-weight:500}
 .card p{color:var(--muted-2);font-size:15.5px}
-.card code{font-family:var(--mono);font-size:13.5px;padding:1px 6px;border-radius:6px;background:var(--surface)}
+.card code{font-family:var(--mono);font-size:13.5px;padding:1px 6px;border-radius:6px;background:var(--surface);white-space:nowrap}
 
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
 pre.term{margin:0;background:var(--plum);color:#efe9f2;border-radius:12px;padding:18px 20px;font-family:var(--mono);font-size:13px;line-height:1.65;overflow-x:auto;border:1px solid rgba(255,255,255,.08)}
@@ -228,6 +228,19 @@ td.num,th.num{text-align:right;font-family:var(--mono)}
 
 .note{padding:20px 24px;border-radius:14px;border:1px solid var(--line-2);background:var(--ground);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .note p{color:var(--muted-2);font-size:15.5px;max-width:72ch}
+.hero .repos{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.hero .repos a{text-decoration:underline;text-underline-offset:3px}
+.hero .repos a:hover{color:var(--ink)}
+td code,th code,.sec-head code{font-family:var(--mono);font-size:13.5px;padding:1px 6px;border-radius:6px;background:var(--surface)}
+section.alt td code{background:var(--surface)}
+td a{text-decoration:underline;text-underline-offset:3px}
+.tbl-note{margin-top:12px;font-size:14px;color:var(--muted-2)}
+.tbl-note a{text-decoration:underline;text-underline-offset:3px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card .go{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--blue);text-decoration:none}
+.card .go:hover{text-decoration:underline}
+.sub-head{margin-top:38px}
+.tbl-wrap{overflow-x:auto}
 
 footer{padding-block:28px 40px}
 footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--plum-text)}
@@ -239,7 +252,7 @@ footer a{text-decoration:none}
 }
 @media (max-width:860px){
   .menu,.tools .ibtn,.mark .tag,.strip .right{display:none}
-  .grid-4,.two{grid-template-columns:1fr}
+  .grid-4,.grid-3,.two{grid-template-columns:1fr}
 }
 </style>
 <script>
@@ -266,11 +279,13 @@ footer a{text-decoration:none}
     <div class="wrap">
       <span>TIDED Open Source · Apache-2.0</span>
       <span class="sep"></span>
-      <span>5 public repos · single static Go binary · zero cloud account</span>
+      <span>7 public repos · single static Go binary · zero cloud account</span>
       <div class="right">
         <a href="../">home</a>
         <a href="#visual-map">architecture</a>
+        <a href="#agents">agents</a>
         <a href="#quickstart">quick start</a>
+        <a href="#contribute">contribute</a>
         <a href="https://github.com/tided-io">github</a>
       </div>
     </div>
@@ -310,11 +325,12 @@ footer a{text-decoration:none}
       <p class="lede">TIDED is an Apache-2.0 local knowledge engine built around a modular core — modes, structural HTML5 lenses, file-agnostic readers, 63-bit freshness gates, hop-0 304 syncing, and compile-time read-only MCP. Built-in polite discovery cracks thin JS portals and heals moved 404 sources across Claude Code, Codex, Antigravity, and local Hugging Face models.</p>
       <div class="ctas">
         <a class="btn" href="https://github.com/tided-io/tided">tided-io/tided ↗</a>
-        <a class="btn quiet" href="https://github.com/tided-io/tided-plugins">tided-plugins ↗</a>
-        <a class="btn quiet" href="https://github.com/tided-io/tided-spec">tided-spec ↗</a>
-        <a class="btn quiet" href="#visual-map">Architecture</a>
+        <a class="btn quiet" href="#agents">Connect an Agent</a>
         <a class="btn quiet" href="#quickstart">Quick Start</a>
+        <a class="btn quiet" href="#project">How It Runs</a>
+        <a class="btn quiet" href="#contribute">Contribute</a>
       </div>
+      <p class="repos">Repositories: <a href="https://github.com/tided-io/tided">tided</a> · <a href="https://github.com/tided-io/tided-plugins">tided-plugins</a> · <a href="https://github.com/tided-io/tided-browser">tided-browser</a> · <a href="https://github.com/tided-io/tided-spec">tided-spec</a></p>
     </div>
   </div>
 </section>
@@ -380,13 +396,92 @@ footer a{text-decoration:none}
       <div class="card">
         <span class="k">04 · One Truth Plane Across Every Agent</span>
         <h3>3-Layer read-only MCP + local open-weight models</h3>
-        <p>Attach <code>skills/tided-discover/SKILL.md</code> to Claude Code, Codex, or Antigravity — or connect any local Ollama / llama-server / vLLM model via <code>tided mcp</code> with <code>exposure = "structured"</code> raw-prose withholding.</p>
+        <p><code>tided agent install</code> registers the server and both skills with Claude Code, Codex and Antigravity, changing only TIDED's own entries. Any local Ollama / llama-server / vLLM model connects through <code>tided mcp</code>, with <code>exposure = "structured"</code> raw-prose withholding.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="quickstart" class="alt">
+<section id="agents" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="l">
+        <span class="eyebrow">claude code · codex · antigravity · local models</span>
+        <h2>Connect an agent, and give it a next step when a page says no.</h2>
+        <p>An agent that needs a web page usually makes a plain request. When the site refuses it or serves a script shell, the agent has nothing to go on. With TIDED installed there is a next step it already knows: one call that reads the page properly and says what happened.</p>
+      </div>
+      <a class="btn quiet" href="https://github.com/tided-io/tided/blob/main/docs/user/local-models-and-agents.md">Agent Setup Guide ↗</a>
+    </div>
+    <div class="two">
+      <pre class="term"><span class="c"># 1. See every change first, then attach the agents on this machine</span>
+<span class="c">$</span> tided agent install all -dry-run
+<span class="c">$</span> tided agent install all          <span class="c"># Claude Code, Codex, Antigravity</span>
+<span class="c">$</span> tided agent status               <span class="c"># what is registered where</span>
+
+<span class="c"># 2. Offer the fetch tool as well (it stays off until you ask)</span>
+<span class="c">$</span> tided agent install claude -fetch
+
+<span class="c"># 3. The same read from a shell: a typed result and the next step</span>
+<span class="c">$</span> tided fetch https://example.com/ -auto -json
+<span class="g">{ "outcome": "fetched", "driver": "chrome", "next": "done",</span>
+<span class="g">  "hops": [</span>
+<span class="g">    { "step": "fetch",  "driver": "http",   "outcome": "incomplete",</span>
+<span class="g">      "reason": "thin_spa_shell" },</span>
+<span class="g">    { "step": "decide", "action": "escalate_browser_driver" },</span>
+<span class="g">    { "step": "fetch",  "driver": "chrome", "outcome": "fetched" },</span>
+<span class="g">    { "step": "decide", "action": "adopt_page" } ] }</span>
+<span class="c"># one run on 2026-12-26, trimmed: the content, signals, status</span>
+<span class="c"># and timings are left out</span></pre>
+
+      <div>
+        <div class="tbl-wrap">
+        <table aria-label="What a site answered and the next step TIDED names">
+          <thead>
+            <tr>
+              <th>The site answered</th>
+              <th>Outcome</th>
+              <th>Next step</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hi"><td>The page</td><td class="mono">fetched</td><td class="mono">done</td></tr>
+            <tr><td>A script shell or an empty page</td><td class="mono">incomplete</td><td>one fetch with a browser driver</td></tr>
+            <tr><td>403</td><td class="mono">failed_permanent</td><td>a browser that reports the status, else a feed or sitemap, else stop</td></tr>
+            <tr><td>404 or 410</td><td class="mono">failed_permanent</td><td class="mono">relocate</td></tr>
+            <tr><td>429, a server error, a timeout</td><td class="mono">failed_retryable</td><td>wait or retry</td></tr>
+            <tr><td>robots.txt says no</td><td class="mono">failed_permanent</td><td class="mono">stop</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="tbl-note">Every fetch answers with an outcome, the site's status, a reason from a closed list and one next step. The full vocabulary is in <a href="https://github.com/tided-io/tided/blob/main/docs/design/typed-fetch-results.md"><code>docs/design/typed-fetch-results.md</code></a>.</p>
+      </div>
+    </div>
+    <div class="grid-4" style="margin-top:20px">
+      <div class="card">
+        <span class="k">01 · The model is told</span>
+        <h3>How the agent knows to call it</h3>
+        <p>Once registered, the server says in its MCP <code>instructions</code> what the tools are for. The <code>tided-fetch</code> skill covers one page: which call to make, what each <code>next</code> value means, and what to do after <code>curl</code> or <code>wget</code> came back blocked. <code>tided agent rules</code> writes the same guidance into <code>AGENTS.md</code>, <code>CLAUDE.md</code> or <code>GEMINI.md</code>.</p>
+      </div>
+      <div class="card">
+        <span class="k">02 · Off until you ask</span>
+        <h3>The fetch tool is a choice</h3>
+        <p>The default server reads the local store and has no network path. <code>-fetch</code> adds <code>tided_fetch</code>: one GET per call, <code>robots.txt</code> and pacing as for any fetch, no method, header or body argument, and a ceiling of fetches per day. <code>-fetch-allow</code> holds it to hosts you name.</p>
+      </div>
+      <div class="card">
+        <span class="k">03 · Decided by a graph</span>
+        <h3>One next step, chosen by policy</h3>
+        <p><code>-auto</code> makes the HTTP fetch and lets a small policy choose the single next step: one browser fetch, one probe, or stop. The policy ships as a <code>graphula/v1</code> graph with a Go table held equal to it, and <code>-graph</code> takes your own.</p>
+      </div>
+      <div class="card">
+        <span class="k">04 · A browser when the page needs one</span>
+        <h3>Four drivers, one contract</h3>
+        <p>A script-built page is read with a browser driver: the built-in <code>chrome</code>, <code>tided-driver-cdp</code> and <code>tided-driver-playwright</code> from <code>tided-plugins</code>, or <code>tided-driver-browser</code> from <code>tided-browser</code>, which keeps the engine behind a guard it holds and reports the site's status. The keeper reads <code>robots.txt</code> and paces the site before any of them starts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quickstart">
   <div class="wrap">
     <div class="sec-head">
       <div class="l">
@@ -440,13 +535,106 @@ footer a{text-decoration:none}
   </div>
 </section>
 
+<section id="project" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="l">
+        <span class="eyebrow">how the project runs</span>
+        <h2>Open repositories, one local gate, every decision written down.</h2>
+        <p>TIDED is Apache-2.0 and maintained by <code>veronaimars</code>. There is no hosted build to wait for: the script that gates a change runs on your machine, and the design, the phase ledger and the decision records are files in the repository.</p>
+      </div>
+      <a class="btn quiet" href="https://github.com/tided-io/tided/blob/main/CONTRIBUTING.md">Contributing Guide ↗</a>
+    </div>
+    <div class="tbl-wrap">
+    <table aria-label="TIDED public repositories">
+      <thead>
+        <tr>
+          <th>Repository</th>
+          <th>What it holds</th>
+          <th>Written in</th>
+          <th>Start here</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><a class="mono" href="https://github.com/tided-io/tided">tided</a></td><td>The keeper: the CLI, the daemon, the fetch workers, discovery and the MCP server</td><td>Go</td><td><a href="https://github.com/tided-io/tided/blob/main/docs/DESIGN.md">docs/DESIGN.md</a></td></tr>
+        <tr><td><a class="mono" href="https://github.com/tided-io/tided-plugins">tided-plugins</a></td><td>Readers for PDF, XLSX and DOCX, the CDP and Playwright drivers, and the search adapter seam</td><td>Go, JavaScript</td><td><a href="https://github.com/tided-io/tided-plugins#readme">README</a></td></tr>
+        <tr><td><a class="mono" href="https://github.com/tided-io/tided-browser">tided-browser</a></td><td>A browser driver built for agent reads, with the engine held behind a guard</td><td>Rust</td><td><a href="https://github.com/tided-io/tided-browser/blob/main/docs/user/quickstart.md">docs/user/quickstart.md</a></td></tr>
+        <tr><td><a class="mono" href="https://github.com/tided-io/tided-spec">tided-spec</a></td><td>The JSON Schemas and golden fixtures every process speaks</td><td>JSON Schema</td><td><a href="https://github.com/tided-io/tided-spec#readme">README</a></td></tr>
+        <tr><td><a class="mono" href="https://github.com/tided-io/homebrew-tided">homebrew-tided</a></td><td>The Homebrew tap</td><td>Ruby</td><td><a href="https://github.com/tided-io/homebrew-tided#readme">README</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="grid-4" style="margin-top:20px">
+      <div class="card">
+        <span class="k">Design before code</span>
+        <h3>A specification comes first</h3>
+        <p>A subsystem gets a specification under <code>docs/design/</code> before its code merges, and a choice that shapes the project gets a numbered decision record under <code>docs/decisions/</code>. The whole design is one document, <code>docs/DESIGN.md</code>.</p>
+      </div>
+      <div class="card">
+        <span class="k">Phases with proof</span>
+        <h3>Done means a script passed</h3>
+        <p><code>docs/PHASES.md</code> is the ledger: each phase lists what it delivers and the acceptance check that proves it, most of them scripts under <code>hack/acceptance/</code>. Gates M0 to M2.12 pass today. M3, install and packaging, is in progress.</p>
+      </div>
+      <div class="card">
+        <span class="k">One gate</span>
+        <h3>It runs on your machine</h3>
+        <p><code>sh hack/ci.sh</code> checks formatting and <code>go vet</code>, builds static binaries for macOS, Linux and Windows, runs every test under <code>-race</code> and runs each completed acceptance script. The repository carries no hosted workflow.</p>
+      </div>
+      <div class="card">
+        <span class="k">Who decides</span>
+        <h3>One maintainer, in the open</h3>
+        <p>TIDED has one founding maintainer. Routine changes land as focused pull requests after review, and changes to the architecture or its boundaries are written down first. <code>GOVERNANCE.md</code> has the rules and <code>MAINTAINERS.md</code> the list.</p>
+      </div>
+    </div>
+
+    <div class="sec-head sub-head" id="contribute">
+      <div class="l">
+        <span class="eyebrow">contribute</span>
+        <h2>Six ways in, from a bug report to a new driver.</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="k">01 · Report a bug</span>
+        <p>Open the bug form with the command you ran, what you expected and what came back. The output of <code>tided status</code>, or of a fetch with <code>-json</code>, says most of what a maintainer needs.</p>
+        <a class="go" href="https://github.com/tided-io/tided/issues/new/choose">Open an issue ↗</a>
+      </div>
+      <div class="card">
+        <span class="k">02 · Propose a change</span>
+        <p>Open the feature form before you write code that changes behaviour. A change to a subsystem starts as a short specification, so the argument happens over a page of text.</p>
+        <a class="go" href="https://github.com/tided-io/tided/issues/new/choose">Open the feature form ↗</a>
+      </div>
+      <div class="card">
+        <span class="k">03 · Write a driver, a reader or a search adapter</span>
+        <p>Each is a separate program that speaks JSON on stdin and stdout, so you can write one in any language and leave the core alone. The contracts are in <code>tided-spec</code>, and <code>examples/crawler-core-template</code> is a working start.</p>
+        <a class="go" href="https://github.com/tided-io/tided/blob/main/docs/user/extending.md">Extending guide ↗</a>
+      </div>
+      <div class="card">
+        <span class="k">04 · Send a pull request</span>
+        <p>Run <code>sh hack/ci.sh</code>, sign each commit off with <code>git commit -s</code> under the DCO, keep one change to a commit, and fill in the pull request template with the commands you ran.</p>
+        <a class="go" href="https://github.com/tided-io/tided/blob/main/CONTRIBUTING.md">CONTRIBUTING.md ↗</a>
+      </div>
+      <div class="card">
+        <span class="k">05 · Improve the guides</span>
+        <p>The user guides live under <code>docs/user/</code>. A fix to a step that did not work for you is a good first change.</p>
+        <a class="go" href="https://github.com/tided-io/tided/tree/main/docs/user">docs/user ↗</a>
+      </div>
+      <div class="card">
+        <span class="k">06 · Report a vulnerability in private</span>
+        <p>Use "Report a vulnerability" on the repository's Security tab. Ways out of the worker's isolation, redirect and <code>robots.txt</code> bypasses and path traversal in the store are all in scope.</p>
+        <a class="go" href="https://github.com/tided-io/tided/security/policy">Security policy ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="note">
       <div>
         <span class="eyebrow">polite crawling &amp; open boundary</span>
         <h3 style="margin-top:6px">Honors robots.txt by default. Commercial tiers build cleanly on top.</h3>
-        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>, checks <code>robots.txt</code>, and relies on hop-0 conditional <code>304</code> GETs. Every capability compiled into <code>tided-io/tided</code>, <code>tided-plugins</code>, and <code>tided-spec</code> runs locally under Apache-2.0 with zero metering; planned commercial workbench, deep spider, and enterprise tiers stay cleanly separate.</p>
+        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>. The keeper reads <code>robots.txt</code> and paces each site before any driver starts, and it relies on hop-0 conditional <code>304</code> GETs. The person running it can set the <code>robots.txt</code> check aside for hosts they name, and every version stored that way is marked <code>operator_opt_out</code> wherever it is read. Every capability compiled into <code>tided-io/tided</code>, <code>tided-plugins</code>, <code>tided-browser</code>, and <code>tided-spec</code> runs locally under Apache-2.0 with zero metering; planned commercial workbench, deep spider, and enterprise tiers stay cleanly separate.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href="https://github.com/tided-io/tided">Star / Fork on GitHub ↗</a>
@@ -465,6 +653,7 @@ footer a{text-decoration:none}
     <span>open-core fresh context &amp; discovery · Apache-2.0</span>
     <div class="right">
       <a href="../">Overview</a>
+      <a href="#contribute">Contribute</a>
       <a href="../compare/">Compare Tiers</a>
       <a href="https://github.com/tided-io">GitHub</a>
       <a href="../bot/">Bot</a>
@@ -547,8 +736,8 @@ footer a{text-decoration:none}
     {
       id: 'repo-spec', x: 560, y: 96, w: 380, h: 98, tone: 'blue',
       kicker: 'CONTRACT REPO · APACHE-2.0', title: 'tided-io/tided-spec',
-      lines: ['8 Draft 2020-12 JSON Schemas & 11 golden fixtures', 'governing Core, Plugins, Recipes, Corridor, Envelope & TOML.'],
-      badge: '8 schemas · 0 deps',
+      lines: ['9 Draft 2020-12 JSON Schemas & 14 golden fixtures', 'governing Core, Plugins, Recipes, Fetch Results, Envelope & TOML.'],
+      badge: '9 schemas · 0 deps',
       detail: {
         kicker: 'CONTRACT REPO · tided-io/tided-spec', title: 'Canonical Open Wire Schemas',
         desc: 'Single source of truth for every cross-process wire contract so Go, Rust, Python, or Zig plugins integrate cleanly without importing TIDED internals.',
@@ -556,7 +745,8 @@ footer a{text-decoration:none}
           'reader-request & reader-response (tided.reader/v1)',
           'freshness-config & freshness-features (63-bit bitmask + 3 clocks)',
           'fetch-recipe.v1 (adaptive driver/JS-wait criteria) & corridor-event.v1 (invalidation + 404 hint)',
-          'envelope (provenance + exposure=structured) & tided-toml (auth + fallback_drivers); 11/11 fixtures PASS'
+          'fetch-result.v1 (typed outcome, reason, status and signals of one fetch)',
+          'envelope (provenance + exposure=structured) & tided-toml (auth + fallback_drivers); 14/14 fixtures PASS'
         ],
         cmd: 'git clone https://github.com/tided-io/tided-spec.git\ncd tided-spec && sh hack/ci.sh',
         links: [['tided-spec on GitHub ↗', 'https://github.com/tided-io/tided-spec']],
@@ -567,7 +757,7 @@ footer a{text-decoration:none}
       id: 'repo-core', x: 560, y: 280, w: 416, h: 138, tone: 'heat', isCore: true,
       kicker: 'CORE ENGINE · APACHE-2.0 · SINGLE STATIC GO BINARY', title: 'tided-io/tided',
       lines: ['7-pkg Go core substrate + Adaptive Fetch Recipes +', 'Corridor Watchers, Versions/Diff/Removals & Sitemaps +', 'Compile-time Read-Only MCP + resources.subscribe.'],
-      badge: '18 Go pkgs · CGO_ENABLED=0',
+      badge: '23 Go pkgs · CGO_ENABLED=0',
       detail: {
         kicker: 'CORE REPO · tided-io/tided', title: 'Fresh, Bounded Context Engine',
         desc: 'Keeps external web sources, feeds, CSV/JSON/PDF/XLSX/DOCX artifacts, and sitemaps fresh locally with hop-0 304 syncing, adaptive driver/JS-wait recipes, hard byte/token ceilings, and crash-isolated workers.',
@@ -575,6 +765,7 @@ footer a{text-decoration:none}
           'Ring 1 Substrate (7 pkgs): fetch, pagecomp, store, manifest, envelope, budget, robots',
           'Ring 2 Engines: discover, corridor, reader, freshness, policy, mcpserver, search, news, upkeep',
           'Adaptive fetch recipes (fallback_drivers + persisted driver/JS-wait criteria), R-58 versions/diff/removals, and R-13 MCP resources.subscribe',
+          'Typed fetch results with one next step, tided fetch -auto, and tided agent install for Claude Code, Codex and Antigravity (R-61, R-62, R-67)',
           'Install today via brew install tided-io/tided/tided (source Formula) or 3-OS static CGO_ENABLED=0 binaries'
         ],
         cmd: 'brew install tided-io/tided/tided\ntided recipe show && tided versions mymod && tided diff mymod',
@@ -584,10 +775,10 @@ footer a{text-decoration:none}
       }
     },
     {
-      id: 'repo-plugins', x: 560, y: 468, w: 380, h: 102, tone: 'fresh',
-      kicker: 'PLUGIN REPO · APACHE-2.0 · CRASH-ISOLATED', title: 'tided-io/tided-plugins',
-      lines: ['Standalone subprocess plugins over tided-spec JSON:', 'PDF · XLSX · DOCX readers + pure-Go CDP & Playwright'],
-      badge: 'stripped env · pure Go',
+      id: 'repo-plugins', x: 436, y: 468, w: 236, h: 102, tone: 'fresh',
+      kicker: 'PLUGIN REPO · APACHE-2.0', title: 'tided-io/tided-plugins',
+      lines: ['PDF · XLSX · DOCX readers,', 'CDP & Playwright drivers.'],
+      badge: 'stripped env',
       detail: {
         kicker: 'PLUGIN ECOSYSTEM · tided-io/tided-plugins', title: 'Isolated Subprocess Readers, Drivers & Search',
         desc: 'Format-specific readers, custom browser drivers, and BYOK search adapters run as standalone child binaries so hostile files never crash or bloat the core keeper.',
@@ -600,6 +791,25 @@ footer a{text-decoration:none}
         cmd: '(cd drivers/cdp && CGO_ENABLED=0 go build -o ../../tided-driver-cdp .)\nTIDED_DRIVER_CDP=./tided-driver-cdp tided fetch https://example.com -driver cdp -render-wait 2s -full-page -screenshot-out page.png',
         links: [['tided-plugins on GitHub ↗', 'https://github.com/tided-io/tided-plugins']],
         note: 'All 3-OS CGO_ENABLED=0 builds + -race tests verified in sh hack/ci.sh.'
+      }
+    },
+    {
+      id: 'repo-browser', x: 684, y: 468, w: 236, h: 102, tone: 'fresh',
+      kicker: 'DRIVER REPO · APACHE-2.0 · RUST', title: 'tided-io/tided-browser',
+      lines: ['One page read with a real engine,', 'through a guard the driver holds.'],
+      badge: 'M0 · macOS + Chrome',
+      detail: {
+        kicker: 'BROWSER DRIVER · tided-io/tided-browser', title: 'A Browser Driver Built for Agent Reads',
+        desc: 'tided-driver-browser reads one web page with a Chromium-family browser and gives back what a model reads: the text with its headings, lists and tables, and on request the structure of the page and the JSON it loaded. It reports the status the site answered with.',
+        bullets: [
+          'Every connection the browser makes goes through a proxy the driver runs for that one fetch, and reaches only a host a request of the page named and only a public address',
+          'A page that leads somewhere private, or that the site refuses, comes back as a typed failure and never as content',
+          'When the fetch ends, by an answer, a signal or a kill, the browser and its profile are gone',
+          'It changes no fingerprint, solves no challenge, retries nothing and sends no credentials'
+        ],
+        cmd: 'cargo install --path . --locked   # puts tided-driver-browser on PATH\ntided fetch https://example.com/ -driver browser',
+        links: [['tided-browser on GitHub ↗', 'https://github.com/tided-io/tided-browser']],
+        note: 'M0: built and checked on macOS with Chrome. Linux is next.'
       }
     },
     {
@@ -636,8 +846,8 @@ footer a{text-decoration:none}
       detail: {
         kicker: 'DOWNSTREAM CONSUMERS', title: 'One Local Truth Plane Across Every Agent',
         desc: 'Any MCP host or local open-weight model server reads stamped, budget-bounded context without holding crawler credentials or network write authority.',
-        bullets: ['Tools: tided_list, tided_read, tided_grep + resources/list & resources/read', 'Portable skills/tided-discover/SKILL.md works across coding agents'],
-        cmd: 'tided mcp -project my-feeds'
+        bullets: ['Tools: tided_list, tided_read, tided_grep + resources/list & resources/read', 'tided agent install registers the server and both skills (tided-discover, tided-fetch) with Claude Code, Codex and Antigravity', 'tided mcp -fetch adds tided_fetch: one page per call, a typed result and the next step'],
+        cmd: 'tided agent install all\ntided mcp -project my-feeds'
       }
     },
     {
@@ -661,6 +871,7 @@ footer a{text-decoration:none}
     { from: 'repo-spec', to: 'repo-core', color: 'var(--blue)', anim: true, label: 'JSON Schemas' },
     { from: 'repo-spec', to: 'repo-plugins', color: 'var(--blue)', anim: true, curve: 185, label: 'tided.reader/v1' },
     { from: 'repo-core', to: 'repo-plugins', color: 'var(--fresh)', anim: true, label: 'stdin/stdout JSON' },
+    { from: 'repo-core', to: 'repo-browser', color: 'var(--fresh)', anim: true, label: 'driver wire' },
     { from: 'repo-core', to: 'peer-graphula', color: 'var(--heat)', anim: true, label: 'features JSONL' },
     { from: 'repo-core', to: 'peer-lookup', color: 'var(--blue)', anim: false, label: 'rules CSV' },
     { from: 'repo-core', to: 'peer-agents', color: 'var(--fresh)', anim: true, label: 'read-only MCP' },
@@ -1034,7 +1245,7 @@ footer a{text-decoration:none}
 
   function renderRepos() {
     pillsEl.innerHTML = '';
-    statusEl.textContent = '5 public repositories (Apache-2.0) + composable Graphula peers + hard DR-003 commercial boundary.';
+    statusEl.textContent = '6 of the 7 public repositories + composable Graphula peers + hard DR-003 commercial boundary.';
     legendEl.innerHTML = `
       <span class="arch-leg"><span class="arch-dot" style="background:var(--heat)"></span>Core Repo</span>
       <span class="arch-leg"><span class="arch-dot" style="background:var(--blue)"></span>Schemas &amp; Graphula</span>
