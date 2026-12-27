@@ -73,7 +73,7 @@ footer a:hover{color:var(--ink)}
       <li><strong>Per-origin pacing and concurrency limits</strong> default to 1 concurrent request and a minimum 250&nbsp;ms interval between requests to the same host (raised automatically when <code>Crawl-delay</code> asks for more).</li>
       <li><strong>Bounded fetches:</strong> responses above the manifest's <code>bytes_per_fetch</code> ceiling are rejected rather than downloaded unboundedly.</li>
     </ul>
-    <p>These are the defaults, and one of them has an off switch. The person running TIDED can set the <code>robots.txt</code> check aside for hosts they name. TIDED then marks every version it stores that way as <code>operator_opt_out</code>, and the per-origin pacing and concurrency limits still apply. A <code>Crawl-delay</code> is read from <code>robots.txt</code>, so it is not applied for a host the operator has opted out.</p>
+    <p>These are the defaults, and one of them has an off switch. The person running TIDED can set the <code>robots.txt</code> check aside for hosts they name, or for every host. TIDED then marks every version it stores that way as <code>operator_opt_out</code>, and the per-origin pacing and concurrency limits still apply. A <code>Crawl-delay</code> is read from <code>robots.txt</code>, so it is not applied for a host the operator has opted out.</p>
 
     <h2>How to opt out or slow down TIDED</h2>
     <p>TIDED matches rules for user-agent token <code>TIDED</code> (case-insensitive) and falls back to <code>*</code>. To disallow TIDED from your site or a path prefix, add to your <code>robots.txt</code>:</p>
