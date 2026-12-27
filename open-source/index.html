@@ -413,7 +413,13 @@ footer a{text-decoration:none}
       <a class="btn quiet" href="https://github.com/tided-io/tided/blob/main/docs/user/local-models-and-agents.md">Agent Setup Guide ↗</a>
     </div>
     <div class="two">
-      <pre class="term"><span class="c"># 1. See every change first, then attach the agents on this machine</span>
+      <pre class="term"><span class="c"># 0. These commands are newer than v0.1.0-rc.1, the release Homebrew</span>
+<span class="c">#    builds. Until the next one, build from main and put the binary</span>
+<span class="c">#    on your PATH (or run it as ./tided):</span>
+<span class="c">$</span> git clone https://github.com/tided-io/tided.git &amp;&amp; cd tided
+<span class="c">$</span> CGO_ENABLED=0 go build -o ./tided ./cmd/tided
+
+<span class="c"># 1. See every change first, then attach the agents on this machine</span>
 <span class="c">$</span> tided agent install all -dry-run
 <span class="c">$</span> tided agent install all          <span class="c"># Claude Code, Codex, Antigravity</span>
 <span class="c">$</span> tided agent status               <span class="c"># what is registered where</span>
@@ -634,7 +640,7 @@ footer a{text-decoration:none}
       <div>
         <span class="eyebrow">polite crawling &amp; open boundary</span>
         <h3 style="margin-top:6px">Honors robots.txt by default. Commercial tiers build cleanly on top.</h3>
-        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>. The keeper reads <code>robots.txt</code> and paces each site before any driver starts, and it relies on hop-0 conditional <code>304</code> GETs. The person running it can set the <code>robots.txt</code> check aside for hosts they name, and every version stored that way is marked <code>operator_opt_out</code> wherever it is read. Every capability compiled into <code>tided-io/tided</code>, <code>tided-plugins</code>, <code>tided-browser</code>, and <code>tided-spec</code> runs locally under Apache-2.0 with zero metering; planned commercial workbench, deep spider, and enterprise tiers stay cleanly separate.</p>
+        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>. On <code>main</code> the keeper reads <code>robots.txt</code> and paces each site before any driver starts; in the <code>v0.1.0-rc.1</code> release that check covered the built-in drivers only. It relies on hop-0 conditional <code>304</code> GETs. The person running it can set the <code>robots.txt</code> check aside for hosts they name, and every version stored that way is marked <code>operator_opt_out</code> wherever it is read. Every capability compiled into <code>tided-io/tided</code>, <code>tided-plugins</code>, <code>tided-browser</code>, and <code>tided-spec</code> runs locally under Apache-2.0 with zero metering; planned commercial workbench, deep spider, and enterprise tiers stay cleanly separate.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href="https://github.com/tided-io/tided">Star / Fork on GitHub ↗</a>
