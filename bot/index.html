@@ -58,8 +58,14 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <span class="eyebrow">User-Agent &amp; Politeness</span>
     <h1>TIDED/0.1 (+https://tided.io/bot)</h1>
-    <p>Requests carrying the user agent <code>TIDED/0.1 (+https://tided.io/bot)</code> come from an individual user's local <strong>TIDED</strong> daemon refreshing a URL that the user explicitly declared in their own <code>tided.toml</code> manifest.</p>
-    <p>TIDED is not an internet-wide search crawler and does not harvest sites to train foundation models. Each instance runs on the operator's own machine, checks only declared sources on a schedule, and stores changes locally.</p>
+    <p>Requests carrying the user agent <code>TIDED/0.1 (+https://tided.io/bot)</code> come from a copy of <strong>TIDED</strong> running on one person's own machine. It is built to keep sources its operator declared in their own <code>tided.toml</code> manifest up to date.</p>
+    <p>TIDED is not an internet-wide search crawler and does not harvest sites to train foundation models. Each copy fetches what its operator set it up to fetch and stores what it reads locally:</p>
+    <ul>
+      <li><strong>Declared sources, on a schedule:</strong> a page, a feed, or the pages under one address prefix (100 pages unless the operator sets another number). When a declared page is gone (<code>404</code> or <code>410</code>), TIDED may look for where it moved.</li>
+      <li><strong>A single page</strong> the operator names.</li>
+      <li><strong>A bounded look over a site</strong> for its feeds, sitemaps and linked documents: at most 100 pages and 20 sitemap files in a run (25 and 5 by default). A run can start from up to 20 addresses that a web search of the operator's returned.</li>
+      <li><strong>One page at a time for an AI assistant</strong> on the same machine, only if the operator has switched that on, up to a daily count (200 unless the operator sets another).</li>
+    </ul>
 
     <h2>Politeness defaults</h2>
     <ul>
