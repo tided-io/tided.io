@@ -253,6 +253,14 @@ td a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){
   pre.term{padding:16px;font-size:12.5px}
 }
+/* a finger needs more room than a short link's words take */
+@media (pointer:coarse){
+  .hero .repos{line-height:34px}
+  .hero .repos a{padding:8px 2px}
+  .card .go,.det-link,td a,.sits a{position:relative}
+  .card .go::after,.det-link::after,td a::after,.sits a::after{content:"";position:absolute;inset:-12px -8px}
+}
+
 /* Below this width the drawing's words get too small, so the same data reads as a list. A card opens
    in place, where a phone's screen already is. */
 .arch-list{display:none}
