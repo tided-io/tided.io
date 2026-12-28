@@ -1,8 +1,10 @@
 /* TIDED shared chrome: the site header, the open-source strip and the footer.
-   Every page links this file and carries the same markup between the
-   site-header, os-strip and site-footer comment markers, so the way around
-   the site is the same wherever a visitor starts. `sh hack/check.sh` fails
-   when a page's copy of that markup differs. Page styles stay in each page. */
+   Every page links this file and carries the same header between the
+   site-header comment markers. The open-source pages add the strip (os-strip),
+   and every page but the full-window map ends with the footer (site-footer),
+   so the way around the site is the same wherever a visitor starts.
+   `sh hack/check.sh` fails when a page's copy of that markup differs. Page
+   styles stay in each page. */
 :root{
   --gn-sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --gn-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;

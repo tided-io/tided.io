@@ -169,7 +169,7 @@
         ],
         [
           { "text": "assets/", "sub": "Shared page frame" },
-          "One header, footer and colour theme, carried by every page",
+          "One header, one footer and one colour theme for the site",
           { "text": "SELF-HOSTED", "accent": "cyan", "badge": true }
         ],
         [
