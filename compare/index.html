@@ -45,7 +45,7 @@
 
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-  body { min-height: 100vh; display: flex; flex-direction: column; }
+  body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
   .shell { flex: 1 0 auto; width: 100%; max-width: 1460px; margin: 0 auto; padding: 14px max(18px, env(safe-area-inset-right, 0px)) 20px max(18px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 12px; }
 
   /* Page heading + plan switcher (the site header above comes from assets/site.css) */
@@ -106,7 +106,6 @@
 
   /* Main Workspace: Space-Ocean Visual + Marketing Tier Story Panel */
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) 338px; gap: 14px; align-items: stretch; }
-  @media (max-width: 1120px) { .grid { grid-template-columns: 1fr; } }
 
   .ocean-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
@@ -126,7 +125,7 @@
   #constellation { position: relative; z-index: 5; width: 100%; height: 100%; display: block; }
 
   .graph-node { cursor: pointer; user-select: none; transition: opacity 0.35s ease; }
-  .graph-node:hover .hover-ring { opacity: 0.9; }
+  @media (hover: hover) { .graph-node:hover .hover-ring { opacity: 0.9; } }
 
   @keyframes coneBreath { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
   .cone-live { animation: coneBreath 4.2s ease-in-out infinite; }
@@ -203,21 +202,41 @@
   .no-script { margin: 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); font-size: 14px; }
   .no-script a { color: var(--plum-hi); text-underline-offset: 3px; }
 
-  /* On a phone the diagram keeps its shape and the plan's story follows right under it. */
+  /* Side by side needs room for the diagram's words. Below that the plan's story goes under the diagram,
+     led by the card that names the part that was picked. */
+  @media (max-width: 1290px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    aside { display: grid; grid-template: "pick pick" "banner diff" "meters cta" / minmax(0, 1fr) minmax(0, 1fr); }
+    .node-card { grid-area: pick; }
+    .tier-banner { grid-area: banner; }
+    .diff-box { grid-area: diff; }
+    .meter-grid { grid-area: meters; }
+    .cta-bar { grid-area: cta; margin-top: 0; }
+    .meter { display: grid; align-content: center; }
+  }
+  /* On a phone the parts of the page stand on their own, one under the other. */
   @media (max-width: 760px) {
-    .shell { padding: 12px 14px 18px; }
-    .ocean-stage { height: auto; aspect-ratio: 1160 / 620; }
-    .tier-switch { max-width: 100%; flex-wrap: wrap; }
-    .tier-btn { min-height: 40px; padding: 7px 10px; font-size: 12.5px; }
+    .shell { position: relative; padding: 10px max(10px, env(safe-area-inset-right, 0px)) 18px max(10px, env(safe-area-inset-left, 0px)); gap: 10px; }
+    .deck { display: contents; }
+    .deck::after { display: none; }
+    .brand { flex: none; padding: 8px 14px 13px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+    .brand-h { display: flex; align-items: center; min-height: 44px; }
+    .brand-p { margin-top: 0; font-size: 14px; }
+    .right-tools { position: absolute; top: 18px; right: 18px; }
+    .btn-sweep { position: relative; min-height: 36px; padding: 0 12px; }
+    #barCount { display: none; }                                          /* the two meters say the same */
+    .tier-switch { display: flex; background: var(--card); }
+    .tier-btn { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 7px 8px; }
+    .grid { display: flex; flex-direction: column; gap: 10px; }
+    aside { display: contents; }
+    .ocean-card { order: -2; }
+    .node-card { order: -1; }
+    .node-card { padding: 13px 14px; }
+    .tier-banner, .diff-box, .node-card { background: var(--card); }
   }
-  /* On a phone the three plans share one row the width of the card. The narrowest leave out the dots. */
-  @media (max-width: 480px) {
-    .tier-switch { flex: 1 1 100%; }
-    .tier-btn { flex: 1 1 auto; justify-content: center; }
-  }
-  @media (max-width: 389px) {
-    .tier-btn { padding: 7px 5px; }
-    .tier-btn .dot { display: none; }
+  @media (max-width: 360px) {
+    .tier-btn { padding: 7px 4px; }
+    .tier-btn .dot, .btn-sweep span { display: none; }
   }
 </style>
 <noscript><style>.grid { display: none; }</style></noscript>
@@ -265,7 +284,7 @@
     </div>
 
     <div class="right-tools">
-      <button class="btn-sweep" id="btnSweep">▶ Send Tide Sweep</button>
+      <button class="btn-sweep" id="btnSweep" type="button">▶ <span>Send </span>Tide Sweep</button>
     </div>
   </div>
 
@@ -488,13 +507,13 @@ const NODES = [
   // Top Arc: Pluggable Acquisition Drivers & Policy
   { id: "d-http",   cat: "driver", tier: "open", label: "fetch-worker",    sub: "Isolated Go HTTP",  x: 506, y: 76,  color: "#7fcf8e",
     desc: "Included in Open Source: stripped-environment subprocess with zero access to $TIDED_HOME or search keys." },
-  { id: "d-cdp",    cat: "driver", tier: "open", label: "Driver Seam",     sub: "Chrome · Rust CDP", x: 662, y: 76,  color: "#7fcf8e",
+  { id: "d-cdp",    cat: "driver", tier: "open", label: "Driver Seam",     sub: "Chrome · Rust CDP", short: "Chrome · CDP", x: 662, y: 76,  color: "#7fcf8e",
     desc: "Included in Open Source: open JSON subprocess protocol (tided-driver-<slug>) for Chrome, Playwright, or Rust/Zig CDP browsers." },
   { id: "d-paid",   cat: "driver", tier: "pro",  label: "Paid driver",     sub: "Open contract",     x: 818, y: 76,  color: "#f28a4a",
     desc: "Premium (planned): a paid fetch driver for harder sites. It speaks the same open worker JSON as every other driver." },
 
   // Upper-Right Cluster: Gates & Tools
-  { id: "t-gate",   cat: "tool", tier: "open",       label: "Graphula Gate",    sub: "probe | tided gate", x: 786, y: 186, color: "#7fcf8e",
+  { id: "t-gate",   cat: "tool", tier: "open",       label: "Graphula Gate",    sub: "probe | tided gate", short: "tided gate", x: 786, y: 186, color: "#7fcf8e",
     desc: "Included in Open Source: exports null-honest JSONL features and pipes straight into deterministic 3-valued Graphula escalation rules." },
   { id: "t-review", cat: "tool", tier: "pro",        label: "Change review",    sub: "In the Mac app",        x: 806, y: 280, color: "#f28a4a",
     desc: "Premium (in development): review what changed between checks in the Mac app." },
@@ -548,6 +567,76 @@ function isUnlocked(nodeTier) {
   return TIER_RANK[nodeTier] <= TIER_RANK[currentTier];
 }
 
+// --- One drawing, two arrangements ---
+// A stage at least 900px wide shows the landscape drawing. A narrower one stacks the same groups from
+// top to bottom and draws one unit to a pixel, so the words keep their size on a tablet or a phone.
+// Below 330px the stack shrinks a little instead of dropping words.
+const WIDE = {
+  w: 1160, h: 620, core: { x: CORE.x, y: CORE.y, scale: 1 },
+  label: 11.5, sub: 9.8, eye: 16, spread: 32,
+  heads: [["TARGET HORIZON", 92, 42], ["OBSERVATION LENSES", 292, 42], ["ACQUISITION DRIVERS", 662, 34],
+    ["GATES &amp; TOOLS", 795, 146], ["HTML5 PARSERS (ALL OPEN)", 662, 484], ["TRUTH PLANE &amp; UX", 1022, 96]],
+  target: t => ({ x: t.x, y: t.y, w: 156, h: 50 }),
+  node: n => n.cat === "lens" ? { x: n.x, y: n.y, w: 128, h: 42 } : { x: n.x, y: n.y, w: 148, h: 48 },
+  edge(n) {
+    if (n.cat === "output") return curve(CORE.x + 52, CORE.y, n.x - 74, n.y);
+    return curve(n.cat === "lens" ? n.x + 136 : n.x, n.y, CORE.x, CORE.y);
+  },
+};
+
+function stackOf(w) {
+  const mid = w / 2, h = 44, gap = 6;
+  // the lenses stand in a line above the core, each with its source on the left and its name on the right
+  const tw = w < 400 ? 140 : 156;
+  const cone = Math.min(90, Math.max(14, mid - 24 - tw));
+  const eye = Math.max(mid, 38 + tw);
+  // rows of three, and the outputs two by two; lines to the outputs run down both sides
+  const three = Math.min(170, (w - 24 - 2 * gap) / 3), two = Math.min(200, (w - 24 - 8) / 2);
+  const edge = 1.5 * three + gap, side = Math.max(edge, two + 4) + 7;
+  const lens = mid + edge - (eye + 20);
+  const y = { lens: 52, driver: 330, core: 443, tool: 578, parser: 654, output: 730 };
+  const top = y.core - 42, bottom = y.core + 42;
+  const place = n => {
+    const i = NODES.filter(o => o.cat === n.cat).indexOf(n);
+    if (n.cat === "lens") return { i, x: eye, y: y.lens + i * 50, w: lens, h };
+    if (n.cat === "output") return { i, col: i % 2 ? 1 : -1, x: mid + (i % 2 ? 1 : -1) * (two / 2 + 4), y: y.output + (i > 1 ? 52 : 0), w: two, h };
+    return { i, col: i - 1, x: mid + (i - 1) * (three + gap), y: y[n.cat], w: three, h };
+  };
+  return {
+    stacked: true, w, h: 818, core: { x: mid, y: y.core, scale: 0.92 },
+    label: 12, sub: 10, eye: 14, spread: 24,
+    heads: [["TARGET HORIZON", eye - 14 - cone - tw / 2, 18], ["OBSERVATION LENSES", eye + 20 + lens / 2, 18]],
+    chips: [["ACQUISITION DRIVERS", mid, 293], ["GATES &amp; TOOLS", mid, 541], ["HTML5 PARSERS (ALL OPEN)", mid, 617], ["TRUTH PLANE &amp; UX", mid, 693]],
+    target: t => ({ x: eye - 14 - cone - tw / 2, y: y.lens + TARGETS.indexOf(t) * 50, w: tw, h }),
+    node: place,
+    edge(n) {
+      const p = place(n);
+      if (n.cat === "lens") {
+        const d = (p.i - 2) * 3.5;
+        return `M ${eye} ${p.y} C ${eye} ${p.y + 14}, ${eye + d} ${p.y + 10}, ${eye + d} ${p.y + 26} L ${eye + d} 290 C ${eye + d} 340, ${mid + d} ${top - 50}, ${mid + d} ${top}`;
+      }
+      if (n.cat === "driver") return `M ${p.x} ${p.y + 22} C ${p.x} ${p.y + 56}, ${mid + p.col * 26} ${top - 34}, ${mid + p.col * 26} ${top}`;
+      if (n.cat === "tool") return `M ${p.x} ${p.y - 22} C ${p.x} ${p.y - 56}, ${mid + p.col * 26} ${bottom + 40}, ${mid + p.col * 26} ${bottom}`;
+      if (n.cat === "parser") {
+        const x = mid + p.col * (three + gap) / 2, row = y.tool;   // through the space between two tools
+        return `M ${p.x} ${p.y - 22} C ${p.x} ${p.y - 40}, ${x} ${row + 40}, ${x} ${row + 22} L ${x} ${row - 22} C ${x} ${row - 50}, ${mid + p.col * 12} ${bottom + 40}, ${mid + p.col * 12} ${bottom}`;
+      }
+      const row = p.i > 1 ? 1 : 0, x = mid + p.col * (side + (row ? 2 : -2));
+      return `M ${mid + p.col * 48} ${y.core + (row ? 6 : -6)} C ${x - p.col * 40} ${y.core + (row ? 6 : -6)}, ${x} ${y.core + 10}, ${x} ${y.core + 70} L ${x} ${p.y - 14} Q ${x} ${p.y}, ${p.x + p.col * p.w / 2} ${p.y}`;
+    },
+  };
+}
+
+const stage = document.querySelector(".ocean-stage");
+const drawing = document.getElementById("constellation");
+let layout = WIDE;
+function arrange() {
+  const width = stage.clientWidth;
+  layout = width >= 900 ? WIDE : stackOf(Math.max(330, width));
+  drawing.setAttribute("viewBox", `0 0 ${layout.w} ${layout.h}`);
+  stage.style.height = layout.stacked ? `${Math.round(layout.h * width / layout.w)}px` : "";
+}
+
 // --- Calm Space-Ocean Animated Background Canvas ---
 const bgCanvas = document.getElementById("spaceCanvas");
 const bgCtx = bgCanvas.getContext("2d");
@@ -561,8 +650,11 @@ const stars = Array.from({ length: 82 }, (_, i) => ({
 
 function drawBg(t) {
   const rect = bgCanvas.parentElement.getBoundingClientRect();
-  const w = Math.max(640, rect.width);
-  const h = Math.max(540, rect.height);
+  const w = layout.stacked ? rect.width : Math.max(640, rect.width);
+  const h = layout.stacked ? rect.height : Math.max(540, rect.height);
+  const glow = layout.stacked
+    ? { x: w * layout.core.x / layout.w, y: h * layout.core.y / layout.h, r: Math.max(w * 0.8, 280) }
+    : { x: w * 0.48, y: h * 0.50, r: w * 0.34 };
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   if (bgCanvas.width !== Math.round(w * dpr) || bgCanvas.height !== Math.round(h * dpr)) {
     bgCanvas.width = Math.round(w * dpr);
@@ -582,7 +674,7 @@ function drawBg(t) {
       ? (currentMood === "porcelain" ? "rgba(217,72,15,0.12)" : "rgba(242,138,74,0.20)")
       : (currentMood === "porcelain" ? "rgba(108,52,116,0.14)" : "rgba(148,76,164,0.28)");
 
-  const p1 = bgCtx.createRadialGradient(w * 0.48, h * 0.50, 14, w * 0.48, h * 0.50, w * 0.34);
+  const p1 = bgCtx.createRadialGradient(glow.x, glow.y, 14, glow.x, glow.y, glow.r);
   p1.addColorStop(0, glowColor); p1.addColorStop(1, "rgba(0,0,0,0)");
   bgCtx.fillStyle = p1; bgCtx.fillRect(0, 0, w, h);
 
@@ -615,6 +707,8 @@ function curve(x1, y1, x2, y2) {
 function renderConstellation() {
   const m = MOODS[currentMood];
   const cfg = TIERS[currentTier];
+  const L = layout, core = L.core;
+  const mono = 'font-family="var(--mono)"';
 
   // 1. Optical Lens Visibility Cones
   const cones = document.getElementById("layerCones");
@@ -622,14 +716,14 @@ function renderConstellation() {
     const on = isUnlocked(ln.tier);
     const tgt = TARGETS.find(t => t.id === ln.targetId);
     if (!tgt) return "";
+    const a = L.node(ln), b = L.target(tgt), rim = b.x + b.w / 2, eye = a.x - L.eye;
     if (!on) {
-      return `<line x1="${ln.x - 16}" y1="${ln.y}" x2="${tgt.x + 70}" y2="${tgt.y}" stroke="${m.edgeOff}" stroke-width="1.2" stroke-dasharray="3 6" />`;
+      return `<line x1="${eye}" y1="${a.y}" x2="${rim - 8}" y2="${b.y}" stroke="${m.edgeOff}" stroke-width="1.2" stroke-dasharray="3 6" />`;
     }
-    const spread = 32;
     return `
       <g class="cone-live" pointer-events="none">
-        <path d="M ${ln.x - 14} ${ln.y} L ${tgt.x + 72} ${tgt.y - spread} L ${tgt.x + 72} ${tgt.y + spread} Z" fill="url(#${ln.cone})" />
-        <line x1="${ln.x - 14}" y1="${ln.y}" x2="${tgt.x + 74}" y2="${tgt.y}" stroke="${ln.color}" stroke-width="1.4" stroke-opacity="0.6" stroke-dasharray="4 6" />
+        <path d="M ${eye + 2} ${a.y} L ${rim - 6} ${b.y - L.spread} L ${rim - 6} ${b.y + L.spread} Z" fill="url(#${ln.cone})" />
+        <line x1="${eye + 2}" y1="${a.y}" x2="${rim - 4}" y2="${b.y}" stroke="${ln.color}" stroke-width="1.4" stroke-opacity="0.6" stroke-dasharray="4 6" />
       </g>
     `;
   }).join("");
@@ -642,30 +736,26 @@ function renderConstellation() {
     const col = on ? n.color : m.edgeOff;
     const sw = on ? 1.85 : 1;
     const cls = on ? "edge-stream" : "";
-    if (n.cat === "lens" || n.cat === "driver" || n.cat === "parser" || n.cat === "tool") {
-      const xStart = n.cat === "lens" ? n.x + 136 : n.x;
-      edgeSvg += `<path d="${curve(xStart, n.y, CORE.x, CORE.y)}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${on ? 0.78 : 0.45}" class="${cls}" />`;
-    } else if (n.cat === "output") {
-      edgeSvg += `<path d="${curve(CORE.x + 52, CORE.y, n.x - 74, n.y)}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${on ? 0.82 : 0.38}" class="${cls}" />`;
-    }
+    const dim = n.cat === "output" ? (on ? 0.82 : 0.38) : (on ? 0.78 : 0.45);
+    edgeSvg += `<path d="${L.edge(n)}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${dim}" class="${cls}" />`;
   });
   edges.innerHTML = edgeSvg;
 
   // 3. Target Horizon (materializes when matching tier lens opens!)
   const tgts = document.getElementById("layerTargets");
-  tgts.innerHTML = `<text x="92" y="42" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">TARGET HORIZON</text>` +
-    TARGETS.map(t => {
+  tgts.innerHTML = TARGETS.map(t => {
       const seen = isUnlocked(t.minTier);
+      const b = L.target(t), left = b.x - b.w / 2, inset = L.stacked ? 12 : 15;
       const col = t.minTier === "open" ? "#7fcf8e" : (t.minTier === "pro" ? "#f28a4a" : "#dfa6eb");
       const lockLabel = t.minTier === "pro" ? "Unlocks in Premium" : "Unlocks in Enterprise";
       return `
-        <g opacity="${seen ? 1 : 0.36}">
-          <rect x="${t.x - 78}" y="${t.y - 25}" width="156" height="50" rx="10"
+        <g opacity="${seen ? 1 : (L.stacked ? 0.55 : 0.36)}">
+          <rect x="${left}" y="${b.y - b.h / 2}" width="${b.w}" height="${b.h}" rx="10"
             fill="${seen ? m.nodeBg : m.nodeOff}" stroke="${seen ? col : m.stroke}"
             stroke-width="${seen ? 1.5 : 1}" stroke-dasharray="${seen ? "" : "4 4"}" />
-          <circle cx="${t.x - 63}" cy="${t.y - 7}" r="4" fill="${seen ? col : m.muted}" />
-          <text x="${t.x - 53}" y="${t.y - 3}" font-size="11.5" font-weight="700" fill="${m.text}">${t.label}</text>
-          <text x="${t.x - 63}" y="${t.y + 13}" font-size="10.2" font-family="ui-monospace,monospace" fill="${seen ? m.muted : inkOf(col)}">${seen ? t.sub : lockLabel}</text>
+          <circle cx="${left + inset}" cy="${b.y - 7}" r="4" fill="${seen ? col : m.muted}" />
+          <text x="${left + inset + (L.stacked ? 8 : 10)}" y="${b.y - 3}" font-size="${L.label}" font-weight="700" fill="${m.text}" data-room="${b.w - inset - 14}">${t.label}</text>
+          <text x="${left + (L.stacked ? 8 : 15)}" y="${b.y + 13}" font-size="${L.stacked ? 10 : 10.2}" ${mono} fill="${seen ? m.muted : inkOf(col)}" data-room="${b.w - 14}">${seen ? t.sub : lockLabel}</text>
         </g>
       `;
     }).join("");
@@ -675,7 +765,7 @@ function renderConstellation() {
   const isProPlus = currentTier !== "open";
   const isEnt = currentTier === "enterprise";
   coreEl.innerHTML = `
-    <g id="coreNode" class="graph-node" transform="translate(${CORE.x}, ${CORE.y})">
+    <g id="coreNode" transform="translate(${core.x}, ${core.y}) scale(${core.scale})">
       ${isEnt ? `<circle r="86" fill="none" stroke="#dfa6eb" stroke-width="1.4" stroke-dasharray="5 6" opacity="0.72" />` : ""}
       ${isProPlus ? `<circle r="74" fill="none" stroke="#f28a4a" stroke-width="1.6" stroke-dasharray="6 5" opacity="0.78" />` : ""}
       <circle r="62" fill="none" stroke="${cfg.coreAura}" stroke-width="2" opacity="0.82" />
@@ -685,56 +775,71 @@ function renderConstellation() {
         <path fill="currentColor" fill-rule="evenodd" d="M 173 345 L 183 392 L 190 411 L 203 436 L 221 460 L 237 476 L 271 503 L 287 518 L 297 531 L 304 545 L 308 558 L 311 558 L 313 551 L 312 515 L 305 490 L 297 474 L 288 461 L 275 448 L 227 417 L 202 394 L 185 370 Z M 245 291 L 232 337 L 244 339 L 257 344 L 277 356 L 277 347 L 272 329 L 260 308 L 250 295 Z M 157 291 L 149 298 L 134 321 L 127 338 L 125 355 L 144 344 L 161 338 L 170 337 Z M 273 151 L 278 179 L 279 204 L 277 224 L 271 247 L 290 241 L 309 241 L 328 245 L 348 252 L 366 261 L 384 272 L 405 289 L 403 277 L 394 255 L 372 224 L 348 200 L 325 182 L 302 167 Z M 131 151 L 107 164 L 79 182 L 54 202 L 34 222 L 10 255 L 2 274 L 0 286 L 16 273 L 33 262 L 55 251 L 69 246 L 93 241 L 115 241 L 134 247 L 129 233 L 125 212 L 125 183 Z M 32 44 L 24 53 L 22 66 L 26 81 L 31 90 L 37 96 L 52 101 L 116 101 L 125 105 L 135 116 L 133 107 L 130 102 L 124 96 L 115 91 L 102 89 L 61 95 L 48 95 L 43 89 L 42 79 L 48 72 L 98 57 L 117 49 L 154 29 L 156 30 L 147 44 L 125 64 L 150 63 L 157 66 L 166 75 L 171 90 L 171 103 L 167 121 L 152 163 L 146 188 L 145 216 L 147 234 L 148 235 L 150 212 L 152 204 L 154 203 L 165 271 L 175 313 L 187 352 L 194 368 L 209 391 L 231 411 L 225 401 L 219 384 L 217 372 L 218 348 L 241 250 L 248 206 L 252 206 L 256 236 L 259 213 L 256 180 L 234 113 L 232 100 L 233 87 L 239 73 L 245 67 L 251 64 L 280 64 L 257 43 L 249 30 L 251 29 L 276 43 L 300 54 L 329 64 L 356 71 L 360 73 L 364 78 L 364 88 L 358 95 L 348 95 L 308 89 L 297 89 L 282 95 L 275 102 L 271 109 L 270 117 L 277 107 L 288 101 L 356 100 L 368 97 L 377 89 L 384 74 L 386 60 L 382 49 L 375 43 L 368 40 L 301 25 L 249 6 L 217 0 L 190 0 L 169 3 L 148 9 L 106 25 L 39 41 Z"/>
       </g>
       <rect x="-76" y="54" width="152" height="24" rx="8" fill="${m.nodeBg}" stroke="${cfg.coreAura}" stroke-width="1.2" />
-      <text x="0" y="70" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.text}">${cfg.coreTag}</text>
+      <text x="0" y="70" text-anchor="middle" font-size="11" ${mono} font-weight="700" fill="${m.text}">${cfg.coreTag}</text>
     </g>
   `;
 
   // 5. All Constellation Nodes
   const nl = document.getElementById("layerNodes");
-  const headers = `
-    <text x="292" y="42" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">OBSERVATION LENSES</text>
-    <text x="662" y="34" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">ACQUISITION DRIVERS</text>
-    <text x="795" y="146" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">GATES &amp; TOOLS</text>
-    <text x="662" y="484" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">HTML5 PARSERS (ALL OPEN)</text>
-    <text x="1022" y="96" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${m.muted}" letter-spacing="0.1em">TRUTH PLANE &amp; UX</text>
-  `;
+  const head = `text-anchor="middle" font-size="${L.stacked ? 10 : 11}" ${mono} font-weight="700" fill="${m.muted}" letter-spacing="${L.stacked ? "0.08em" : "0.1em"}"`;
+  const headers = L.heads.map(([name, x, y]) => `<text x="${x}" y="${y}" ${head}>${name}</text>`).join("")
+    + (L.chips || []).map(([name, x, y]) => {
+      const w = name.replace("&amp;", "&").length * 6.8 + 20;
+      return `<g transform="translate(${x}, ${y})"><rect x="${-w / 2}" y="-9" width="${w}" height="18" rx="9" fill="${m.nodeBg}" stroke="${m.stroke}" /><text y="3.5" ${head}>${name}</text></g>`;
+    }).join("");
 
   nl.innerHTML = headers + NODES.map(n => {
     const on = isUnlocked(n.tier);
     const sel = selectedId === n.id;
     const tierTag = n.tier === "open" ? "OPEN" : (n.tier === "pro" ? "PREMIUM" : "ENTERPRISE");
+    const p = L.node(n);
+    const button = `class="graph-node" data-id="${n.id}" transform="translate(${p.x}, ${p.y})"`;
+    // in the stack lines run behind the parts, and a part that is not lit is see-through
+    const off = L.stacked ? 0.55 : (n.cat === "lens" ? 0.42 : 0.36);
+    const back = L.stacked && !on ? (n.cat === "lens" ? `<circle cx="${p.x}" cy="${p.y}" r="${L.eye}" fill="${m.bgMid}" />` : `<rect x="${p.x - p.w / 2}" y="${p.y - p.h / 2}" width="${p.w}" height="${p.h}" rx="10" fill="${m.bgMid}" />`) : "";
 
     if (n.cat === "lens") {
-      return `
-        <g class="graph-node" data-id="${n.id}" transform="translate(${n.x}, ${n.y})" opacity="${on ? 1 : 0.42}">
-          <circle class="hover-ring" r="24" fill="${n.color}" opacity="${sel ? 0.24 : (on ? 0.14 : 0.03)}" />
-          <circle r="16" fill="${on ? m.nodeBg : m.nodeOff}" stroke="${sel ? "#fff" : (on ? n.color : m.stroke)}" stroke-width="${sel ? 2.2 : (on ? 1.8 : 1.2)}" stroke-dasharray="${on ? "" : "3 3"}" />
+      const x = L.eye + 6;
+      return `${back}
+        <g ${button} opacity="${on ? 1 : off}">
+          <circle class="hover-ring" r="${L.eye + 8}" fill="${n.color}" opacity="${sel ? 0.24 : (on ? 0.14 : 0.03)}" />
+          <circle r="${L.eye}" fill="${on ? m.nodeBg : m.nodeOff}" stroke="${sel ? "#fff" : (on ? n.color : m.stroke)}" stroke-width="${sel ? 2.2 : (on ? 1.8 : 1.2)}" stroke-dasharray="${on ? "" : "3 3"}" />
           ${on
             ? `<circle r="8.5" fill="${n.color}" fill-opacity="0.34" stroke="${n.color}" stroke-width="1.3"/><circle r="3.5" fill="${n.color}"/>`
             : `<line x1="-6" y1="-6" x2="6" y2="6" stroke="${m.muted}" stroke-width="1.3"/><line x1="6" y1="-6" x2="-6" y2="6" stroke="${m.muted}" stroke-width="1.3"/>`
           }
-          <rect x="22" y="-21" width="128" height="42" rx="9" fill="${on ? m.nodeBg : m.nodeOff}" stroke="${sel ? "#fff" : (on ? n.color : m.stroke)}" stroke-width="${sel ? 2 : (on ? 1.3 : 1)}" stroke-dasharray="${on ? "" : "4 3"}" />
-          <text x="31" y="-5" font-size="11.5" font-weight="700" fill="${on ? m.text : m.muted}">${n.label}</text>
-          <text x="31" y="12" font-size="9.8" font-family="ui-monospace,monospace" fill="${on ? inkOf(n.color) : m.muted}">${on ? "● " + n.sub : "🔒 " + tierTag}</text>
+          <rect x="${x}" y="${-p.h / 2}" width="${p.w}" height="${p.h}" rx="9" fill="${on ? m.nodeBg : m.nodeOff}" stroke="${sel ? "#fff" : (on ? n.color : m.stroke)}" stroke-width="${sel ? 2 : (on ? 1.3 : 1)}" stroke-dasharray="${on ? "" : "4 3"}" />
+          <text x="${x + 9}" y="-5" font-size="${L.label}" font-weight="700" fill="${on ? m.text : m.muted}" data-room="${p.w - 14}">${n.label}</text>
+          <text x="${x + 9}" y="12" font-size="${L.sub}" ${mono} fill="${on ? inkOf(n.color) : m.muted}" data-room="${p.w - 14}">${on ? "● " + n.sub : "🔒 " + tierTag}</text>
         </g>
       `;
     }
 
-    const w = 148, h = 48;
-    return `
-      <g class="graph-node" data-id="${n.id}" transform="translate(${n.x}, ${n.y})" opacity="${on ? 1 : 0.36}">
+    const w = p.w, h = p.h;
+    const words = L.stacked
+      ? `<text y="-4" text-anchor="middle" font-size="${L.label}" font-weight="700" fill="${on ? m.text : m.muted}" data-room="${w - 10}">${n.label}</text>
+        <text y="12" text-anchor="middle" font-size="${L.sub}" ${mono} fill="${on ? m.muted : inkOf(n.color)}" data-room="${w - 10}">${on ? n.short || n.sub : "🔒 " + tierTag}</text>`
+      : `<circle cx="${-w/2 + 12}" cy="-7" r="3.8" fill="${on ? n.color : m.muted}" />
+        <text x="${-w/2 + 21}" y="-3" font-size="${L.label}" font-weight="700" fill="${on ? m.text : m.muted}">${n.label}</text>
+        <text x="${-w/2 + 12}" y="13" font-size="${L.sub}" ${mono} fill="${on ? m.muted : inkOf(n.color)}">${on ? n.sub : "🔒 " + tierTag}</text>`;
+    return `${back}
+      <g ${button} opacity="${on ? 1 : off}">
         <rect class="hover-ring" x="${-w/2 - 3}" y="${-h/2 - 3}" width="${w + 6}" height="${h + 6}" rx="12" fill="${n.color}" opacity="${sel ? 0.22 : 0}" />
         <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="10"
           fill="${on ? m.nodeBg : m.nodeOff}"
           stroke="${sel ? "#fff" : (on ? n.color : m.stroke)}"
           stroke-width="${sel ? 2 : (on ? 1.5 : 1)}"
           stroke-dasharray="${on ? "" : "4 4"}" />
-        <circle cx="${-w/2 + 12}" cy="-7" r="3.8" fill="${on ? n.color : m.muted}" />
-        <text x="${-w/2 + 21}" y="-3" font-size="11.5" font-weight="700" fill="${on ? m.text : m.muted}">${n.label}</text>
-        <text x="${-w/2 + 12}" y="13" font-size="9.8" font-family="ui-monospace,monospace" fill="${on ? m.muted : inkOf(n.color)}">${on ? n.sub : "🔒 " + tierTag}</text>
+        ${words}
       </g>
     `;
   }).join("");
+
+  // A typeface wider than its box is drawn a little narrower. The landscape drawing has room to spare.
+  drawing.querySelectorAll("text[data-room]").forEach(t => {
+    const room = Number(t.dataset.room);
+    if (L.stacked && t.getComputedTextLength() > room) { t.setAttribute("textLength", room); t.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+  });
 
   nl.querySelectorAll(".graph-node").forEach(el => {
     el.addEventListener("click", () => {
@@ -794,10 +899,7 @@ function sendSweep() {
   const pulses = document.getElementById("layerPulses");
   let html = "";
   NODES.filter(n => isUnlocked(n.tier)).forEach(n => {
-    const d = n.cat === "output"
-      ? curve(CORE.x + 52, CORE.y, n.x - 74, n.y)
-      : curve(n.cat === "lens" ? n.x + 136 : n.x, n.y, CORE.x, CORE.y);
-    html += `<path class="pulse-wave" d="${d}" fill="none" stroke="#fff6ee" stroke-width="2.6" stroke-linecap="round"/>`;
+    html += `<path class="pulse-wave" d="${layout.edge(n)}" fill="none" stroke="#fff6ee" stroke-width="2.6" stroke-linecap="round"/>`;
   });
   pulses.innerHTML = html;
   setTimeout(() => { pulses.innerHTML = ""; }, 1200);
@@ -868,10 +970,21 @@ if (urlTier && Object.hasOwn(TIERS, urlTier)) {
   });
 }
 
+arrange();
 renderConstellation();
 renderSidebar();
 requestAnimationFrame(drawBg);
 setTimeout(sendSweep, 400);
+
+// A turned phone or a resized window gets the arrangement that fits it. Text is fitted again once the
+// site's typeface has loaded.
+let stageWidth = 0;
+new ResizeObserver(() => requestAnimationFrame(() => {
+  if (stage.clientWidth === stageWidth) return;
+  stageWidth = stage.clientWidth;
+  arrange(); renderConstellation();
+})).observe(stage);
+if (document.fonts) document.fonts.ready.then(() => { if (layout.stacked) renderConstellation(); });
 </script>
 </body>
 </html>
