@@ -3,10 +3,10 @@
    Loaded in <head>, so a stored choice applies before the first paint. The
    header's theme button steps from the system setting to the other theme,
    then to the system's own theme as a fixed choice, then back to the system
-   setting, so the first click always changes what the visitor sees. The
-   choice is kept in localStorage and every page reads it. Pages that draw
-   their own canvas (compare, map) ask tidedTheme which theme is in effect and
-   listen for a change. */
+   setting, so the first click on an untouched button always changes what the
+   visitor sees. The choice is kept in localStorage and every page reads it.
+   Pages that draw their own canvas (compare, map) ask tidedTheme which theme
+   is in effect and listen for a change. */
 (function () {
   var root = document.documentElement, key = 'tided-theme', subs = [];
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
