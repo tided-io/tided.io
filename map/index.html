@@ -787,6 +787,7 @@ function drawCards() {
     });
     const select = () => {
       selectedId = selectedId === n.id ? null : n.id;
+      stopFlow();
       renderNodes();
       renderHUD();
     };
@@ -868,16 +869,18 @@ function renderHUD() {
   }
 }
 
+function stopFlow() {
+  clearInterval(runTimer);
+  runTimer = null;
+}
+
 function animateFlow() {
-  if (runTimer) { clearInterval(runTimer); runTimer = null; }
+  stopFlow();
   const seq = FLOWS[currentFlow].seq;
   let i = 0;
   const step = () => {
     document.querySelectorAll('.node').forEach(el => el.classList.remove('pulsing'));
-    if (i >= seq.length) {
-      clearInterval(runTimer); runTimer = null;
-      return;
-    }
+    if (i >= seq.length) return stopFlow();
     const id = seq[i];
     const el = cardOf(id);
     if (el) el.classList.add('pulsing');
