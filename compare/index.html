@@ -983,10 +983,14 @@ if (window.tidedTheme) window.tidedTheme.onChange(theme => { setMood(moodFor(the
 
 document.getElementById("btnSweep").addEventListener("click", sendSweep);
 // Under the diagram, the card about a picked part stays on screen until it is closed.
-document.getElementById("niClose").addEventListener("click", () => {
+document.getElementById("niClose").addEventListener("click", ev => {
+  const part = selectedId;
   document.getElementById("nodeInspector").classList.remove("picked");
   selectedId = null;
   renderConstellation();
+  // The button is gone, so the focus goes back to the part. The page follows it only for the keyboard,
+  // whose clicks have no detail: a visitor with a mouse or a finger stays where they are reading.
+  document.querySelector(`[data-id="${part}"]`).focus({ preventScroll: ev.detail > 0 });
 });
 
 // Shown inside a frame, the page is a figure: assets/site.css hides the site header and footer.
