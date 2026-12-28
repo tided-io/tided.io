@@ -75,7 +75,9 @@
   }
 
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; overflow: hidden; }
+  /* The page fills the window. On a window too short for the map, the stage keeps its height and the page scrolls. */
+  html { height: 100%; }
+  body { min-height: 100%; margin: 0; overflow-x: hidden; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -152,7 +154,7 @@
 
   /* Full-Bleed Space-Ocean Diagram Canvas */
   .stage-wrap {
-    flex: 1;
+    flex: 1 0 480px;
     position: relative;
     overflow: hidden;
     background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px), var(--board-bg);
@@ -164,6 +166,11 @@
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+  /* On a screen narrower than the map, the stage pans sideways and the map keeps its smallest readable width. */
+  @media (max-width: 1100px) {
+    .stage-wrap { overflow-x: auto; overflow-y: hidden; background-attachment: local, scroll; }
+    #board { min-width: 1100px; }
   }
 
   /* Column Zone Headers */
@@ -338,7 +345,7 @@
   .hud-cmd {
     color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .hud-meta { color: var(--muted); white-space: nowrap; }
+  .hud-meta { color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body data-mood="plum">
@@ -580,6 +587,7 @@ let showSeams = false;
 let runTimer = null;
 
 const nodesEl = document.getElementById('nodes');
+const stageEl = document.getElementById('main');
 const wiresSvg = document.getElementById('wires');
 const sandboxZone = document.getElementById('sandboxZone');
 const hudCmd = document.getElementById('hudCmd');
@@ -649,10 +657,14 @@ function renderNodes() {
     // Drag & select
     let dragging = false, moved = false, ox = 0, oy = 0;
     el.addEventListener('pointerdown', (e) => {
-      dragging = true; moved = false;
+      moved = false;
+      // Where the stage pans under a finger, a node is tapped to select it and is not dragged.
+      dragging = !(e.pointerType === 'touch' && stageEl.scrollWidth > stageEl.clientWidth);
+      if (!dragging) return;
       ox = e.clientX - n.x; oy = e.clientY - n.y;
       el.setPointerCapture(e.pointerId);
     });
+    el.addEventListener('pointercancel', () => { dragging = false; moved = true; });
     el.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const nx = Math.round((e.clientX - ox) / 10) * 10;
