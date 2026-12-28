@@ -126,6 +126,8 @@
 
   .graph-node { cursor: pointer; user-select: none; transition: opacity 0.35s ease; }
   @media (hover: hover) { .graph-node:hover .hover-ring { opacity: 0.9; } }
+  .graph-node:focus { outline: none; }
+  .graph-node:focus-visible .node-box { stroke: var(--gn-focus); stroke-width: 3; }
 
   @keyframes coneBreath { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
   .cone-live { animation: coneBreath 4.2s ease-in-out infinite; }
@@ -304,7 +306,7 @@
       <div class="ocean-stage">
         <div class="ocean-inner">
           <canvas id="spaceCanvas"></canvas>
-          <svg id="constellation" viewBox="0 0 1160 620" role="img" aria-label="TIDED open source, Premium and Enterprise around the same core">
+          <svg id="constellation" viewBox="0 0 1160 620" role="group" aria-label="TIDED open source, Premium and Enterprise around the same core">
             <defs>
               <linearGradient id="plumTile" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#75446f" />
@@ -341,9 +343,9 @@
               </filter>
             </defs>
 
-            <g id="layerCones"></g>
-            <g id="layerEdges"></g>
-            <g id="layerPulses"></g>
+            <g id="layerCones" aria-hidden="true"></g>
+            <g id="layerEdges" aria-hidden="true"></g>
+            <g id="layerPulses" aria-hidden="true"></g>
             <g id="layerTargets"></g>
             <g id="layerCore"></g>
             <g id="layerNodes"></g>
@@ -793,7 +795,8 @@ function renderConstellation() {
     const sel = selectedId === n.id;
     const tierTag = n.tier === "open" ? "OPEN" : (n.tier === "pro" ? "PREMIUM" : "ENTERPRISE");
     const p = L.node(n);
-    const button = `class="graph-node" data-id="${n.id}" transform="translate(${p.x}, ${p.y})"`;
+    const plan = n.tier === "open" ? "open source" : (n.tier === "pro" ? "Premium" : "Enterprise");
+    const button = `class="graph-node" data-id="${n.id}" role="button" tabindex="0" aria-pressed="${sel}" aria-label="${n.label}: ${plan}" transform="translate(${p.x}, ${p.y})"`;
     // in the stack lines run behind the parts, and a part that is not lit is see-through
     const off = L.stacked ? 0.55 : (n.cat === "lens" ? 0.42 : 0.36);
     const back = L.stacked && !on ? (n.cat === "lens" ? `<circle cx="${p.x}" cy="${p.y}" r="${L.eye}" fill="${m.bgMid}" />` : `<rect x="${p.x - p.w / 2}" y="${p.y - p.h / 2}" width="${p.w}" height="${p.h}" rx="10" fill="${m.bgMid}" />`) : "";
@@ -808,7 +811,7 @@ function renderConstellation() {
             ? `<circle r="8.5" fill="${n.color}" fill-opacity="0.34" stroke="${n.color}" stroke-width="1.3"/><circle r="3.5" fill="${n.color}"/>`
             : `<line x1="-6" y1="-6" x2="6" y2="6" stroke="${m.muted}" stroke-width="1.3"/><line x1="6" y1="-6" x2="-6" y2="6" stroke="${m.muted}" stroke-width="1.3"/>`
           }
-          <rect x="${x}" y="${-p.h / 2}" width="${p.w}" height="${p.h}" rx="9" fill="${on ? m.nodeBg : m.nodeOff}" stroke="${sel ? m.text : (on ? n.color : m.stroke)}" stroke-width="${sel ? 2 : (on ? 1.3 : 1)}" stroke-dasharray="${on ? "" : "4 3"}" />
+          <rect class="node-box" x="${x}" y="${-p.h / 2}" width="${p.w}" height="${p.h}" rx="9" fill="${on ? m.nodeBg : m.nodeOff}" stroke="${sel ? m.text : (on ? n.color : m.stroke)}" stroke-width="${sel ? 2 : (on ? 1.3 : 1)}" stroke-dasharray="${on ? "" : "4 3"}" />
           <text x="${x + 9}" y="-5" font-size="${L.label}" font-weight="700" fill="${on ? m.text : m.muted}" data-room="${p.w - 14}">${n.label}</text>
           <text x="${x + 9}" y="12" font-size="${L.sub}" ${mono} fill="${on ? inkOf(n.color) : m.muted}" data-room="${p.w - 14}">${on ? "● " + n.sub : "🔒 " + tierTag}</text>
         </g>
@@ -825,7 +828,7 @@ function renderConstellation() {
     return `${back}
       <g ${button} opacity="${on ? 1 : off}">
         <rect class="hover-ring" x="${-w/2 - 3}" y="${-h/2 - 3}" width="${w + 6}" height="${h + 6}" rx="12" fill="${n.color}" opacity="${sel ? 0.22 : 0}" />
-        <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="10"
+        <rect class="node-box" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="10"
           fill="${on ? m.nodeBg : m.nodeOff}"
           stroke="${sel ? m.text : (on ? n.color : m.stroke)}"
           stroke-width="${sel ? 2 : (on ? 1.5 : 1)}"
@@ -842,11 +845,15 @@ function renderConstellation() {
   });
 
   nl.querySelectorAll(".graph-node").forEach(el => {
-    el.addEventListener("click", () => {
+    const pick = () => {
+      const byKey = el === document.activeElement;
       selectedId = el.dataset.id;
       renderConstellation();
       renderNodeInspector();
-    });
+      if (byKey) nl.querySelector(`[data-id="${selectedId}"]`).focus({ preventScroll: true });   // drawn anew
+    };
+    el.addEventListener("click", pick);
+    el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
   });
 
   // Top bar stats
