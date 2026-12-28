@@ -19,7 +19,7 @@
 :root:has(.osbar){--os-stay:45px}
 /* a link to a section, and anything the keyboard moves to, lands below both */
 html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
-@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+@media (prefers-reduced-motion:no-preference){ html,.osbar-in{scroll-behavior:smooth} }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --gn-bar:rgba(36,18,38,.92); --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
   --gn-edge:linear-gradient(90deg,#f28a4a 0,rgba(242,138,74,.35) 28%,rgba(255,255,255,.08) 60%,transparent 100%);
@@ -54,7 +54,7 @@ html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
 .gnav-word{font-family:var(--gn-mono);font-weight:700;font-size:19px;letter-spacing:-.03em;line-height:1}
 .gnav-links{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px)}
 .gnav-links a{color:var(--gn-muted);font-size:15px;font-weight:400;text-decoration:none;white-space:nowrap;padding:12px 2px}
-.gnav-links a:hover{color:var(--gn-ink);text-decoration:underline;text-underline-offset:.28em}
+@media (hover:hover){ .gnav-links a:not([aria-current]):hover{color:var(--gn-ink);text-decoration:underline;text-underline-offset:.28em} }
 /* the current page keeps its weight, so the links sit in the same place on every page */
 .gnav-links a[aria-current]{color:var(--gn-ink);text-decoration:underline;text-decoration-color:var(--gn-heat);text-decoration-thickness:2px;text-underline-offset:.5em}
 .gnav-tools{display:flex;align-items:center;gap:8px}
@@ -72,8 +72,8 @@ html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
 .osbar-tag i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gn-open)}
 .osbar-tag b{font-weight:400;color:var(--gn-strip-ink)}
 .osbar a{flex:none;display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
-.osbar a:hover{color:var(--gn-ink);text-decoration:underline;text-underline-offset:.3em}
-.osbar a[aria-current]{color:var(--gn-ink);font-weight:700}
+.osbar a[aria-current]{color:var(--gn-ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--gn-open)}
+@media (hover:hover){ .osbar a:not([aria-current]):hover{color:var(--gn-ink);text-decoration:underline;text-underline-offset:.3em} }
 
 /* the footer: every page of the site, listed once */
 .gfoot{flex:none;margin:0;border:0;border-top:1px solid var(--gn-rule);padding:28px 0 40px;background:transparent;color:var(--gn-foot);font-family:var(--gn-sans);font-size:14px;line-height:1.5}
@@ -90,7 +90,7 @@ html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
 
 @media (max-width:1016px){
   .osbar-tag b{display:none}
-  .osbar-in{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+  .osbar-in{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20px calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 20px calc(100% - 40px),transparent)}
 }
 @media (max-width:860px){
   /* two rows: the first scrolls away with the page, the row of links stays */

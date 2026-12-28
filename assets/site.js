@@ -1,11 +1,12 @@
-/* TIDED shared chrome: one colour theme for the whole site.
+/* TIDED shared chrome: one colour theme for the whole site, and a bar and a
+   strip that show where the reader is.
    Loaded in <head>, so a stored choice applies before the first paint. The
    header's theme button steps from the system setting to the other theme,
    then to the system's own theme as a fixed choice, then back to the system
    setting, so the first click always changes what the visitor sees. The
-   choice is kept in localStorage and every page reads it. Pages that draw their own canvas
-   (compare, map) ask tidedTheme which theme is in effect and listen for a
-   change. */
+   choice is kept in localStorage and every page reads it. Pages that draw
+   their own canvas (compare, map) ask tidedTheme which theme is in effect and
+   listen for a change. */
 (function () {
   var root = document.documentElement, key = 'tided-theme', subs = [];
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -52,5 +53,55 @@
       var c = choice(), own = system(), other = own === 'dark' ? 'light' : 'dark';
       set(!c ? other : c === other ? own : null);
     });
+  });
+
+  // The bar and the strip stay on screen (site.css), so the mark on the current link follows the
+  // reader: a link to a section of this page is marked while that section is being read, and the
+  // page's own link otherwise. Without this script the page's own link stays marked.
+  function follow(nav) {
+    var own = nav.querySelector('a[aria-current]'), now = own, places = [];
+    var ownMark = own && own.getAttribute('aria-current');
+    [].forEach.call(nav.querySelectorAll('a[href*="#"]'), function (a) {
+      if (a.origin !== location.origin || a.pathname !== location.pathname) return;
+      var t = document.getElementById(a.hash.slice(1));
+      if (t) places.push({ link: a, section: t.closest('section') });
+    });
+    // The strip scrolls sideways on a narrow screen: bring the marked link into view.
+    function show() {
+      var b = nav.getBoundingClientRect(), r = now.getBoundingClientRect();
+      if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft += r.left + r.width / 2 - b.left - b.width / 2;
+    }
+    if (own) show();
+    if (!own || !places.length) return function () {};
+    return function (section) {
+      var to = own;
+      places.forEach(function (p) { if (p.section === section) to = p.link; });
+      if (to === now) return;
+      now.removeAttribute('aria-current');
+      now = to;
+      now.setAttribute('aria-current', now === own ? ownMark : 'location');
+      show();
+    };
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (framed) return;
+    var navs = [].slice.call(document.querySelectorAll('.gnav-links, .osbar-in')), bar = navs[navs.length - 1];
+    if (!bar) return;
+    var marks = navs.map(follow), sections = [].slice.call(document.querySelectorAll('main section[id]')), queued = false;
+    // The section being read is the last one whose top has passed a line a third of the way down.
+    // At the top of the page there is none yet, however tall the window is.
+    function read() {
+      queued = false;
+      var top = bar.getBoundingClientRect().bottom, line = top + (window.innerHeight - top) / 3, section = null;
+      if (window.pageYOffset > 4) sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) section = s; });
+      marks.forEach(function (m) { m(section); });
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(read); } }
+    if (sections.length) {
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      read();
+    }
   });
 })();
