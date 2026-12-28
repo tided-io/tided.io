@@ -224,6 +224,10 @@
     .tier-banner, .diff-box, .node-card { background: var(--card); }
     .node-card.picked { box-shadow: 0 -8px 24px -14px rgba(12, 7, 19, 0.7); }
     .node-card.picked .nc-close { display: grid; }
+    /* A part that is picked, or reached by keyboard, comes to rest above the card. The card's own button
+       counts as if it stood there too, so the keyboard reaches it without moving the page. */
+    :root:has(.node-card.picked) { --pick-stay: calc(160px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom: var(--pick-stay); }
+    .nc-close { scroll-margin-top: var(--pick-stay); scroll-margin-bottom: calc(-1 * var(--pick-stay)); }
     .ocean-card { grid-area: ocean; }
     .node-card { grid-area: pick; }
     .tier-banner { grid-area: banner; }
@@ -886,7 +890,9 @@ function renderConstellation() {
       selectedId = el.dataset.id;
       renderConstellation();
       renderNodeInspector();
-      if (byKey) nl.querySelector(`[data-id="${selectedId}"]`).focus({ preventScroll: true });   // drawn anew
+      const part = nl.querySelector(`[data-id="${selectedId}"]`);   // drawn anew
+      if (byKey) part.focus({ preventScroll: true });
+      part.scrollIntoView({ block: "nearest" });   // clear of the card, where it came to stand over the part
     };
     el.addEventListener("click", pick);
     el.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); } });
