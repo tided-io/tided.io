@@ -193,8 +193,8 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-family:var(--mono);font-size:22px;line-height:1;color:var(--heat);flex:none}
 details[open] summary::after{content:"\2212"}
 details p{padding:0 2px 22px;color:var(--muted-2);max-width:66ch}
-:target{scroll-margin-top:20px}
-@media (min-width:761px){ :target{scroll-margin-top:96px} }
+/* site.css keeps a link's target below the pinned bar; a question gets a little air above it */
+details{scroll-margin-top:20px}
 
 
 @media (max-width:920px){
@@ -217,7 +217,6 @@ details p{padding:0 2px 22px;color:var(--muted-2);max-width:66ch}
   .plan{padding:22px}
   .actions{gap:18px}
 }
-@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 </style>
 <script src="assets/site.js"></script>
 <script>

@@ -206,8 +206,8 @@ td a{text-decoration:underline;text-underline-offset:3px}
 .card .go:hover{text-decoration:underline}
 .sub-head{margin-top:38px}
 .anchor{display:block;height:0}
-/* a link to a section lands below the bar, which stays put on wide screens */
-@media (min-width:761px){ section[id]{scroll-margin-top:74px} .sub-head[id]{scroll-margin-top:104px} .anchor{scroll-margin-top:74px} }
+/* site.css keeps a link's target below the pinned bars; a sub-heading gets a little air above it */
+.sub-head[id]{scroll-margin-top:30px}
 .tbl-wrap{overflow-x:auto}
 
 @media (max-width:920px){

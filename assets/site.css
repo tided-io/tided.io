@@ -12,7 +12,14 @@
   --gn-heat:#d9480f; --gn-focus:#b93c0a;
   --gn-strip:#f6f5f8; --gn-strip-ink:#514b59; --gn-sep:rgba(27,21,35,.16); --gn-open:#1f6a32;
   --gn-ground:#ffffff; --gn-rule:#e3e4e8; --gn-foot:#514b59; --gn-foot-ink:#1b1523;
+  /* What stays on screen while a page scrolls: the bar, and under it the strip where a page has
+     one. --gn-top is where the bar stops; --gn-stay and --os-stay are the heights left showing. */
+  --gn-top:0px; --gn-stay:73px; --os-stay:0px;
 }
+:root:has(.osbar){--os-stay:45px}
+/* a link to a section, and anything the keyboard moves to, lands below both */
+html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --gn-bar:rgba(36,18,38,.92); --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
   --gn-edge:linear-gradient(90deg,#f28a4a 0,rgba(242,138,74,.35) 28%,rgba(255,255,255,.08) 60%,transparent 100%);
@@ -32,15 +39,15 @@
 
 /* A page shown inside a frame is a figure in another page: it brings no chrome of its own. */
 .framed .gnav-skip,.framed .gnav,.framed .osbar,.framed .gfoot{display:none}
+.framed{scroll-padding-top:0}
 
 .gnav-skip{position:absolute;left:16px;top:-120px;z-index:60;background:var(--gn-ground);color:var(--gn-foot-ink);padding:10px 14px;border-radius:8px;font:500 15px/1.4 var(--gn-sans);text-decoration:none}
 .gnav-skip:focus{top:12px}
 .gnav a:focus-visible,.gnav button:focus-visible,.gnav-skip:focus-visible,.osbar a:focus-visible,.gfoot a:focus-visible{outline:2px solid var(--gn-focus);outline-offset:3px}
 
 /* the bar: the same four places and one action on every page */
-.gnav{flex:none;margin:0;padding:0;border:0;border-radius:0;background:var(--gn-bar);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:var(--gn-ink);font-family:var(--gn-sans);font-size:15px;line-height:1.5;text-align:left}
+.gnav{position:sticky;top:var(--gn-top);z-index:40;flex:none;margin:0;padding:0;border:0;border-radius:0;background:var(--gn-bar);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:var(--gn-ink);font-family:var(--gn-sans);font-size:15px;line-height:1.5;text-align:left}
 .gnav::after{content:"";display:block;height:1px;background:var(--gn-edge)}
-@media (min-width:761px){ .gnav{position:sticky;top:0;z-index:40} }
 .gnav-in{box-sizing:border-box;max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
 .gnav-mark{display:inline-flex;align-items:center;gap:11px;min-height:44px;color:inherit;text-decoration:none}
 .gnav-tile{width:34px;height:38px;border-radius:9px;background:linear-gradient(160deg,#4a2150,#2d1631);display:grid;place-items:center;color:#fff;flex:none}
@@ -57,8 +64,8 @@
 .gnav-cta{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--gn-btn);color:var(--gn-btn-ink);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
 .gnav-cta:hover{background:var(--gn-btn-hover)}
 
-/* the strip: the open-source side's own places, under the bar on its three pages */
-.osbar{flex:none;background:var(--gn-strip);border-bottom:1px solid var(--gn-rule);color:var(--gn-strip-ink);font-family:var(--gn-mono);font-size:12.5px;line-height:1.4}
+/* the strip: the open-source side's own places, under the bar on its three pages, and it stays there */
+.osbar{position:sticky;top:var(--gn-stay);z-index:39;flex:none;background:var(--gn-strip);border-bottom:1px solid var(--gn-rule);color:var(--gn-strip-ink);font-family:var(--gn-mono);font-size:12.5px;line-height:1.4}
 .osbar-in{box-sizing:border-box;max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:0 22px;min-height:44px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .osbar-in::-webkit-scrollbar{display:none}
 .osbar-tag{flex:none;display:inline-flex;align-items:center;gap:8px;padding-right:22px;border-right:1px solid var(--gn-sep);color:var(--gn-ink);font-weight:700}
@@ -85,8 +92,11 @@
   .osbar-in{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 }
 @media (max-width:760px){
-  .gnav-in{flex-wrap:wrap;padding-top:12px;padding-bottom:4px;row-gap:2px}
+  /* two rows: the first scrolls away with the page, the row of links stays */
+  :root{--gn-top:-58px;--gn-stay:45px}
+  .gnav-in{flex-wrap:wrap;min-height:0;padding-top:12px;row-gap:2px}
   .gnav-links{order:3;width:100%;justify-content:space-between;gap:8px}
+  .gnav-links a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;padding:0 2px}
   .osbar-in{gap:0 18px}
   .osbar-tag{padding-right:18px}
   .osbar-tag b{display:none}
@@ -94,4 +104,9 @@
 }
 @media (max-width:400px){
   .gnav-theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* a window this short keeps one row on screen, not two */
+@media (max-height:520px){
+  :root:has(.osbar){--gn-stay:0px}
+  :root:has(.osbar) .gnav{position:static}
 }
