@@ -36,8 +36,9 @@ on a branch, and merge to `main`.
 Every page carries the same header and footer, and the open-source pages (`open-source/`, `map/`
 and `bot/`) carry the same strip under the header, so a visitor can reach every part of the site
 from any page. That markup is repeated in each page between the `site-header`, `os-strip` and
-`site-footer` comment markers and styled by `assets/site.css`. `assets/site.js` keeps one colour
-theme across the pages. After changing any of it, or adding a page, run the check:
+`site-footer` comment markers and styled by `assets/site.css`, which keeps the header and the strip
+on screen while a page scrolls. `assets/site.js` keeps one colour theme across the pages and marks
+the section being read. After changing any of it, or adding a page, run the check:
 
 ```sh
 sh hack/check.sh
