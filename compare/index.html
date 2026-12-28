@@ -175,6 +175,7 @@
   }
   .b-open { background: rgba(127,207,142,0.16); color: var(--fresh); }
   .b-pro  { background: rgba(242,138,74,0.18); color: var(--heat); }
+  [data-mood="porcelain"] .b-pro { color: #a83307; }
   .b-ent  { background: rgba(223,166,235,0.18); color: var(--plum-hi); }
 
   .node-card {
@@ -524,7 +525,7 @@ const MOODS = {
     nodeBg: "#ffffff", nodeOff: "#f2eff7", stroke: "#cbbbd9",
     text: "#1c1424", muted: "#5f556b", edgeOff: "rgba(74,33,80,0.15)",
     // text set in a plan colour uses a darker ink on the light ground
-    ink: { "#7fcf8e": "#1f6a32", "#f28a4a": "#c9410a", "#dfa6eb": "#6c3474", "#e6b85c": "#8f5c00" },
+    ink: { "#7fcf8e": "#1f6a32", "#f28a4a": "#a83307", "#dfa6eb": "#6c3474", "#e6b85c": "#8f5c00" },
   }
 };
 const inkOf = color => (MOODS[currentMood].ink || {})[color] || color;
