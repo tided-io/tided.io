@@ -88,6 +88,18 @@ fresh
 edit bot/index.html 's#<!-- site-header:start -->#<!-- header -->#'
 refuses 'bot/index.html has no site-header block'
 
+name='a strip on a page listed without one'
+fresh
+sed -n '/<!-- os-strip:start -->/,/<!-- os-strip:end -->/p' "$site/bot/index.html" > "$tmp/strip"
+edit compare/index.html "/<!-- site-header:end -->/r $tmp/strip"
+refuses 'compare/index.html carries the os-strip block'
+
+name='a footer on a page listed without one'
+fresh
+sed -n '/<!-- site-footer:start -->/,/<!-- site-footer:end -->/p' "$site/bot/index.html" > "$tmp/footer"
+edit map/index.html "/<!-- os-strip:end -->/r $tmp/footer"
+refuses 'map/index.html carries the site-footer block'
+
 name='two links marked current'
 fresh
 edit bot/index.html 's#<a href="../">Product</a>#<a href="../" aria-current="page">Product</a>#'

@@ -7,7 +7,7 @@
 # open-source strip and the footer from one source. This script keeps them the same. It fails when
 #   - an .html file is not listed below: a new page is added here, and the rules then hold for it;
 #   - a listed page's copy of a shared block is missing, reads differently from the other pages'
-#     copies or has a link that leads somewhere else;
+#     copies or has a link that leads somewhere else, or a page carries a block it is not listed with;
 #   - a block marks no link, more than one link or the wrong link as the current page;
 #   - a page does not load the shared stylesheet and script, or has no id="main" for the skip link;
 #   - a local link, or a link to a section, leads nowhere.
@@ -77,6 +77,13 @@ same() {
   fi
 }
 
+# none FILE NAME fails when FILE carries a block it is not listed with, which nothing would compare.
+none() {
+  if grep -q -F "<!-- ${2}:start -->" "$1"; then
+    bad "$1 carries the $2 block, which hack/check.sh does not list for it"
+  fi
+}
+
 # current FILE NAME HREF fails unless the block marks exactly one link as current, the one to HREF.
 current() {
   raw "$1" "$2" | grep -o -E '<a [^>]*aria-current="(page|true)"[^>]*>' > "$tmp/cur" || true
@@ -106,8 +113,10 @@ while IFS='|' read -r f hcur scur foot; do
   if [ "$scur" != - ]; then
     same "$f" os-strip open-source/index.html
     current "$f" os-strip "$scur"
+  else
+    none "$f" os-strip
   fi
-  if [ "$foot" = yes ]; then same "$f" site-footer index.html; fi
+  if [ "$foot" = yes ]; then same "$f" site-footer index.html; else none "$f" site-footer; fi
   grep -q 'assets/site\.css"' "$f" || bad "$f does not load assets/site.css"
   grep -q 'assets/site\.js"' "$f" || bad "$f does not load assets/site.js"
   grep -q -E '(^|[[:space:]])id="main"' "$f" || bad "$f has no id=\"main\" for the skip link"
