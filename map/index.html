@@ -379,6 +379,10 @@
     .seg button { padding: 4px; line-height: 1.2; }
     .btn { justify-content: center; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .wire-flow { animation: none; }
+    .node, .sandbox-zone, .wire { transition: none; }
+  }
 </style>
 <noscript><style>#board, .hud { display: none; }</style></noscript>
 </head>
@@ -951,7 +955,7 @@ document.getElementById('btnCopy').addEventListener('click', (e) => {
 arrange();
 renderHUD();
 new ResizeObserver(() => requestAnimationFrame(() => { if (room() !== drawnFor) arrange(); })).observe(stageEl);
-setTimeout(animateFlow, 350);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(animateFlow, 350);
 </script>
 </body>
 </html>
