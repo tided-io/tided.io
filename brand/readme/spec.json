@@ -72,7 +72,7 @@
       "accent": "blue"
     },
     {
-      "label": "Bot Notice",
+      "label": "Crawler Notice",
       "url": "https://tided.io/bot",
       "accent": "violet"
     },
@@ -124,8 +124,11 @@
       "type": "callout",
       "variant": "rule",
       "kind": "note",
-      "title": "Open-core engine is live on GitHub (Apache-2.0) — commercial tiers remain preview",
-      "lines": "tided.io/open-source and tided.io/map showcase the live open discovery & keeper engine; the paid tiers remain in development.",
+      "title": "Open-source engine is live on GitHub (Apache-2.0) — the paid plans are not on sale yet",
+      "lines": [
+        "tided.io/open-source and tided.io/map showcase the live open discovery & keeper engine.",
+        "Premium is in development and Enterprise is planned."
+      ],
       "cta": "VISIT TIDED.IO ↗",
       "url": "https://tided.io"
     },
@@ -140,8 +143,8 @@
       ],
       "rows": [
         [
-          { "text": "index.html", "sub": "Landing page" },
-          "Zero-build static preview with native dark & light theme tokens",
+          { "text": "index.html", "sub": "Product page" },
+          "A measured example, the plans and the way in to the open-source engine",
           { "text": "tided.io/", "accent": "cyan", "badge": true }
         ],
         [
@@ -150,19 +153,24 @@
           { "text": "/open-source", "accent": "teal", "badge": true }
         ],
         [
-          { "text": "compare/", "sub": "Tier comparison" },
-          "Interactive Space-Ocean core switcher (Open Source / Pro / Enterprise)",
+          { "text": "compare/", "sub": "Plan comparison" },
+          "Interactive plan diagram (Open source / Premium / Enterprise)",
           { "text": "/compare", "accent": "amber", "badge": true }
         ],
         [
-          { "text": "map/index.html", "sub": "Discovery canvas" },
+          { "text": "map/index.html", "sub": "Visual map" },
           "Draggable node-and-wire map across all 4 discovery flows",
           { "text": "/map", "accent": "blue", "badge": true }
         ],
         [
-          { "text": "bot/index.html", "sub": "Crawler policy" },
+          { "text": "bot/index.html", "sub": "Crawler notice" },
           "User-agent: TIDED documentation and robots.txt opt-out rules",
           { "text": "tided.io/bot", "accent": "teal", "badge": true }
+        ],
+        [
+          { "text": "assets/", "sub": "Shared page frame" },
+          "One header, footer and colour theme, carried by every page",
+          { "text": "SELF-HOSTED", "accent": "cyan", "badge": true }
         ],
         [
           { "text": "brand/", "sub": "Identity kit" },

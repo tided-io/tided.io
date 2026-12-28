@@ -7,7 +7,7 @@
   <a href="https://tided.io"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-live-site.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-live-site-light.svg"/><img src="./brand/readme/nav-live-site.svg" alt="Live Site"/></picture></a>&nbsp;
   <a href="https://tided.io/open-source"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-open-source.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-open-source-light.svg"/><img src="./brand/readme/nav-open-source.svg" alt="Open Source"/></picture></a>&nbsp;
   <a href="https://tided.io/map"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-visual-map.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-visual-map-light.svg"/><img src="./brand/readme/nav-visual-map.svg" alt="Visual Map"/></picture></a>&nbsp;
-  <a href="https://tided.io/bot"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-bot-notice.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-bot-notice-light.svg"/><img src="./brand/readme/nav-bot-notice.svg" alt="Bot Notice"/></picture></a>&nbsp;
+  <a href="https://tided.io/bot"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-crawler-notice.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-crawler-notice-light.svg"/><img src="./brand/readme/nav-crawler-notice.svg" alt="Crawler Notice"/></picture></a>&nbsp;
   <a href="https://github.com/tided-io"><picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/nav-github-org.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/nav-github-org-light.svg"/><img src="./brand/readme/nav-github-org.svg" alt="GitHub Org"/></picture></a>
 </p>
 
@@ -25,7 +25,7 @@ current and serving exact, bounded reads over MCP.
 <!-- markframe:block:preview-notice:start -->
 <p align="center">
   <a href="https://tided.io">
-    <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/callout-preview-notice.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/callout-preview-notice-light.svg"/><img src="./brand/readme/callout-preview-notice.svg" width="100%" alt="NOTE: Open-core engine is live on GitHub (Apache-2.0) — commercial tiers remain preview"/></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="./brand/readme/callout-preview-notice.svg"/><source media="(prefers-color-scheme: light)" srcset="./brand/readme/callout-preview-notice-light.svg"/><img src="./brand/readme/callout-preview-notice.svg" width="100%" alt="NOTE: Open-source engine is live on GitHub (Apache-2.0) — the paid plans are not on sale yet"/></picture>
   </a>
 </p>
 <!-- markframe:block:preview-notice:end -->
