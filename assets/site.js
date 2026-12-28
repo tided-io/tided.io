@@ -103,5 +103,15 @@
       window.addEventListener('resize', queue);
       read();
     }
+
+    // A link to the page the reader is already on goes back to its top, without loading it again.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.gnav a, .osbar a, .gfoot a');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.origin !== location.origin || a.pathname !== location.pathname || a.search !== location.search || a.hash) return;
+      e.preventDefault();
+      if (location.hash) history.pushState(null, '', a.href);
+      window.scrollTo(0, 0);
+    });
   });
 })();
