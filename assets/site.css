@@ -130,6 +130,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:350px){
   .gnav-links a{font-size:13.5px;padding:0}
 }
+/* a high-contrast mode drops the colour that marks a pressed switch, so it gets a ring instead */
+@media (forced-colors:active){ [aria-pressed="true"]{outline:2px solid Highlight;outline-offset:-5px} }
 /* a window this short keeps one row on screen, not two */
 @media (max-height:520px){
   :root:has(.osbar){--gn-stay:0px}
