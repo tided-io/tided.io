@@ -47,9 +47,9 @@ sh hack/check.sh
 
 It fails when a page is not listed in the script, when a page's copy of a shared block differs
 from the others or leads somewhere else, when a block marks the wrong link as the current page,
-when a page does not load the shared stylesheet and script, or when a local link names a file or
-a section that does not exist. `sh hack/check_test.sh` proves the check itself: it breaks a copy
-of the site one way at a time and expects each broken copy to be refused.
+when a page does not load the shared stylesheet and script, or when a local link in quotes names
+a file or a section that does not exist. `sh hack/check_test.sh` proves the check itself: it
+breaks a copy of the site one way at a time and expects each broken copy to be refused.
 
 <!-- markframe:block:sec-routes:start -->
 <a id="published-routes"></a>
