@@ -176,11 +176,10 @@
     width: 100%;
     height: 100%;
   }
-  /* On a screen narrower than the map, the stage pans sideways and the map keeps its smallest readable width. */
-  @media (max-width: 1100px) {
-    .stage-wrap { overflow-x: auto; overflow-y: hidden; }
-    #board { min-width: 1100px; }
-  }
+  /* Side by side, a card can be dragged. One under the other, a finger scrolls the page. */
+  .stage-wrap:not(.tall) .node { touch-action: none; }
+  .stage-wrap.tall { flex: none; padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); }
+  .tall #board { position: relative; inset: auto; }
 
   /* Column Zone Headers */
   .col-label {
@@ -194,6 +193,10 @@
     color: var(--muted);
     opacity: 0.85;
     pointer-events: none;
+  }
+  .tall .col-label {
+    z-index: 1; transform: translate(-50%, -50%); opacity: 1; white-space: nowrap;
+    padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--chrome);
   }
 
   /* Sandbox Security Halo */
@@ -216,7 +219,10 @@
     padding: 2px 9px; border-radius: 999px;
     background: var(--chrome); color: var(--plum-hi);
     border: 1px solid rgba(223, 166, 235, 0.4);
+    max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
+  .tall .sandbox-badge { left: 10px; z-index: 1; font-size: 9.5px; letter-spacing: 0; }
+  @media (max-width: 360px) { .sandbox-badge b { display: none; } }
 
   /* SVG Wire Layer */
   svg#wires {
@@ -247,6 +253,8 @@
   @keyframes flowDash {
     to { stroke-dashoffset: -52; }
   }
+  /* The same glow without the blur, which a phone would have to paint again for every moving dash. */
+  .tall .wire-glow { filter: none; opacity: 0.2; stroke-width: 7; }
 
   /* Floating Node Cards */
   .node {
@@ -263,6 +271,7 @@
     transition: box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.2s ease, transform 0.16s ease;
   }
   .node:active { cursor: grabbing; }
+  .tall .node { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .node.inactive {
     opacity: 0.36;
     background: var(--node-dim);
@@ -304,6 +313,7 @@
     padding: 2px 6px;
     border-radius: 999px;
     font-weight: 700;
+    white-space: nowrap;
   }
   .pill-open { background: rgba(127,207,142,0.16); color: var(--fresh); }
   .pill-plug { background: rgba(242,138,74,0.18); color: var(--heat); }
@@ -332,11 +342,15 @@
   }
   .port.in  { left: -6px; background: var(--plum-hi); }
   .port.out { right: -6px; background: var(--heat); }
+  .tall .port { left: 50%; right: auto; transform: translateX(-50%); }
+  .tall .port.in { top: -6px; }
+  .tall .port.out { top: auto; bottom: -6px; }
   .node.inactive .port { opacity: 0.4; }
 
   /* Floating Sleek Bottom Status Strip (1 line, zero wall of text) */
   .hud {
     flex: none;
+    margin-top: auto;
     border-top: 1px solid var(--border);
     padding: 9px max(16px, env(safe-area-inset-right, 0px)) max(9px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
     display: flex;
@@ -356,6 +370,14 @@
   .hud-meta { color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .no-script { margin: 0; padding: 12px 16px; font-size: 14px; }
   .no-script a { color: var(--plum-hi); text-underline-offset: 3px; }
+
+  @media (max-width: 760px) {
+    .deck { padding-block: 12px 14px; }
+    .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .controls .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-column: 1 / -1; }
+    .seg button { padding: 4px; line-height: 1.2; }
+    .btn { justify-content: center; }
+  }
 </style>
 <noscript><style>#board, .hud { display: none; }</style></noscript>
 </head>
@@ -434,7 +456,7 @@
     <div class="col-label" style="left: 1152px;">05 · OUTPUT &amp; MCP</div>
 
     <div class="sandbox-zone" id="sandboxZone">
-      <span class="sandbox-badge">ISOLATED SUBPROCESS · $TIDED_HOME &amp; KEYS STRIPPED</span>
+      <span class="sandbox-badge">ISOLATED SUBPROCESS · <b>$TIDED_HOME &amp; </b>KEYS STRIPPED</span>
     </div>
 
     <svg id="wires"></svg>
@@ -604,44 +626,109 @@ let runTimer = null;
 
 const nodesEl = document.getElementById('nodes');
 const stageEl = document.getElementById('stage');
+const boardEl = document.getElementById('board');
 const wiresSvg = document.getElementById('wires');
 const sandboxZone = document.getElementById('sandboxZone');
 const hudCmd = document.getElementById('hudCmd');
 const hudMeta = document.getElementById('hudMeta');
+const labels = [...document.querySelectorAll('.col-label')];
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+const cardOf = id => nodesEl.querySelector(`[data-id="${id}"]`);
+NODES.forEach(n => { n.bx = n.x; n.by = n.y; });
 
-// Auto-scale positions cleanly to viewport width
-function scaleLayout() {
-  const w = document.getElementById('board').clientWidth;
-  const h = document.getElementById('board').clientHeight;
-  const sx = Math.max(0.72, Math.min(1.08, (w - 60) / 1370));
-  const sy = Math.max(0.76, Math.min(1.06, (h - 60) / 530));
+const WIDE = 1000;          // from this width on, the five stages stand side by side
+const LEFTS = [44, 318, 598, 878, 1152];
+let tall = false, rows = [], nodeW = 214;
+
+// How wide a card is follows from the room, and the cards' heights follow from that. So the width comes
+// first, then the cards are drawn, then place() gives them their positions.
+function measure(w) {
+  if (tall) {
+    const across = w >= 560 ? 3 : 2;
+    nodeW = Math.min(214, Math.floor((w - 28 - (across - 1) * 20) / across));
+    const [start, sandbox, modes, lenses, output] =
+      [['search', 'seedurl'], ['worker', 'driver'], ['surface', 'relocate', 'dig'], ['lenses', 'gate'], ['toml', 'mcp']];
+    // `room` is the space above a row, `label` how far above it the stage's name stands
+    rows = [{ ids: start, room: 46, label: 26 }, { ids: sandbox, room: 86, label: 56 }]
+      .concat(across === 3 ? [{ ids: modes, room: 60, label: 30 }]
+        : [{ ids: modes.slice(0, 2), room: 60, label: 30 }, { ids: modes.slice(2), room: 34 }])
+      .concat([{ ids: lenses, room: 74, label: 30 }, { ids: output, room: 60, label: 30 }]);
+  } else {
+    nodeW = Math.min(214, Math.round(276 * Math.min(1.08, (w - 60) / 1370) - 30));
+  }
+}
+
+function place(w) {
+  const high = id => cardOf(id).offsetHeight;
+  if (tall) {
+    const gap = Math.min(60, (w - 28 - 3 * nodeW) / 2), step = nodeW + (rows.length === 5 ? gap : 20);
+    let y = 0, stage = 0;
+    rows.forEach((row, r) => {
+      y += row.room;
+      if (row.label) {
+        labels[stage].style.left = '50%';
+        labels[stage++].style.top = (y - row.label) + 'px';
+      }
+      row.ids.forEach((id, i) => {
+        byId[id].x = Math.round(w / 2 + (i - (row.ids.length - 1) / 2) * step - nodeW / 2);
+        byId[id].y = y;
+        byId[id].row = r;
+      });
+      y += Math.max(...row.ids.map(high));
+    });
+    stageEl.style.height = (y + 26) + 'px';
+  } else {
+    // The three modes stand closest together. Where narrow cards grow taller, the map does too.
+    const sx = Math.min(1.08, (w - 60) / 1370);
+    const sy = Math.max(Math.min(1.06, (boardEl.clientHeight - 60) / 530), (Math.max(high('surface'), high('relocate')) + 8) / 165);
+    NODES.forEach(n => { n.x = Math.round(n.bx * sx); n.y = Math.round(n.by * sy); });
+    labels.forEach((el, i) => { el.style.left = Math.round(LEFTS[i] * sx) + 'px'; el.style.top = ''; });
+    stageEl.style.minHeight = Math.ceil(410 * sy + high('dig') + 16) + 'px';
+  }
   NODES.forEach(n => {
-    if (n.bx === undefined) { n.bx = n.x; n.by = n.y; }
-    n.x = Math.round(n.bx * sx);
-    n.y = Math.round(n.by * sy);
-  });
-  document.querySelectorAll('.col-label').forEach((el, i) => {
-    const baseLefts = [44, 318, 598, 878, 1152];
-    el.style.left = Math.round(baseLefts[i] * sx) + 'px';
+    cardOf(n.id).style.left = n.x + 'px';
+    cardOf(n.id).style.top = n.y + 'px';
   });
 }
 
+// Draw the map for the room there is. A phone's address bar comes and goes while the page scrolls, so
+// with the stages one under the other only a new width counts.
+let drawnFor = '';
+const room = (w = boardEl.clientWidth) => tall ? `${w}` : `${w}x${stageEl.clientHeight}`;
+const letGo = () => { stageEl.style.height = stageEl.style.minHeight = ''; };
+function arrange() {
+  if (!tall) letGo();
+  if (tall !== (boardEl.clientWidth < WIDE)) {
+    tall = !tall;
+    stageEl.classList.toggle('tall', tall);
+    letGo();
+  }
+  let w;
+  // Once more when the map's own height brings a scroll bar, which takes some of the width.
+  for (let turn = 0; turn < 2 && w !== boardEl.clientWidth; turn++) {
+    w = boardEl.clientWidth;
+    measure(w);
+    drawCards();
+    place(w);
+  }
+  drawWires();
+  drawnFor = room(w);
+}
+
 function updateSandboxZone() {
-  const wNode = NODES.find(n => n.id === 'worker');
-  const dNode = NODES.find(n => n.id === 'driver');
-  const sNode = NODES.find(n => n.id === 'surface');
-  const digNode = NODES.find(n => n.id === 'dig');
-  const minX = Math.min(wNode.x, dNode.x) - 18;
-  const maxX = Math.max(sNode.x, digNode.x) + 232;
-  const minY = Math.min(wNode.y, sNode.y) - 24;
-  const maxY = Math.max(dNode.y, digNode.y) + 122;
+  const inside = ['worker', 'driver', 'surface', 'relocate', 'dig'].map(id => byId[id]);
+  const edge = tall ? 8 : 18;
+  const minX = Math.min(...inside.map(n => n.x)) - edge;
+  const maxX = Math.max(...inside.map(n => n.x)) + nodeW + edge;
+  const minY = Math.min(...inside.map(n => n.y)) - (tall ? 16 : 24);
+  const maxY = tall ? Math.max(...inside.map(n => n.y + cardOf(n.id).offsetHeight)) + 14 : Math.max(byId.driver.y, byId.dig.y) + 122;
   sandboxZone.style.left = minX + 'px';
   sandboxZone.style.top = minY + 'px';
   sandboxZone.style.width = (maxX - minX) + 'px';
   sandboxZone.style.height = (maxY - minY) + 'px';
 }
 
-function renderNodes() {
+function drawCards() {
   const f = FLOWS[currentFlow];
   nodesEl.innerHTML = '';
   NODES.forEach(n => {
@@ -654,6 +741,7 @@ function renderNodes() {
     el.dataset.id = n.id;
     el.style.left = n.x + 'px';
     el.style.top = n.y + 'px';
+    el.style.width = nodeW + 'px';
 
     el.innerHTML = `
       ${n.inPort ? '<span class="port in"></span>' : ''}
@@ -674,8 +762,8 @@ function renderNodes() {
     let dragging = false, moved = false, ox = 0, oy = 0;
     el.addEventListener('pointerdown', (e) => {
       moved = false;
-      // Where the stage pans under a finger, a node is tapped to select it and is not dragged.
-      dragging = !(e.pointerType === 'touch' && stageEl.scrollWidth > stageEl.clientWidth);
+      // Where a finger scrolls the page, a card is tapped to select it and is not dragged.
+      dragging = !(tall && e.pointerType === 'touch');
       if (!dragging) return;
       ox = e.clientX - n.x; oy = e.clientY - n.y;
       el.setPointerCapture(e.pointerId);
@@ -689,8 +777,7 @@ function renderNodes() {
       n.x = nx; n.y = ny;
       el.style.left = nx + 'px';
       el.style.top = ny + 'px';
-      updateSandboxZone();
-      renderWires();
+      drawWires();
     });
     el.addEventListener('pointerup', () => {
       dragging = false;
@@ -703,26 +790,37 @@ function renderNodes() {
 
     nodesEl.appendChild(el);
   });
-  updateSandboxZone();
-  renderWires();
 }
 
-function renderWires() {
-  const f = FLOWS[currentFlow];
-  const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+// From a card's right side to the next one's left. With the stages one under the other, from its foot to
+// the next one's head. A wire that passes a row on its way runs straight beside that row's cards.
+function wirePath(a, b, ah, bh) {
+  if (!tall) {
+    const x1 = a.x + nodeW, y1 = a.y + ah / 2, x2 = b.x, y2 = b.y + bh / 2;
+    const dx = Math.max(48, Math.abs(x2 - x1) * 0.45);
+    return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+  }
+  if (a.y === b.y) {
+    const y = a.y + Math.min(ah, bh) / 2;
+    return `M ${a.x + nodeW} ${y} L ${b.x} ${y}`;
+  }
+  const bend = (x1, y1, x2, y2) => `C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`;
+  const x1 = a.x + nodeW / 2, y1 = a.y + ah, x2 = b.x + nodeW / 2, y2 = b.y;
+  if (b.row - a.row < 2) return `M ${x1} ${y1} ${bend(x1, y1, x2, y2)}`;
+  const between = rows[b.row - 1].ids;
+  const top = Math.min(...between.map(id => byId[id].y)), foot = Math.max(...between.map(id => byId[id].y + cardOf(id).offsetHeight));
+  return rows[b.row].ids.length === 1
+    ? `M ${x1} ${y1} ${bend(x1, y1, x2, top)} L ${x2} ${y2}`
+    : `M ${x1} ${y1} L ${x1} ${foot} ${bend(x1, foot, x2, y2)}`;
+}
+
+function drawWires() {
+  updateSandboxZone();
   let svg = '';
 
   EDGES.forEach(e => {
     const a = byId[e.from], b = byId[e.to];
-    const aEl = nodesEl.querySelector(`[data-id="${e.from}"]`);
-    const bEl = nodesEl.querySelector(`[data-id="${e.to}"]`);
-    const ah = aEl ? aEl.offsetHeight : 104;
-    const bh = bEl ? bEl.offsetHeight : 104;
-
-    const x1 = a.x + 214, y1 = a.y + ah / 2;
-    const x2 = b.x,       y2 = b.y + bh / 2;
-    const dx = Math.max(48, Math.abs(x2 - x1) * 0.45);
-    const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+    const d = wirePath(a, b, cardOf(e.from).offsetHeight, cardOf(e.to).offsetHeight);
 
     const isActive = e.flows.includes(currentFlow);
     const stroke = isActive ? (e.dashed ? 'var(--plum-hi)' : 'var(--heat)') : 'var(--border)';
@@ -738,6 +836,11 @@ function renderWires() {
   });
 
   wiresSvg.innerHTML = svg;
+}
+
+function renderNodes() {
+  drawCards();
+  drawWires();
 }
 
 function renderHUD() {
@@ -763,7 +866,7 @@ function animateFlow() {
       return;
     }
     const id = seq[i];
-    const el = nodesEl.querySelector(`[data-id="${id}"]`);
+    const el = cardOf(id);
     if (el) el.classList.add('pulsing');
     const n = NODES.find(x => x.id === id);
     if (n) {
@@ -829,14 +932,9 @@ document.getElementById('btnCopy').addEventListener('click', (e) => {
   setTimeout(() => { e.target.textContent = 'Copy CLI'; }, 1200);
 });
 
-window.addEventListener('resize', () => {
-  scaleLayout();
-  renderNodes();
-});
-
-scaleLayout();
-renderNodes();
+arrange();
 renderHUD();
+new ResizeObserver(() => requestAnimationFrame(() => { if (room() !== drawnFor) arrange(); })).observe(stageEl);
 setTimeout(animateFlow, 350);
 </script>
 </body>
