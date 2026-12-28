@@ -182,7 +182,7 @@ svg#archSvg{display:block;width:100%;height:auto;overflow:visible;user-select:no
 
 .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
 pre.term{margin:0;background:var(--plum);color:#efe9f2;border-radius:12px;padding:18px 20px;font-family:var(--mono);font-size:13px;line-height:1.65;overflow-x:auto;border:1px solid rgba(255,255,255,.08)}
-pre.term .c{color:var(--plum-text)} pre.term .h{color:var(--heat-on-dark)} pre.term .g{color:#7fcf8e}
+pre.term i{font-style:normal;white-space:nowrap} pre.term .c{color:var(--plum-text)} pre.term .h{color:var(--heat-on-dark)} pre.term .g{color:#7fcf8e}
 
 table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
@@ -244,6 +244,14 @@ td a{text-decoration:underline;text-underline-offset:3px}
   .card{overflow-wrap:anywhere}
   .card code{white-space:normal}
   .badges .pill{white-space:normal}
+}
+/* in a narrow block a long command wraps, as it does in a narrow terminal */
+@media (max-width:1100px){
+  pre.term{white-space:pre-wrap;overflow-wrap:anywhere}
+  pre.term .cols{display:block;overflow-x:auto;white-space:pre}
+}
+@media (max-width:640px){
+  pre.term{padding:16px;font-size:12.5px}
 }
 /* Below this width the drawing's words get too small, so the same data reads as a list. A card opens
    in place, where a phone's screen already is. */
@@ -445,20 +453,19 @@ td a{text-decoration:underline;text-underline-offset:3px}
       <a class="btn quiet" href="https://github.com/tided-io/tided/blob/main/docs/user/local-models-and-agents.md">Agent Setup Guide ↗</a>
     </div>
     <div class="two">
-      <pre class="term"><span class="c"># 0. These commands arrived in v0.1.0-rc.2 (an older install needs</span>
-<span class="c">#    an upgrade first)</span>
-<span class="c">$</span> brew install tided-io/tided/tided
+      <pre class="term" tabindex="0" role="region" aria-label="Commands that connect an agent"><span class="c"># 0. The commands below need v0.1.0-rc.2 or later</span>
+<span class="c">$</span> brew install <i>tided-io/tided/tided</i>
 
-<span class="c"># 1. See every change first, then attach the agents on this machine</span>
-<span class="c">$</span> tided agent install all -dry-run
-<span class="c">$</span> tided agent install all          <span class="c"># Claude Code, Codex, Antigravity</span>
-<span class="c">$</span> tided agent status               <span class="c"># what is registered where</span>
+<span class="c"># 1. See every change first, then attach Claude Code, Codex, Antigravity</span>
+<span class="c">$</span> tided agent install all <i>-dry-run</i>
+<span class="c">$</span> tided agent install all
+<span class="c">$</span> tided agent status  <span class="c"># what is where</span>
 
 <span class="c"># 2. Offer the fetch tool as well (it stays off until you ask)</span>
-<span class="c">$</span> tided agent install claude -fetch
+<span class="c">$</span> tided agent install claude <i>-fetch</i>
 
 <span class="c"># 3. The same read from a shell: a typed result and the next step</span>
-<span class="c">$</span> tided fetch https://example.com/ -auto -json
+<span class="c">$</span> tided fetch https://example.com/ <i>-auto</i> <i>-json</i>
 <span class="g">{ "outcome": "fetched", "driver": "chrome", "next": "done",</span>
 <span class="g">  "hops": [</span>
 <span class="g">    { "step": "fetch",  "driver": "http",   "outcome": "incomplete",</span>
@@ -466,8 +473,7 @@ td a{text-decoration:underline;text-underline-offset:3px}
 <span class="g">    { "step": "decide", "action": "escalate_browser_driver" },</span>
 <span class="g">    { "step": "fetch",  "driver": "chrome", "outcome": "fetched" },</span>
 <span class="g">    { "step": "decide", "action": "adopt_page" } ] }</span>
-<span class="c"># one run on 2026-12-26, trimmed: the content, signals, status</span>
-<span class="c"># and timings are left out</span></pre>
+<span class="c"># one run on 2026-12-26; content, signals, status and timings left out</span></pre>
 
       <div>
         <div class="tbl-wrap">
@@ -528,20 +534,20 @@ td a{text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="two">
       <div style="min-width:0">
-      <pre class="term"><span class="c"># 1. Install (or from source: CGO_ENABLED=0 go build -o tided ./cmd/tided)</span>
-<span class="c">$</span> brew install tided-io/tided/tided
+      <pre class="term" tabindex="0" role="region" aria-label="Commands from install to a connected agent"><span class="c"># 1. Install (or from source: CGO_ENABLED=0 go build -o tided ./cmd/tided)</span>
+<span class="c">$</span> brew install <i>tided-io/tided/tided</i>
 
 <span class="c"># 2. Add a source. It is fetched once and the background daemon starts</span>
 <span class="c">#    (the project is named after the folder you run this in)</span>
-<span class="c">$</span> tided add https://go.dev/doc/devel/release -name go-releases -schedule 6h
+<span class="c">$</span> tided add https://go.dev/doc/devel/release <i>-name</i> go-releases <i>-schedule</i> 6h
 <span class="g">added notes/go-releases ← https://go.dev/doc/devel/release (every 6h, shape page)</span>
 <span class="g">daemon: started (pid 81672, store …/Application Support/tided)</span>
 
 <span class="c"># 3. See what is kept and how fresh it is</span>
 <span class="c">$</span> tided status
-PROJECT  MODULE       SHAPE  SCHEDULE  LAST FETCH            STATE  VERSIONS  CHANGED SINCE
+<span class="cols">PROJECT  MODULE       SHAPE  SCHEDULE  LAST FETCH            STATE  VERSIONS  CHANGED SINCE
 notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
-
+</span>
 <span class="c"># 4. Read it the way an agent does: bounded, with the time it was checked</span>
 <span class="c">$</span> tided read go-releases
 {
@@ -555,20 +561,20 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
 }
 
 <span class="c"># 5. Set up Claude Code, Codex and Antigravity (-dry-run shows each change)</span>
-<span class="c">$</span> tided agent install all -dry-run
+<span class="c">$</span> tided agent install all <i>-dry-run</i>
 <span class="c">$</span> tided agent install all</pre>
 
-      <pre class="term" style="margin-top:14px"><span class="c"># Then: crack a thin JS portal down to its official RSS feed</span>
-<span class="c">$</span> tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE
+      <pre class="term" style="margin-top:14px" tabindex="0" role="region" aria-label="Commands for discovery and for the daemon"><span class="c"># Then: crack a thin JS portal down to its official RSS feed</span>
+<span class="c">$</span> tided discover <i>-mode</i> surface <i>-emit-toml</i> https://www.govinfo.gov/app/collection/USCODE
 <span class="g">✓ thin_spa_shell -&gt; https://www.govinfo.gov/rss/uscode.xml (shape = "feed", 304)</span>
 
 <span class="c"># Self-heal a broken 404 link without silently mutating disk</span>
-<span class="c">$</span> tided discover -mode relocate https://uscode.house.gov/download/download.shtml
+<span class="c">$</span> tided discover <i>-mode</i> relocate https://uscode.house.gov/download/download.shtml
 <span class="g">✓ 404 recovered -&gt; https://uscode.house.gov/download.html (#1 score 79)</span>
 
 <span class="c"># Pipe atomic probe into a Graphula escalation graph</span>
-<span class="c">$</span> tided discover -mode probe -features https://uscode.house.gov/download/download.shtml \
-    | tided gate -input - -graph examples/policy-gate/discovery-escalation.graphula.json -output action
+<span class="c">$</span> tided discover <i>-mode</i> probe <i>-features</i> https://uscode.house.gov/download/download.shtml \
+    | tided gate <i>-input</i> - <i>-graph</i> examples/policy-gate/discovery-escalation.graphula.json <i>-output</i> action
 <span class="h">✓ action: "run_relocate" (defaulted_records: 0)</span>
 
 <span class="c"># Register the daemon to start at login, or serve the store over MCP by hand</span>
