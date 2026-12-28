@@ -86,16 +86,18 @@
     flex-direction: column;
   }
 
+  /* One ground from the strip to the bottom edge: the controls, the map and the status line sit on it. */
   .map {
     flex: 1 0 auto;
     display: flex;
     flex-direction: column;
+    background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px), var(--board-bg);
+    background-size: 22px 22px, 100% 100%;
   }
 
   /* Page heading + flow controls (the site header above comes from assets/site.css) */
   .deck {
     flex: none;
-    background: var(--chrome);
     border-bottom: 1px solid var(--border);
     padding: 10px 16px;
     display: flex;
@@ -163,8 +165,6 @@
     flex: 1 0 480px;
     position: relative;
     overflow: hidden;
-    background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px), var(--board-bg);
-    background-size: 22px 22px, 100% 100%;
   }
 
   #board {
@@ -175,7 +175,7 @@
   }
   /* On a screen narrower than the map, the stage pans sideways and the map keeps its smallest readable width. */
   @media (max-width: 1100px) {
-    .stage-wrap { overflow-x: auto; overflow-y: hidden; background-attachment: local, scroll; }
+    .stage-wrap { overflow-x: auto; overflow-y: hidden; }
     #board { min-width: 1100px; }
   }
 
@@ -334,7 +334,6 @@
   /* Floating Sleek Bottom Status Strip (1 line, zero wall of text) */
   .hud {
     flex: none;
-    background: var(--chrome);
     border-top: 1px solid var(--border);
     padding: 9px 16px;
     display: flex;
