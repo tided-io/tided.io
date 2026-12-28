@@ -209,7 +209,32 @@ td a{text-decoration:underline;text-underline-offset:3px}
 .anchor{display:block;height:0}
 /* site.css keeps a link's target below the pinned bars; a sub-heading gets a little air above it */
 .sub-head[id]{scroll-margin-top:30px}
-.tbl-wrap{overflow-x:auto}
+.tbl-wrap{position:relative;overflow-x:auto;container-type:inline-size}
+/* where a table has little room, each row reads as a small card, and the figures stay in columns */
+@container (max-width:460px){
+  .rows,.rows tbody,.rows td{display:block}
+  .rows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rows tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:13px 14px;border-bottom:1px solid var(--line)}
+  .rows tr:last-child{border-bottom:0}
+  .rows tr.hi{background:var(--fresh-tint)}
+  .rows td{padding:0;border:0}
+  .answers td:first-child,.repos-t td:first-child{font-weight:600;color:var(--ink)}
+  .answers td:nth-child(2){font-size:13px}
+  .answers td:nth-child(3),.repos-t td:nth-child(2),.repos-t td:nth-child(4){grid-column:1/-1;color:var(--muted-2)}
+  .answers td:nth-child(3)::before{content:"Next step: ";font-family:var(--sans);color:var(--muted)}
+  .repos-t td:nth-child(2),.repos-t td:nth-child(4){order:1}
+  .repos-t td:nth-child(3){font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .repos-t td:nth-child(4)::before{content:"Start here: ";color:var(--muted)}
+  .figures th,.figures td{padding:10px 7px}
+  .figures th:first-child,.figures td:first-child{padding-left:12px}
+  .figures th:last-child,.figures td:last-child{padding-right:12px}
+  .figures th{font-size:10.5px;letter-spacing:.01em}
+}
+@container (max-width:320px){
+  .figures th,.figures td{padding-inline:4px}
+  .figures td{font-size:13.5px}
+  .figures th{font-size:10px;letter-spacing:0}
+}
 
 @media (max-width:920px){
   .arch-detail{grid-template-columns:1fr}
@@ -446,21 +471,21 @@ td a{text-decoration:underline;text-underline-offset:3px}
 
       <div>
         <div class="tbl-wrap">
-        <table aria-label="What a site answered and the next step TIDED names">
-          <thead>
-            <tr>
-              <th>The site answered</th>
-              <th>Outcome</th>
-              <th>Next step</th>
+        <table class="rows answers" role="table" aria-label="What a site answered and the next step TIDED names">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader">The site answered</th>
+              <th role="columnheader">Outcome</th>
+              <th role="columnheader">Next step</th>
             </tr>
           </thead>
-          <tbody>
-            <tr class="hi"><td>The page</td><td class="mono">fetched</td><td class="mono">done</td></tr>
-            <tr><td>A script shell or an empty page</td><td class="mono">incomplete</td><td>one fetch with a browser driver</td></tr>
-            <tr><td>403</td><td class="mono">failed_permanent</td><td>a browser that reports the status, else a feed or sitemap, else stop</td></tr>
-            <tr><td>404 or 410</td><td class="mono">failed_permanent</td><td class="mono">relocate</td></tr>
-            <tr><td>429, a server error, a timeout</td><td class="mono">failed_retryable</td><td>wait or retry</td></tr>
-            <tr><td>robots.txt says no</td><td class="mono">failed_permanent</td><td class="mono">stop</td></tr>
+          <tbody role="rowgroup">
+            <tr role="row" class="hi"><td role="cell">The page</td><td role="cell" class="mono">fetched</td><td role="cell" class="mono">done</td></tr>
+            <tr role="row"><td role="cell">A script shell or an empty page</td><td role="cell" class="mono">incomplete</td><td role="cell">one fetch with a browser driver</td></tr>
+            <tr role="row"><td role="cell">403</td><td role="cell" class="mono">failed_permanent</td><td role="cell">a browser that reports the status, else a feed or sitemap, else stop</td></tr>
+            <tr role="row"><td role="cell">404 or 410</td><td role="cell" class="mono">failed_permanent</td><td role="cell" class="mono">relocate</td></tr>
+            <tr role="row"><td role="cell">429, a server error, a timeout</td><td role="cell" class="mono">failed_retryable</td><td role="cell">wait or retry</td></tr>
+            <tr role="row"><td role="cell">robots.txt says no</td><td role="cell" class="mono">failed_permanent</td><td role="cell" class="mono">stop</td></tr>
           </tbody>
         </table>
         </div>
@@ -551,8 +576,9 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
 <span class="c">$</span> tided mcp</pre>
       </div>
 
-      <div style="min-width:0;overflow-x:auto">
-        <table aria-label="Stale memory versus TIDED bounded reads">
+      <div>
+        <div class="tbl-wrap">
+        <table class="figures" aria-label="Stale memory versus TIDED bounded reads">
           <thead>
             <tr>
               <th>Arm (Qwen3-30B-A3B CPU)</th>
@@ -569,7 +595,8 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
             <tr class="hi"><td>TIDED bounded MCP</td><td class="num">21/24</td><td class="num">3/24</td><td class="num">1,932</td></tr>
           </tbody>
         </table>
-        <p style="margin-top:12px;font-size:14px;color:var(--muted-2)">Figures from <a href="https://github.com/tided-io/tided/blob/main/harness/usecases/README.md" style="text-decoration:underline"><code>harness/usecases/README.md</code></a>. Reproducible zero-dependency proof harness included in <a href="https://github.com/tided-io/tided/blob/main/docs/user/grounded-small-models.md" style="text-decoration:underline"><code>docs/user/grounded-small-models.md</code></a>.</p>
+        </div>
+        <p class="tbl-note">Figures from <a href="https://github.com/tided-io/tided/blob/main/harness/usecases/README.md"><code>harness/usecases/README.md</code></a>. Reproducible zero-dependency proof harness included in <a href="https://github.com/tided-io/tided/blob/main/docs/user/grounded-small-models.md"><code>docs/user/grounded-small-models.md</code></a>.</p>
       </div>
     </div>
   </div>
@@ -586,21 +613,21 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
       <a class="btn quiet" href="https://github.com/tided-io/tided/blob/main/CONTRIBUTING.md">Contributing Guide ↗</a>
     </div>
     <div class="tbl-wrap">
-    <table aria-label="TIDED public repositories">
-      <thead>
-        <tr>
-          <th>Repository</th>
-          <th>What it holds</th>
-          <th>Written in</th>
-          <th>Start here</th>
+    <table class="rows repos-t" role="table" aria-label="TIDED public repositories">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader">Repository</th>
+          <th role="columnheader">What it holds</th>
+          <th role="columnheader">Written in</th>
+          <th role="columnheader">Start here</th>
         </tr>
       </thead>
-      <tbody>
-        <tr><td><a class="mono" href="https://github.com/tided-io/tided">tided</a></td><td>The keeper: the CLI, the daemon, the fetch workers, discovery and the MCP server</td><td>Go</td><td><a href="https://github.com/tided-io/tided/blob/main/docs/DESIGN.md">docs/DESIGN.md</a></td></tr>
-        <tr><td><a class="mono" href="https://github.com/tided-io/tided-plugins">tided-plugins</a></td><td>Readers for PDF, XLSX and DOCX, the CDP and Playwright drivers, and the search adapter seam</td><td>Go, JavaScript</td><td><a href="https://github.com/tided-io/tided-plugins#readme">README</a></td></tr>
-        <tr><td><a class="mono" href="https://github.com/tided-io/tided-browser">tided-browser</a></td><td>A browser driver built for agent reads, with the engine held behind a guard</td><td>Rust</td><td><a href="https://github.com/tided-io/tided-browser/blob/main/docs/user/quickstart.md">docs/user/quickstart.md</a></td></tr>
-        <tr><td><a class="mono" href="https://github.com/tided-io/tided-spec">tided-spec</a></td><td>The JSON Schemas and golden fixtures every process speaks</td><td>JSON Schema</td><td><a href="https://github.com/tided-io/tided-spec#readme">README</a></td></tr>
-        <tr><td><a class="mono" href="https://github.com/tided-io/homebrew-tided">homebrew-tided</a></td><td>The Homebrew tap</td><td>Ruby</td><td><a href="https://github.com/tided-io/homebrew-tided#readme">README</a></td></tr>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell"><a class="mono" href="https://github.com/tided-io/tided">tided</a></td><td role="cell">The keeper: the CLI, the daemon, the fetch workers, discovery and the MCP server</td><td role="cell">Go</td><td role="cell"><a href="https://github.com/tided-io/tided/blob/main/docs/DESIGN.md">docs/DESIGN.md</a></td></tr>
+        <tr role="row"><td role="cell"><a class="mono" href="https://github.com/tided-io/tided-plugins">tided-plugins</a></td><td role="cell">Readers for PDF, XLSX and DOCX, the CDP and Playwright drivers, and the search adapter seam</td><td role="cell">Go, JavaScript</td><td role="cell"><a href="https://github.com/tided-io/tided-plugins#readme">README</a></td></tr>
+        <tr role="row"><td role="cell"><a class="mono" href="https://github.com/tided-io/tided-browser">tided-browser</a></td><td role="cell">A browser driver built for agent reads, with the engine held behind a guard</td><td role="cell">Rust</td><td role="cell"><a href="https://github.com/tided-io/tided-browser/blob/main/docs/user/quickstart.md">docs/user/quickstart.md</a></td></tr>
+        <tr role="row"><td role="cell"><a class="mono" href="https://github.com/tided-io/tided-spec">tided-spec</a></td><td role="cell">The JSON Schemas and golden fixtures every process speaks</td><td role="cell">JSON Schema</td><td role="cell"><a href="https://github.com/tided-io/tided-spec#readme">README</a></td></tr>
+        <tr role="row"><td role="cell"><a class="mono" href="https://github.com/tided-io/homebrew-tided">homebrew-tided</a></td><td role="cell">The Homebrew tap</td><td role="cell">Ruby</td><td role="cell"><a href="https://github.com/tided-io/homebrew-tided#readme">README</a></td></tr>
       </tbody>
     </table>
     </div>
