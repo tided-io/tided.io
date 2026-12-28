@@ -286,7 +286,7 @@ td a{text-decoration:underline;text-underline-offset:3px}
       <div class="l">
         <span class="eyebrow">interactive architecture · integrated inline</span>
         <h2>Repos, concentric core + plugins, and live workflows.</h2>
-        <p>Switch lenses directly in the page — zero pop-outs, zero scrollbars. Click any repository, concentric core ring, plugin seam, or workflow stage to inspect its exact contract and command below.</p>
+        <p>Switch lenses directly in the page — zero pop-outs, zero scrollbars. Select any repository, concentric core ring, plugin seam, or workflow stage to inspect its exact contract and command.</p>
       </div>
     </div>
 
@@ -301,7 +301,7 @@ td a{text-decoration:underline;text-underline-offset:3px}
       </div>
 
       <div class="arch-subbar">
-        <span id="archStatus">Click any node in the diagram to inspect contracts, verified details, and CLI commands below.</span>
+        <span id="archStatus"></span>
         <div class="arch-legend" id="archLegend"></div>
       </div>
 
@@ -1207,7 +1207,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
       : '';
     const bulletsHtml = (d.bullets && d.bullets.length)
       ? `<ul class="det-list">${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
-      : '<p class="det-desc" style="margin:0">Click any connected node to compare boundaries.</p>';
+      : '<p class="det-desc" style="margin:0">Select any connected node to compare boundaries.</p>';
     const cmdHtml = d.cmd
       ? `<pre class="det-code">${d.cmd.replace(/</g, '&lt;')}</pre>`
       : '';
