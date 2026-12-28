@@ -252,7 +252,9 @@ footer a{text-decoration:none}
 }
 @media (max-width:860px){
   .menu,.tools .ibtn,.mark .tag,.strip .right{display:none}
-  .grid-4,.grid-3,.two{grid-template-columns:1fr}
+  .grid-4,.grid-3,.two{grid-template-columns:minmax(0,1fr)}
+  .card{overflow-wrap:anywhere}
+  .card code{white-space:normal}
 }
 </style>
 <script>
@@ -544,7 +546,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
 <span class="c">$</span> tided mcp</pre>
       </div>
 
-      <div>
+      <div style="min-width:0;overflow-x:auto">
         <table aria-label="Stale memory versus TIDED bounded reads">
           <thead>
             <tr>
