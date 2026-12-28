@@ -396,6 +396,11 @@
   }
   /* The status line explains a pick, so it stays on the screen where the page is longer than the window. */
   .long ~ .hud { position: sticky; bottom: 0; background: var(--chrome); }
+  /* A browser that scrolls to a card for the keyboard stops above that line. The line's own button counts
+     as if it stood there too, so the keyboard reaches it without moving the page. */
+  :root:has(.long) { --hud-stay: calc(110px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom: var(--hud-stay); }
+  .long ~ .hud .btn { scroll-margin-top: var(--hud-stay); scroll-margin-bottom: calc(-1 * var(--hud-stay)); }
+  @media (max-width: 390px) { :root:has(.long) { --hud-stay: calc(160px + env(safe-area-inset-bottom, 0px)); } }
   @media (prefers-reduced-motion: reduce) {
     .wire-flow { animation: none; }
     .node, .sandbox-zone, .wire { transition: none; }
@@ -811,6 +816,7 @@ function drawCards() {
       stopFlow();
       renderNodes();
       renderHUD();
+      if (selectedId) showWithLine(n.id);
     };
     el.addEventListener('pointerup', () => {
       dragging = false;
@@ -888,6 +894,12 @@ function renderHUD() {
     hudCmd.textContent = f.cmd;
     hudMeta.textContent = f.meta;
   }
+}
+
+// The status line may be pinned over the card it now explains. The page moves just enough to show both.
+function showWithLine(id) {
+  const under = cardOf(id).getBoundingClientRect().bottom + 10 - document.querySelector('.hud').getBoundingClientRect().top;
+  if (under > 0) scrollBy({ top: under });
 }
 
 function stopFlow() {
