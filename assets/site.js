@@ -63,8 +63,8 @@
     var ownMark = own && own.getAttribute('aria-current');
     [].forEach.call(nav.querySelectorAll('a[href*="#"]'), function (a) {
       if (a.origin !== location.origin || a.pathname !== location.pathname) return;
-      var t = document.getElementById(a.hash.slice(1));
-      if (t) places.push({ link: a, section: t.closest('section') });
+      var t = document.getElementById(a.hash.slice(1)), section = t && t.closest('section');
+      if (section) places.push({ link: a, section: section });
     });
     // The strip scrolls sideways on a narrow screen: bring the marked link into view.
     function show() {
