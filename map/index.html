@@ -743,7 +743,7 @@ function updateSandboxZone() {
   const minX = Math.min(...inside.map(n => n.x)) - edge;
   const maxX = Math.max(...inside.map(n => n.x)) + nodeW + edge;
   const minY = Math.min(...inside.map(n => n.y)) - (tall ? 16 : 24);
-  const maxY = tall ? Math.max(...inside.map(n => n.y + cardOf(n.id).offsetHeight)) + 14 : Math.max(byId.driver.y, byId.dig.y) + 122;
+  const maxY = Math.max(...inside.map(n => n.y + cardOf(n.id).offsetHeight)) + 14;
   sandboxZone.style.left = minX + 'px';
   sandboxZone.style.top = minY + 'px';
   sandboxZone.style.width = (maxX - minX) + 'px';
