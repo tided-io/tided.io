@@ -215,6 +215,11 @@ details{scroll-margin-top:20px}
   .plan{padding:22px}
   .actions{gap:18px}
 }
+/* a finger needs more room than a short link's words take */
+@media (pointer:coarse){
+  .under a,.go .link{position:relative;display:inline-block}
+  .under a::after,.go .link::after{content:"";position:absolute;inset:-13px -6px}
+}
 </style>
 <script src="assets/site.js"></script>
 <script>
