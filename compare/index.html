@@ -196,6 +196,14 @@
   .cta-more:empty { display: none; }
   .cta-more a { color: var(--plum-hi); text-underline-offset: 3px; }
   .cta-note { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center; }
+
+  /* On a phone the diagram keeps its shape and the plan's story follows right under it. */
+  @media (max-width: 760px) {
+    .shell { padding: 12px 14px 18px; }
+    .ocean-stage { height: auto; aspect-ratio: 1160 / 620; }
+    .tier-switch { max-width: 100%; }
+    .tier-btn { padding: 7px 10px; font-size: 12.5px; }
+  }
 </style>
 </head>
 <body data-mood="plum">
