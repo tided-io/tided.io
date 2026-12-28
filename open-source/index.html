@@ -77,6 +77,8 @@ p{margin:0}
 .hero .lede{font-size:18.5px;color:var(--muted-2);max-width:66ch}
 .badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.sits{max-width:66ch;margin-top:6px;padding:13px 16px;border:1px solid var(--line);border-left:3px solid var(--fresh);border-radius:10px;background:var(--card);font-size:15.5px;color:var(--muted-2)}
+.sits a{color:var(--ink);font-weight:600;white-space:nowrap;text-underline-offset:3px}
 
 /* sections */
 section{padding-block:54px}
@@ -190,6 +192,8 @@ td.num,th.num{text-align:right;font-family:var(--mono)}
 
 .note{padding:20px 24px;border-radius:14px;border:1px solid var(--line-2);background:var(--card);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .note p{color:var(--muted-2);font-size:15.5px;max-width:72ch}
+.notes{display:flex;flex-direction:column;gap:20px}
+.note-go{display:flex;gap:10px;flex-wrap:wrap}
 .hero .repos{font-family:var(--mono);font-size:13px;color:var(--muted)}
 .hero .repos a{text-decoration:underline;text-underline-offset:3px}
 .hero .repos a:hover{color:var(--ink)}
@@ -267,6 +271,7 @@ td a{text-decoration:underline;text-underline-offset:3px}
         <a class="btn quiet" href="#agents">Connect an agent</a>
         <a class="btn quiet" href="https://github.com/tided-io/tided">tided-io/tided ↗</a>
       </div>
+      <p class="sits">Everything on this page is the free plan: the whole engine, with no account. Premium (in development) and Enterprise (planned) are built on top of it and gate nothing here. <a href="../compare/">Compare plans →</a></p>
       <p class="repos">Repositories: <a href="https://github.com/tided-io/tided">tided</a> · <a href="https://github.com/tided-io/tided-plugins">tided-plugins</a> · <a href="https://github.com/tided-io/tided-browser">tided-browser</a> · <a href="https://github.com/tided-io/tided-spec">tided-spec</a></p>
     </div>
   </div>
@@ -600,17 +605,26 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap notes">
     <div class="note">
       <div>
-        <span class="eyebrow">polite crawling &amp; open boundary</span>
-        <h3 style="margin-top:6px">Honors robots.txt by default. Commercial tiers build cleanly on top.</h3>
-        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>. The keeper reads <code>robots.txt</code> and paces each site before any driver starts (since <code>v0.1.0-rc.2</code>; the first release candidate applied this to its built-in drivers only), and it relies on hop-0 conditional <code>304</code> GETs. The person running it can set the <code>robots.txt</code> check aside for hosts they name, and every version stored that way is marked <code>operator_opt_out</code> wherever it is read. Every capability compiled into <code>tided-io/tided</code>, <code>tided-plugins</code>, <code>tided-browser</code>, and <code>tided-spec</code> runs locally under Apache-2.0 with zero metering; the planned paid tiers stay cleanly separate.</p>
+        <span class="eyebrow">polite crawling</span>
+        <h3 style="margin-top:6px">Honors robots.txt by default.</h3>
+        <p style="margin-top:6px">TIDED identifies itself via <code>tided.io/bot</code>. The keeper reads <code>robots.txt</code> and paces each site before any driver starts (since <code>v0.1.0-rc.2</code>; the first release candidate applied this to its built-in drivers only), and it relies on hop-0 conditional <code>304</code> GETs. The person running it can set the <code>robots.txt</code> check aside for hosts they name, and every version stored that way is marked <code>operator_opt_out</code> wherever it is read.</p>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="https://github.com/tided-io/tided">Star / Fork on GitHub ↗</a>
-        <a class="btn quiet" href="../compare/">Compare Open vs. Pro &amp; Enterprise</a>
-        <a class="btn quiet" href="../bot/">Bot Notice</a>
+      <div class="note-go">
+        <a class="btn quiet" href="../bot/">Crawler notice</a>
+      </div>
+    </div>
+    <div class="note">
+      <div>
+        <span class="eyebrow">open source and the paid plans</span>
+        <h3 style="margin-top:6px">Free here. Premium and Enterprise build on top.</h3>
+        <p style="margin-top:6px">Every capability compiled into <code>tided-io/tided</code>, <code>tided-plugins</code>, <code>tided-browser</code> and <code>tided-spec</code> runs locally under Apache-2.0 with zero metering. Premium, in development, adds a Mac app, deeper discovery and maintained source packs. Enterprise, planned, adds a shared team server with sign-on, roles and an audit trail. Neither is on sale yet, and neither takes anything out of the open engine.</p>
+      </div>
+      <div class="note-go">
+        <a class="btn" href="../compare/">Compare plans</a>
+        <a class="btn quiet" href="https://github.com/tided-io/tided">Star / Fork on GitHub ↗</a>
       </div>
     </div>
   </div>
@@ -658,21 +672,21 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     { x: 14, y: 286, w: 278, h: 260, label: 'SHIPPED ON MAIN (PRs #9–#13)' },
     { x: 312, y: 14, w: 496, h: 532, label: 'PUBLIC OPEN-SOURCE REPOS (APACHE-2.0)' },
     { x: 828, y: 14, w: 278, h: 356, label: 'COMPOSABLE PEERS & AGENTS' },
-    { x: 828, y: 386, w: 278, h: 160, label: 'COMMERCIAL BOUNDARY (DR-003)' }
+    { x: 828, y: 386, w: 278, h: 160, label: 'PAID PLANS BOUNDARY (DR-003)' }
   ];
 
   const REPO_NODES = [
     {
       id: 'repo-site', x: 153, y: 94, w: 246, h: 86, tone: 'plum',
       kicker: 'PUBLIC · GITHUB PAGES', title: 'tided-io/tided.io',
-      lines: ['Public showcase, tier compare', '& /bot crawler identity card.'],
+      lines: ['Product page, plan compare', '& the /bot crawler notice.'],
       badge: 'tided.io',
       detail: {
         kicker: 'PUBLIC SITE · tided-io/tided.io', title: 'Public Showcase & Crawler Notice',
-        desc: 'Serves tided.io, this integrated Open Source architecture canvas, the interactive Open vs Pro & Enterprise tier shift at /compare/, and the transparent crawler notice at /bot/.',
-        bullets: ['Single unified design system across dark and light modes', 'Zero third-party trackers or hosted badge dependencies', 'Links directly to all public repositories and schemas'],
+        desc: 'Serves the product page at tided.io, this open-source page, the plan comparison at /compare/, the visual map at /map/ and the crawler notice at /bot/.',
+        bullets: ['One header, one footer and one colour theme on every page', 'Zero third-party trackers or hosted badge dependencies', 'Links directly to all public repositories and schemas'],
         cmd: 'https://tided.io/open-source/\nhttps://tided.io/compare/\nhttps://tided.io/bot/',
-        links: [['Compare Tiers ↗', '../compare/'], ['Bot Notice ↗', '../bot/']]
+        links: [['Compare plans →', '../compare/'], ['Visual map →', '../map/'], ['Crawler notice →', '../bot/']]
       }
     },
     {
@@ -825,15 +839,15 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     },
     {
       id: 'peer-tiers', x: 967, y: 472, w: 246, h: 108, tone: 'coral', dashed: true,
-      kicker: 'PLANNED COMMERCIAL · DR-003', title: 'Paid tiers',
+      kicker: 'PAID PLANS · DR-003', title: 'Premium and Enterprise',
       lines: ['Built above the same open', 'contracts. Nothing in the open', 'engine is gated or metered.'],
       badge: 'same open seams',
       detail: {
-        kicker: 'DR-003 COMMERCIAL BOUNDARY', title: 'Clean Open-Core vs Commercial Tiers',
-        desc: 'Planned commercial tiers build strictly above the open wire contracts — never gating local CLI, MCP, readers, freshness, or polite discovery.',
+        kicker: 'DR-003 · OPEN SOURCE AND THE PAID PLANS', title: 'Premium and Enterprise build on the open engine',
+        desc: 'Premium (in development) and Enterprise (planned) build strictly above the open wire contracts. They never gate the local CLI, MCP, readers, freshness or polite discovery.',
         bullets: ['Attach over the same tided.toml, fetch-worker, CLI JSON and MCP contracts', 'No proprietary code compiled into the open repositories', 'No unlock key and no per-page meter on the open keeper'],
-        cmd: 'See full comparison at https://tided.io/compare/',
-        links: [['Compare Open vs Pro & Enterprise ↗', '../compare/']],
+        cmd: 'Compare plans: https://tided.io/compare/',
+        links: [['Compare plans →', '../compare/'], ['Plans and availability →', '../#plans']],
         note: 'Local safety budgets are never billing meters (DR-003).',
         noteTone: 'heat'
       }
@@ -1218,12 +1232,12 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
 
   function renderRepos() {
     pillsEl.innerHTML = '';
-    statusEl.textContent = '6 of the 7 public repositories + composable Graphula peers + hard DR-003 commercial boundary.';
+    statusEl.textContent = '6 of the 7 public repositories + composable Graphula peers + the DR-003 line between open source and the paid plans.';
     legendEl.innerHTML = `
       <span class="arch-leg"><span class="arch-dot" style="background:var(--heat)"></span>Core Repo</span>
       <span class="arch-leg"><span class="arch-dot" style="background:var(--blue)"></span>Schemas &amp; Graphula</span>
       <span class="arch-leg"><span class="arch-dot" style="background:var(--fresh)"></span>Plugins &amp; Agents</span>
-      <span class="arch-leg"><span class="arch-dot" style="background:var(--coral)"></span>Commercial Line</span>
+      <span class="arch-leg"><span class="arch-dot" style="background:var(--coral)"></span>Paid plans</span>
     `;
     drawZones(REPO_ZONES);
     const byId = Object.fromEntries(REPO_NODES.map(n => [n.id, n]));
