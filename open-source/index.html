@@ -219,6 +219,63 @@ td a{text-decoration:underline;text-underline-offset:3px}
   .card code{white-space:normal}
   .badges .pill{white-space:normal}
 }
+/* Below this width the drawing's words get too small, so the same data reads as a list. A card opens
+   in place, where a phone's screen already is. */
+.arch-list{display:none}
+@media (max-width:960px){
+  svg#archSvg,.arch-detail{display:none}
+  .arch-list{display:block}
+  .arch-stage{padding:14px 12px 18px}
+  .arch-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .arch-tabs button{min-height:44px;padding:5px 8px;line-height:1.25;white-space:normal}
+  .arch-pills{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .arch-pills:empty{display:none}
+  .arch-pill{min-height:44px;font-size:12px;line-height:1.25}
+}
+@media (max-width:360px){
+  .arch-bar{padding-inline:10px}
+  .arch-tabs button{padding-inline:4px;font-size:13px}
+}
+.al-zone{margin:20px 2px 9px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.07em;line-height:1.4;color:var(--muted)}
+.al-zone:first-child{margin-top:2px}
+.al-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;align-items:start}
+.al-steps{max-width:620px;margin:0 auto}
+.al-card{border:1.4px solid var(--tone);border-radius:11px;background:var(--stage-card);overflow-wrap:break-word}
+.al-card[open]{grid-column:1/-1}
+.al-card.core{border-width:2px;background:var(--stage-card-core)}
+.al-card.dashed{border-style:dashed}
+.al-card summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:13px 40px 13px 13px;border-radius:10px;cursor:pointer;list-style:none}
+.al-card summary::-webkit-details-marker{display:none}
+.al-card summary::before{content:"";position:absolute;left:12px;top:-1px;width:54px;height:3px;border-radius:2px;background:var(--tone)}
+.al-card summary::after{content:"+";position:absolute;right:13px;top:9px;color:var(--muted);font:400 22px/1 var(--sans)}
+.al-card[open]>summary::after{content:"–"}
+.al-card summary:focus-visible{outline:2px solid var(--gn-focus);outline-offset:2px}
+.al-kicker{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;line-height:1.35;color:var(--tone)}
+.al-title{font-size:16px;font-weight:600;line-height:1.3}
+.al-lines{font-size:14px;line-height:1.45;color:var(--muted-2)}
+.al-badge{margin-top:5px;padding:2px 8px;border:1px solid var(--tone);border-radius:5px;background:var(--stage-zone);font-family:var(--mono);font-size:11px;font-weight:600;color:var(--tone)}
+.al-wires{display:flex;flex-direction:column;gap:2px;margin-top:5px;font-family:var(--mono);font-size:11.5px;line-height:1.4;color:var(--muted-2)}
+.al-wires b,.al-flow b{font-weight:400;color:var(--tone)}
+.al-flow{display:flex;flex-direction:column;align-items:center;padding:5px 0;font-family:var(--mono);font-size:11.5px;line-height:1.4;color:var(--muted-2)}
+.al-step{position:absolute;right:11px;bottom:11px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--heat);color:var(--stage-card);font:700 12px/1 var(--mono)}
+.al-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;padding:14px 13px 15px;border-top:1px solid var(--line)}
+.al-more .det-kicker{display:none}
+/* the rings, one inside the other, open downwards from the core */
+.al-ring{padding:9px;border:1.4px solid var(--ring);border-radius:20px}
+.al-ring .al-ring{border-radius:16px}
+.al-ring .al-ring .al-ring{border-radius:12px;border-style:solid}
+.al-ring>.al-zone{color:var(--ring)}
+.al-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,124px),1fr));gap:8px;align-items:start}
+.al-cells .al-title{font-size:14px}
+.al-cells .al-lines{font-size:12.5px}
+.al-cells .al-card summary{padding:12px 28px 12px 11px}
+.al-cells .al-card summary::after{right:9px}
+.al-cells .al-kicker{display:none}
+.al-core{border:0;background:none}
+.al-core[open]{border:1.4px solid var(--heat);background:var(--stage-card)}
+.al-core summary{align-items:center;padding:14px 13px 10px;text-align:center}
+.al-core summary::before,.al-core summary::after{display:none}
+.al-core .tile{display:grid;place-items:center;width:84px;height:84px;margin-bottom:6px;border:2px solid var(--heat);border-radius:50%;background:#351333;color:#fcf9ff}
 </style>
 <script src="../assets/site.js"></script>
 </head>
@@ -307,6 +364,7 @@ td a{text-decoration:underline;text-underline-offset:3px}
 
       <div class="arch-stage">
         <svg id="archSvg" viewBox="0 0 1120 560" role="img" aria-label="TIDED Open Source architecture diagram"></svg>
+        <div class="arch-list" id="archList"></div>
       </div>
 
       <div class="arch-detail" id="archDetail" aria-live="polite"></div>
@@ -708,6 +766,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     {
       id: 'repo-prs', x: 153, y: 418, w: 246, h: 190, tone: 'fresh',
       kicker: 'SHIPPED ON MAIN · tided-io/tided', title: 'Landed Core Stack (#9–#13)',
+      rows: true,
       lines: ['#9  DR-007..009 decisions', '#10 Reader interface + exposure', '#11 63-bit freshness + Graphula', '#12 Discover feed & delay fixes', '#13 Gzip, News & CMS sitemaps'],
       badge: 'merged · CI green',
       detail: {
@@ -1031,7 +1090,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
           detail: { kicker: 'LAYER 2 · CONSTRAINED OUTPUT', title: 'exposure = "structured" Enforcement', desc: 'For high-stakes modules, MCP agents only see deterministic reader output — raw prose is refused across resources/list, resources/read, tided_read, and tided_grep.', bullets: ['Immune to clientInfo.name="cli" spoofing over MCP'], cmd: 'exposure = "structured"' } },
         { id: 'wd-4', step: 'L3', x: 310, y: 420, w: 420, h: 122, tone: 'fresh', kicker: 'LAYER 3 · COMPILE-TIME BOUNDARY', title: 'Read-only internal/mcpserver', lines: ['Imports no fetch, discover or search', 'package: six read tools and no route out.', 'tided_fetch is added only with -fetch.'], badge: 'read-only',
           detail: { kicker: 'LAYER 3 · ARCHITECTURAL ISOLATION', title: 'Read-Only Unless The Operator Adds -fetch', desc: 'The server package imports no fetch, discover or search code, and a test holds that line. Started plainly, tided mcp serves six read tools and has no way to make an outbound request or change a manifest, even under prompt injection. Started with -fetch, the command hands it one function and it offers one more tool, tided_fetch, which goes through the robots.txt check, the pacing and a daily count.', bullets: ['Strict separation from proposal-only tided discover', 'A test holds the import line (DR-012)'] } },
-        { id: 'wd-5', step: '2', x: 810, y: 420, w: 420, h: 122, tone: 'blue', kicker: 'STDIO JSON-RPC · AGENT AGNOSTIC', title: 'Claude · Codex · Antigravity · Qwen', lines: ['Tools: list · read · grep · versions · diff · removals', 'Resources: tided://... + resources.subscribe push', 'Zero crawler credentials in agent env.'], badge: 'tided mcp',
+        { id: 'wd-5', step: '2', x: 810, y: 420, w: 420, h: 122, tone: 'blue', kicker: 'STDIO JSON-RPC · AGENT AGNOSTIC', title: 'Claude · Codex · Antigravity · Qwen', rows: true, lines: ['Tools: list · read · grep · versions · diff · removals', 'Resources: tided://... + resources.subscribe push', 'Zero crawler credentials in agent env.'], badge: 'tided mcp',
           detail: { kicker: 'WORKFLOW D · DELIVERY', title: 'Grounded Context for Any Agent', desc: 'One local MCP server powers cloud coding agents and local open-weight models alike without blowing context windows.', bullets: ['21/24 correct with 0/24 stale at 1,932 avg tokens in Qwen3-30B-A3B benchmark'], cmd: 'tided mcp -project my-feeds' } }
       ],
       edges: [
@@ -1051,6 +1110,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
   const statusEl = document.getElementById('archStatus');
   const legendEl = document.getElementById('archLegend');
   const detailEl = document.getElementById('archDetail');
+  const listEl = document.getElementById('archList');
 
   function el(tag, attrs) {
     const e = document.createElementNS(NS, tag);
@@ -1203,8 +1263,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
   // The data is plain text, and some of it names tags such as <lastmod>.
   const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-  function renderDetail(d) {
-    if (!d) return;
+  function detailHtml(d, shown) {
     const linksHtml = (d.links && d.links.length)
       ? `<div class="det-links">${d.links.map(([lbl, href]) => `<a class="det-link" href="${esc(href)}">${esc(lbl)}</a>`).join('')}</div>`
       : '';
@@ -1218,10 +1277,10 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
       ? `<div class="det-note ${d.noteTone || ''}">${esc(d.note)}</div>`
       : '';
 
-    detailEl.innerHTML = `
+    return `
       <div class="det-col">
         <div class="det-kicker">${esc(d.kicker || 'TIDED OPEN SOURCE')}</div>
-        <div class="det-title">${esc(d.title || '')}</div>
+        ${d.title === shown ? '' : `<div class="det-title">${esc(d.title || '')}</div>`}
         <p class="det-desc">${esc(d.desc || '')}</p>
         ${linksHtml}
       </div>
@@ -1236,6 +1295,72 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     `;
   }
 
+  function renderDetail(d) {
+    if (d) detailEl.innerHTML = detailHtml(d);
+  }
+
+  // =========================================================================
+  // THE SAME DATA AS A LIST, FOR A NARROW SCREEN
+  // =========================================================================
+  function cardHtml(n, wires) {
+    const lines = (n.lines || []).map(esc);
+    return `<details class="al-card${n.isCore ? ' core' : ''}${n.dashed ? ' dashed' : ''}" style="--tone:${TONE[n.tone || 'plum']}">
+      <summary>
+        <span class="al-kicker">${esc(n.kicker)}</span>
+        <span class="al-title">${esc(n.title).replace(/\//g, '/<wbr>')}</span>
+        <span class="al-lines">${n.rows ? lines.join('<br>') : lines.join(n.ring ? ' · ' : ' ').replace(/\+ · /g, '+ ')}</span>
+        ${n.badge ? `<span class="al-badge">${esc(n.badge)}</span>` : ''}
+        ${wires || ''}
+        ${n.step ? `<span class="al-step">${n.step}</span>` : ''}
+      </summary>
+      <div class="al-more">${detailHtml(n.detail, n.title)}</div>
+    </details>`;
+  }
+
+  // A zone holds the nodes that stand inside its frame in the drawing. The one with the core comes first.
+  function listZones(zones, nodes, cards) {
+    const groups = zones.map(z => ({ label: z.label, nodes: nodes.filter(n => n.x > z.x && n.x < z.x + z.w && n.y > z.y && n.y < z.y + z.h) }));
+    groups.forEach(g => g.nodes.sort((a, b) => (b.isCore ? 1 : 0) - (a.isCore ? 1 : 0)));
+    groups.sort((a, b) => (b.nodes.some(n => n.isCore) ? 1 : 0) - (a.nodes.some(n => n.isCore) ? 1 : 0));
+    listEl.innerHTML = groups.map(g => `<p class="al-zone">${esc(g.label)}</p>${cards(g.nodes)}`).join('');
+  }
+
+  function listRepos() {
+    const name = Object.fromEntries(REPO_NODES.map(n => [n.id, n.title]));
+    listZones(REPO_ZONES, REPO_NODES, nodes => `<div class="al-cards">${nodes.map(n => {
+      const out = REPO_EDGES.filter(e => e.from === n.id && e.label);
+      return cardHtml(n, out.length ? `<span class="al-wires">${out.map(e => `<span style="--tone:${e.color}"><b>→</b> ${esc(name[e.to])} · ${esc(e.label)}</span>`).join('')}</span>` : '');
+    }).join('')}</div>`);
+  }
+
+  function listCore(nucleus) {
+    const ring = (key, label, color, inner) => {
+      const shown = state.coreFilter === 'all' || state.coreFilter === key;
+      const cells = shown ? `<p class="al-zone">${label}</p><div class="al-cells">${CORE_NODES.filter(n => n.ring === key).map(n => cardHtml(n)).join('')}</div>` : '';
+      return `<div class="al-ring" style="--ring:${color}">${inner}${cells}</div>`;
+    };
+    const core = `<details class="al-card al-core" style="--tone:var(--heat)">
+      <summary><span class="tile"><svg viewBox="-24.4 -33.5 454.7 626.1" width="42" height="58" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${SHARK_D}"/></svg></span><span class="al-title">TIDED core</span><span class="al-lines">One static binary, CGO_ENABLED=0</span></summary>
+      <div class="al-more">${detailHtml(nucleus)}</div>
+    </details>`;
+    listEl.innerHTML = ring('plugins', 'RING 3 · PLUGINS, CONTRACTS &amp; PEERS', 'var(--fresh)',
+      ring('engines', 'RING 2 · ENGINES', 'var(--plum-hi)',
+        ring('core', 'RING 1 · SUBSTRATE', 'var(--heat)', core)));
+  }
+
+  function listWorkflow(wf) {
+    const step = Object.fromEntries(wf.nodes.map(n => [n.id, n.step]));
+    let before = null;
+    listZones(wf.zones, wf.nodes, nodes => `<div class="al-steps">${nodes.map(n => {
+      const into = wf.edges.filter(e => e.to === n.id).map(e => {
+        const from = e.from === before ? '' : `from ${step[e.from]}${e.label ? ' · ' : ''}`;
+        return `<span style="--tone:${e.color}"><b>↓</b> ${from}${esc(e.label || '')}</span>`;
+      }).join('');
+      before = n.id;
+      return (into ? `<div class="al-flow">${into}</div>` : '') + cardHtml(n);
+    }).join('')}</div>`);
+  }
+
   function renderRepos() {
     pillsEl.innerHTML = '';
     statusEl.textContent = '6 of the 7 public repositories + composable Graphula peers + the DR-003 line between open source and the paid plans.';
@@ -1245,6 +1370,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
       <span class="arch-leg"><span class="arch-dot" style="background:var(--fresh)"></span>Plugins &amp; Agents</span>
       <span class="arch-leg"><span class="arch-dot" style="background:var(--coral)"></span>Paid plans</span>
     `;
+    listRepos();
     drawZones(REPO_ZONES);
     const byId = Object.fromEntries(REPO_NODES.map(n => [n.id, n]));
     drawEdges(REPO_EDGES, byId);
@@ -1317,6 +1443,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     };
     nuc.addEventListener('click', () => { state.selectedId = 'nucleus'; renderDetail(nucDetail); render(); });
     svg.appendChild(nuc);
+    listCore(nucDetail);
 
     placed.forEach(n => drawCard(n, renderDetail));
     const cur = placed.find(n => n.id === state.selectedId);
@@ -1338,6 +1465,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     statusEl.textContent = wf.status;
     legendEl.innerHTML = '';
 
+    listWorkflow(wf);
     drawZones(wf.zones);
     const byId = Object.fromEntries(wf.nodes.map(n => [n.id, n]));
     drawEdges(wf.edges, byId);
