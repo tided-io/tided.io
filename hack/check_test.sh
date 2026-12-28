@@ -76,6 +76,18 @@ fresh
 edit index.html 's#<a href="compare/">Compare the plans#<a href="/">Compare the plans#'
 accepts
 
+name='two links of a shared block on one line'
+fresh
+for page in index compare/index open-source/index map/index bot/index; do
+  edit "$page.html" '/site-header:start/,/site-header:end/{
+/>Product<\/a>$/{
+N
+s/\n *//
+}
+}'
+done
+accepts
+
 name='a broken link that is commented out'
 fresh
 edit bot/index.html 's#<main id="main">#&<!-- <a href="../nowhere/">Nowhere</a> -->#'
