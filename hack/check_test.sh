@@ -154,11 +154,22 @@ fresh
 edit bot/index.html 's#<a href="../compare/">Compare plans</a>#<a href="../compare/" aria-current="location">Compare plans</a>#'
 refuses 'bot/index.html: the site-header block has an aria-current that is neither "page" nor "true"'
 
+name='two links marked current on one line'
+fresh
+edit bot/index.html 's#<a href="../open-source/" aria-current="true">Open source</a>#&<a href="../compare/" aria-current="page">Compare plans</a>#'
+refuses 'bot/index.html: the site-header block marks 2 links as current'
+
 name='the wrong link marked current'
 fresh
 edit compare/index.html 's#<a href="../compare/" aria-current="page">Compare plans</a>#<a href="../compare/">Compare plans</a>#'
 edit compare/index.html 's#<a href="../">Product</a>#<a href="../" aria-current="page">Product</a>#'
 refuses 'compare/index.html: the site-header block marks the wrong link as current, expected ./compare/'
+
+name='the home page marking a link other than its own'
+fresh
+edit index.html '/site-header:start/,/site-header:end/s#<a href="./" aria-current="page">Product</a>#<a href="./">Product</a>#'
+edit index.html '/site-header:start/,/site-header:end/s#<a href="./compare/">Compare plans</a>#<a href="./compare/" aria-current="page">Compare plans</a>#'
+refuses 'index.html: the site-header block marks the wrong link as current, expected ./'
 
 name='the wrong strip link marked current'
 fresh
@@ -169,6 +180,11 @@ refuses 'map/index.html: the os-strip block marks the wrong link as current, exp
 name='the shared stylesheet not loaded'
 fresh
 edit bot/index.html 's#<link rel="stylesheet" href="../assets/site.css">##'
+refuses 'bot/index.html does not load assets/site.css'
+
+name='the shared stylesheet loaded from another site'
+fresh
+edit bot/index.html 's#<link rel="stylesheet" href="../assets/site.css">#<link rel="stylesheet" href="https://example.org/assets/site.css">#'
 refuses 'bot/index.html does not load assets/site.css'
 
 name='the shared stylesheet commented out'
@@ -244,6 +260,11 @@ name='a link to a section that does not exist'
 fresh
 edit open-source/index.html 's#<section id="agents">#<section id="agentz">#'
 refuses 'link ../open-source/#agents has no id="agents"'
+
+name='a link to a section of the same page that does not exist'
+fresh
+edit index.html 's#href="\#example"#href="\#exampel"#'
+refuses 'index.html: link #exampel has no id="exampel"'
 
 name='a link to a section that is commented out'
 fresh
