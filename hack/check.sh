@@ -1,12 +1,13 @@
 #!/bin/sh
-# check.sh: the one gate for this site. It needs a POSIX shell, awk, sed, grep, cmp, diff and find.
+# check.sh: the one gate for this site. It needs a POSIX shell and the standard Unix tools.
 #
 #   sh hack/check.sh
 #
 # The pages are static files with no build step, so nothing renders the site header, the
 # open-source strip and the footer from one source. This script keeps them the same. It fails when
-#   - an HTML file is not listed below, so a new page cannot ship without the shared header;
-#   - a page's copy of a shared block is missing or differs from the other pages' copies;
+#   - an .html file is not listed below: a new page is added here, and the rules then hold for it;
+#   - a listed page's copy of a shared block is missing, reads differently from the other pages'
+#     copies or has a link that leads somewhere else;
 #   - a block marks no link, more than one link or the wrong link as the current page;
 #   - a page does not load the shared stylesheet and script, or has no id="main" for the skip link;
 #   - a local link, or a link to a section, leads nowhere.
@@ -30,14 +31,37 @@ trap 'rm -rf "$tmp"' EXIT
 fail=0
 bad() { printf 'check: %s\n' "$*" >&2; fail=1; }
 
-# raw FILE NAME prints the lines between <!-- NAME:start --> and <!-- NAME:end -->, with every
-# link written from the site root, so the home page's copy and a sub-page's copy read the same.
+# place(dir, link), for awk: where a local LINK on a page in the folder DIR leads, written from the
+# site root. The home page's "./" and a sub-page's "../" then read the same, and a "./" that leads
+# a sub-page back to itself does not.
+PLACE='
+  function place(dir, link,    n, i, k, step, kept, out) {
+    if (link ~ /^([A-Za-z]+:|#)/) return link
+    n = split(link ~ /^\// ? "." link : dir "/" link, step, "/")
+    for (i = 1; i <= n; i++) {
+      if (step[i] == ".") continue
+      if (step[i] == "..") { if (k > 0) k--; continue }
+      kept[++k] = step[i]
+    }
+    out = "."
+    for (i = 1; i <= k; i++) out = out "/" kept[i]
+    return out
+  }'
+
+# raw FILE NAME prints the lines between <!-- NAME:start --> and <!-- NAME:end -->, with every link
+# written as the place it leads to.
 raw() {
-  awk -v s="<!-- ${2}:start -->" -v e="<!-- ${2}:end -->" '
+  awk -v s="<!-- ${2}:start -->" -v e="<!-- ${2}:end -->" -v dir="$(dirname "$1")" "$PLACE"'
+    function placed(line,    out) {
+      while (match(line, /href="[^"]*"/)) {
+        out = out substr(line, 1, RSTART + 5) place(dir, substr(line, RSTART + 6, RLENGTH - 7)) "\""
+        line = substr(line, RSTART + RLENGTH)
+      }
+      return out line
+    }
     index($0, e) { on = 0 }
-    on
-    index($0, s) { on = 1 }' "$1" |
-    sed -e 's#href="\.\./#href="./#g'
+    on { print placed($0) }
+    index($0, s) { on = 1 }' "$1"
 }
 # block FILE NAME is raw without the one thing that differs by page: which link is current.
 block() { raw "$1" "$2" | sed -e 's# aria-current="[a-z]*"##g'; }

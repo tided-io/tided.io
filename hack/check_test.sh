@@ -64,6 +64,20 @@ fresh
 edit bot/index.html 's#<a href="../open-source/\#agents">Agents</a>##'
 refuses 'bot/index.html: the os-strip block differs'
 
+name='a home link on a sub-page written as the home page writes it'
+fresh
+edit bot/index.html 's#<a href="../">Product</a>#<a href="./">Product</a>#'
+refuses 'bot/index.html: the site-header block differs'
+
+name='the home page header pasted into a sub-page'
+fresh
+sed -n '/<!-- site-header:start -->/,/<!-- site-header:end -->/p' "$site/index.html" > "$tmp/home-header"
+edit map/index.html "/<!-- site-header:start -->/,/<!-- site-header:end -->/{
+/<!-- site-header:start -->/r $tmp/home-header
+d
+}"
+refuses 'map/index.html: the site-header block differs'
+
 name='a footer link renamed on one page'
 fresh
 edit compare/index.html 's#<a href="../compare/">Compare plans</a>#<a href="../compare/">Compare tiers</a>#'
