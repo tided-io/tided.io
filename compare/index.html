@@ -306,7 +306,7 @@
         <div class="legend">
           <span class="leg-item"><span class="leg-dot" style="background:#7fcf8e"></span>Open Source (Apache-2.0 · Live Today)</span>
           <span class="leg-item"><span class="leg-dot" style="background:#f28a4a"></span>Pro &amp; Premium Add-ons (Planned)</span>
-          <span class="leg-item"><span class="leg-dot" style="background:#dfa6eb"></span>Enterprise &amp; OEM Witnessing (Planned)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#dfa6eb"></span>Enterprise &amp; OEM (Planned)</span>
         </div>
         <span>Click any node to inspect what's open vs. commercial</span>
       </div>
@@ -372,42 +372,42 @@ const TIERS = {
   pro: {
     pillBg: "rgba(242,138,74,0.18)", pillFg: "#f28a4a", pillBorder: "rgba(242,138,74,0.5)",
     pillText: "PRO & PREMIUM · PLANNED",
-    sub: "Same open core underneath — adds calm Mac UX, hard-target deep spidering & curated packs",
+    sub: "The same open core underneath, with a Mac app, deeper reach and sources kept up for you",
     kicker: "PRO & PREMIUM · LAYERED ON OPEN CORE",
     kickerCol: "var(--heat)",
-    title: "Zero-terminal Mac UX, hard targets & curated freshness.",
-    desc: "Never fork or rewrite your tided.toml. Snap on the native Mac workbench, deep forked-chain spider, and curated living topic packs over the exact same open contracts.",
+    title: "A Mac app, deeper reach and sources kept up for you.",
+    desc: "Your tided.toml stays as it is. A paid plan adds a Mac app, deeper discovery and maintained source packs over the same open contracts.",
     diffHeading: "WHAT UNLOCKS ABOVE OPEN SOURCE",
     diffs: [
-      ["pro", "Space-Ocean Mac Workbench:", "Visual Tide Table, diff triage, point-and-click lens & Graphula cliff tuning."],
-      ["pro", "Deep Spider & Fork Hunter:", "Active XHR/GraphQL API discovery, JS bundle routes, mobile/headed lenses & fork-chain diff."],
-      ["pro", "Curated Living Packs & Harnesses:", "Maintained domain packs & turnkey local Qwen/Gemma harnesses executed on your machine."],
+      ["pro", "Mac app:", "Shows every source, when it was checked and what changed."],
+      ["pro", "Deeper discovery:", "For sites a plain fetch cannot read."],
+      ["pro", "Source packs:", "Maintained packs and tested local-model setups, run on your machine."],
     ],
     cta: "Start on Open Source Today →",
     ctaHref: "https://tided.io/open-source/",
-    ctaNote: "Commercial desktop workbench, deep spider & packs are in development",
+    ctaNote: "In development. Nothing is on sale yet.",
     coreAura: "#f28a4a",
-    coreTag: "CORE + PRO SPIDER",
+    coreTag: "CORE + PRO ADD-ONS",
   },
   enterprise: {
     pillBg: "rgba(223,166,235,0.18)", pillFg: "#dfa6eb", pillBorder: "rgba(223,166,235,0.55)",
     pillText: "ENTERPRISE & OEM · PLANNED",
-    sub: "360° multi-vantage witnessing, cryptographic corpus proof & shared fleet governance",
-    kicker: "ENTERPRISE & OEM · FULL 360° STEREO",
+    sub: "For teams that share sources and need controls",
+    kicker: "ENTERPRISE & OEM · FOR TEAMS",
     kickerCol: "var(--plum-hi)",
-    title: "Multi-vantage witnessing, corpus attestation & team fleets.",
-    desc: "Every optical lens fires simultaneously across geo, mobile, and headed vantages — feeding a shared team truth plane with SSO/RBAC, mTLS pools, and cryptographic lineage.",
+    title: "Shared sources, sign-on and checks from more than one location.",
+    desc: "One shared server for a team's agents, with single sign-on, roles and an audit trail. Checks from more than one location, and licences for vendors.",
     diffHeading: "WHAT UNLOCKS AT ENTERPRISE SCALE",
     diffs: [
-      ["ent", "Geo-Vantage Witnessing:", "Compare regional & residential branches side-by-side to catch geo-cloaking and redirects."],
-      ["ent", "AI-Corpus Fidelity & Lineage:", "Cryptographic attestation and fleet-wide Living Surface Catalog tracking moves & supersessions."],
-      ["ent", "Shared Fleet & OEM Layer:", "Shared team MCP server, SSO/RBAC, corporate proxy/mTLS pools & OEM spider licensing."],
+      ["ent", "Shared team server:", "One server for a team's agents."],
+      ["ent", "Sign-on, roles and audit:", "Single sign-on, roles and an audit trail."],
+      ["ent", "More than one location:", "Checks from several places, and licences for vendors."],
     ],
     cta: "Explore Open Contracts & Design ↗",
     ctaHref: "https://github.com/tided-io/tided/blob/main/docs/decisions/DR-003-open-source-scope-and-contracts.md",
     ctaNote: "Built strictly over open wire contracts (DR-003) · Planned",
     coreAura: "#dfa6eb",
-    coreTag: "360° FLEET WITNESS",
+    coreTag: "CORE + TEAM LAYER",
   }
 };
 
@@ -416,8 +416,8 @@ const TARGETS = [
   { id: "t-docs",   label: "Docs, Feeds & APIs",  sub: "HTML · RSS · 304 ETag",     x: 92, y: 112, minTier: "open",       lensId: "l-http" },
   { id: "t-moved",  label: "Thin SPAs & 404s",    sub: "Healed feeds & relocations",x: 92, y: 214, minTier: "open",       lensId: "l-heal" },
   { id: "t-vault",  label: "Local Vault & Repos", sub: "Folders & markdown trees",  x: 92, y: 316, minTier: "open",       lensId: "l-vault" },
-  { id: "t-js",     label: "Mobile & XHR Apps",   sub: "Hydrated DOM & API forks",  x: 92, y: 418, minTier: "pro",        lensId: "l-mobile" },
-  { id: "t-geo",    label: "Geo-Forked Reality",  sub: "Regional pricing & cloaks", x: 92, y: 520, minTier: "enterprise", lensId: "l-geo" },
+  { id: "t-hard",   label: "Hard-to-read sites",  sub: "Beyond a plain fetch",      x: 92, y: 418, minTier: "pro",        lensId: "l-deep" },
+  { id: "t-region", label: "Regional pages",      sub: "Differ by location",        x: 92, y: 520, minTier: "enterprise", lensId: "l-places" },
 ];
 
 // Constellation nodes around the compact jewel Hammerhead Core
@@ -429,26 +429,26 @@ const NODES = [
     desc: "Included in Open Source: cracks thin JS shells down to official RSS/sitemaps, recovers 404 moves, and supports BYOK seed search." },
   { id: "l-vault",  cat: "lens", tier: "open",       label: "Local Folder Lens",  sub: "Vaults & repos",    x: 254, y: 316, cone: "coneGreen", color: "#7fcf8e", targetId: "t-vault",
     desc: "Included in Open Source: watches local directories and checked-in docs under the exact same freshness & SHA-256 contract." },
-  { id: "l-mobile", cat: "lens", tier: "pro",        label: "Mobile & XHR Lens",  sub: "Headed + API tap",  x: 258, y: 418, cone: "coneHeat",  color: "#f28a4a", targetId: "t-js",
-    desc: "Pro & Premium (Planned): active headed browser + mobile UA & live XHR/GraphQL API discovery for hostile JS apps." },
-  { id: "l-geo",    cat: "lens", tier: "enterprise", label: "Geo Vantage Lens",   sub: "Multi-region mesh", x: 266, y: 520, cone: "coneAmber", color: "#e6b85c", targetId: "t-geo",
-    desc: "Enterprise Witnessing (Planned): simultaneous multi-region & residential egress lenses revealing geo-fenced content and forked redirects." },
+  { id: "l-deep",   cat: "lens", tier: "pro",        label: "Deeper discovery",   sub: "For harder sites",  x: 258, y: 418, cone: "coneHeat",  color: "#f28a4a", targetId: "t-hard",
+    desc: "Pro & Premium (Planned): deeper discovery for sites a plain fetch cannot read." },
+  { id: "l-places", cat: "lens", tier: "enterprise", label: "Several locations",  sub: "By region",         x: 266, y: 520, cone: "coneAmber", color: "#e6b85c", targetId: "t-region",
+    desc: "Enterprise (Planned): checks from more than one location, for pages that differ by region." },
 
   // Top Arc: Pluggable Acquisition Drivers & Policy
   { id: "d-http",   cat: "driver", tier: "open", label: "fetch-worker",    sub: "Isolated Go HTTP",  x: 506, y: 76,  color: "#7fcf8e",
     desc: "Included in Open Source: stripped-environment subprocess with zero access to $TIDED_HOME or search keys." },
   { id: "d-cdp",    cat: "driver", tier: "open", label: "Driver Seam",     sub: "Chrome · Rust CDP", x: 662, y: 76,  color: "#7fcf8e",
     desc: "Included in Open Source: open JSON subprocess protocol (tided-driver-<slug>) for Chrome, Playwright, or Rust/Zig CDP browsers." },
-  { id: "d-spider", cat: "driver", tier: "pro",  label: "Deep Spider",     sub: "Fork-chain hunter", x: 818, y: 76,  color: "#f28a4a",
-    desc: "Pro & Premium (Planned): proprietary deep spider, JS bundle route extractor, and multi-hop forked redirect hunter speaking open worker JSON." },
+  { id: "d-paid",   cat: "driver", tier: "pro",  label: "Paid driver",     sub: "Open contract",     x: 818, y: 76,  color: "#f28a4a",
+    desc: "Pro & Premium (Planned): a paid fetch driver for harder sites. It speaks the same open worker JSON as every other driver." },
 
-  // Upper-Right Cluster: Gates & Deep Tools
+  // Upper-Right Cluster: Gates & Tools
   { id: "t-gate",   cat: "tool", tier: "open",       label: "Graphula Gate",    sub: "probe | tided gate", x: 786, y: 186, color: "#7fcf8e",
     desc: "Included in Open Source: exports null-honest JSONL features and pipes straight into deterministic 3-valued Graphula escalation rules." },
-  { id: "t-fork",   cat: "tool", tier: "pro",        label: "Fork-Chain Diff",  sub: "Visual triage + packs", x: 806, y: 280, color: "#f28a4a",
-    desc: "Pro & Premium (Planned): maintained Graphula policy packs and visual structural diff triage across multi-hop redirect forks." },
-  { id: "t-attest", cat: "tool", tier: "enterprise", label: "Corpus Attest",    sub: "Lineage & witnessing", x: 786, y: 374, color: "#dfa6eb",
-    desc: "Enterprise (Planned): cryptographic AI-corpus fidelity attestation and fleet-wide Living Surface Document Lineage Graph." },
+  { id: "t-review", cat: "tool", tier: "pro",        label: "Change review",    sub: "In the Mac app",        x: 806, y: 280, color: "#f28a4a",
+    desc: "Pro & Premium (Planned): review what changed between checks in the Mac app." },
+  { id: "t-audit",  cat: "tool", tier: "enterprise", label: "Audit trail",      sub: "For teams",            x: 786, y: 374, color: "#dfa6eb",
+    desc: "Enterprise (Planned): an audit trail for a team's shared sources." },
 
   // Bottom Arc: Composable HTML5 Structural Parsers (ALL OPEN SOURCE!)
   { id: "p-text",   cat: "parser", tier: "open", label: "Text & Spans",   sub: "Byte-span HTML5", x: 506, y: 526, color: "#7fcf8e",
@@ -458,15 +458,15 @@ const NODES = [
   { id: "p-js",     cat: "parser", tier: "open", label: "JS Hints & Raw", sub: "Static api_hints", x: 818, y: 526, color: "#7fcf8e",
     desc: "Included in Open Source: non-executing JS lexical scanner for literal API routes, JSON-LD blocks, and SHA-256 raw packages." },
 
-  // Far-Right Column: Truth Plane, UX & Living Intelligence
+  // Far-Right Column: outputs
   { id: "o-mcp",    cat: "output", tier: "open",       label: "Read-Only MCP",    sub: "SKILL.md · CLI",     x: 1022, y: 146, color: "#7fcf8e",
     desc: "Included in Open Source: compile-time isolated stdio MCP server + portable SKILL.md for Claude Code, Codex, Antigravity & local HF models." },
-  { id: "o-ui",     cat: "output", tier: "pro",        label: "Mac Workbench",    sub: "Space-Ocean UI",     x: 1022, y: 256, color: "#f28a4a",
-    desc: "Pro & Premium (Planned): calm native macOS desktop workbench over your local open daemon — visual Tide Table, diffs, zero TOML." },
-  { id: "o-packs",  cat: "output", tier: "pro",        label: "Living Packs + AI",sub: "Curated + Qwen/Gemma", x: 1022, y: 366, color: "#f28a4a",
-    desc: "Pro / Subscription (Planned): curated living domain source packs + tuned local Qwen/Gemma harnesses executed cleanly on your machine." },
-  { id: "o-fleet",  cat: "output", tier: "enterprise", label: "Team Fleet MCP",   sub: "SSO · RBAC · mTLS",  x: 1022, y: 476, color: "#dfa6eb",
-    desc: "Enterprise (Planned): shared team grounding server, SSO/RBAC, compliance audit logs, corporate proxy/mTLS pools & OEM integration." },
+  { id: "o-ui",     cat: "output", tier: "pro",        label: "Mac app",          sub: "Every source",       x: 1022, y: 256, color: "#f28a4a",
+    desc: "Pro & Premium (Planned): a Mac app over your local open engine. It shows every source, when it was checked and what changed." },
+  { id: "o-packs",  cat: "output", tier: "pro",        label: "Source packs",     sub: "Maintained",           x: 1022, y: 366, color: "#f28a4a",
+    desc: "Pro & Premium (Planned): maintained source packs and tested local-model setups, run on your machine." },
+  { id: "o-team",   cat: "output", tier: "enterprise", label: "Team server",      sub: "Sign-on, roles",     x: 1022, y: 476, color: "#dfa6eb",
+    desc: "Enterprise (Planned): one shared server for a team's agents, with single sign-on and roles. Licences for vendors." },
 ];
 
 const MOODS = {
