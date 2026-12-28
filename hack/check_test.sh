@@ -270,6 +270,11 @@ fresh
 edit open-source/architecture/index.html 's#content="0;url=../\#architecture"#content="0;url=../\#architectura"#'
 refuses 'open-source/architecture/index.html: link ../#architectura has no id="architectura"'
 
+name='a redirect whose refresh tag names no page'
+fresh
+edit open-source/architecture/index.html 's#content="0;url=../\#architecture"#content="0"#'
+refuses 'open-source/architecture/index.html has no refresh tag that names the page it opens'
+
 name='a redirect without a refresh tag'
 fresh
 edit open-source/architecture/index.html 's#<meta http-equiv="refresh"[^>]*>##'

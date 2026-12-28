@@ -173,7 +173,7 @@ while IFS= read -r f; do
   page=$tmp/live/$f
   {
     grep -o -E "(href|src)=(\"[^\"]*\"|'[^']*')" "$page" | sed -E "s/^(href|src)=//; s/^[\"']//; s/[\"']\$//"
-    grep -o -E '<meta http-equiv="refresh" content="[^"]*"' "$page" | sed -E 's/^.*url=//; s/"$//'
+    grep -o -E '<meta http-equiv="refresh" content="[^"]*url=[^"]*"' "$page" | sed -E 's/^.*url=//; s/"$//'
     grep -o -E "['\"]\.\.?/[^'\"]*['\"]" "$page" | sed -E "s/^['\"]//; s/['\"]\$//"
   } | sort -u | awk -v self="$f" -v dir="$(dirname "$f")" "$PLACE"'
     /^$/ || /^(https?|mailto|data):/ || /\$\{/ { next }
