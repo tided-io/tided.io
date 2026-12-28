@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +9,7 @@
 <meta name="description" content="One open core, three plans. An interactive diagram of what TIDED open source (Apache-2.0, free today) includes and what Premium (in development) and Enterprise (planned) add on the same engine." />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" />
 <link rel="stylesheet" href="../assets/site.css" />
+<!-- The page is dark until a script says otherwise, so the header starts dark too. site.js then applies the visitor's theme. -->
 <script src="../assets/site.js"></script>
 <style>
   :root {
@@ -197,6 +198,8 @@
   .cta-more:empty { display: none; }
   .cta-more a { color: var(--plum-hi); text-underline-offset: 3px; }
   .cta-note { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center; }
+  .no-script { margin: 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); font-size: 14px; }
+  .no-script a { color: var(--plum-hi); text-underline-offset: 3px; }
 
   /* On a phone the diagram keeps its shape and the plan's story follows right under it. */
   @media (max-width: 760px) {
@@ -215,6 +218,7 @@
     .tier-btn .dot { display: none; }
   }
 </style>
+<noscript><style>.grid { display: none; }</style></noscript>
 </head>
 <body data-mood="plum">
 <script>(function(m){document.documentElement.dataset.mood=m;document.body.dataset.mood=m})(window.tidedTheme&&tidedTheme.effective()==='light'?'porcelain':'plum')</script>
@@ -262,6 +266,8 @@
       <button class="btn-sweep" id="btnSweep">▶ Send Tide Sweep</button>
     </div>
   </div>
+
+  <noscript><p class="no-script">The diagram needs scripts. What each plan adds and costs is listed under <a href="../#pricing">Pricing</a>.</p></noscript>
 
   <div class="grid">
     <!-- Left: Interactive Space-Ocean Core Constellation -->
