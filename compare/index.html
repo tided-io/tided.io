@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TIDED — Open Source vs. Pro &amp; Enterprise Interactive Core</title>
+<title>TIDED — Compare plans: open source, Premium and Enterprise</title>
 <link rel="icon" href="../brand/favicon.ico" sizes="32x32" />
 <link rel="icon" href="../brand/hammerhead.svg" type="image/svg+xml" />
-<meta name="description" content="Interactive Space-Ocean visualization comparing TIDED Open Source (Apache-2.0) with planned Pro & Premium and Enterprise tiers on the exact same modular core." />
+<meta name="description" content="One open core, three plans. An interactive diagram of what TIDED open source (Apache-2.0, free today) includes and what Premium (in development) and Enterprise (planned) add on the same engine." />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500;700&amp;display=swap" />
 <link rel="stylesheet" href="../assets/site.css" />
 <script src="../assets/site.js"></script>
@@ -223,13 +223,13 @@
       <p class="brand-p">One open core, three plans. Switch plans to see what lights up around the same open-source engine. Open source is free today, Premium is in development and Enterprise is planned.</p>
     </div>
 
-    <!-- Primary Marketing Tier Switcher -->
-    <div class="tier-switch" id="tierSwitch" role="tablist" aria-label="TIDED edition">
+    <!-- Plan switcher -->
+    <div class="tier-switch" id="tierSwitch" role="tablist" aria-label="TIDED plan">
       <button class="tier-btn active" data-tier="open" role="tab" aria-selected="true">
-        <span class="dot" style="background:#7fcf8e"></span>Open Source
+        <span class="dot" style="background:#7fcf8e"></span>Open source
       </button>
       <button class="tier-btn" data-tier="pro" role="tab" aria-selected="false">
-        <span class="dot" style="background:#f28a4a"></span>Pro &amp; Premium
+        <span class="dot" style="background:#f28a4a"></span>Premium
       </button>
       <button class="tier-btn" data-tier="enterprise" role="tab" aria-selected="false">
         <span class="dot" style="background:#dfa6eb"></span>Enterprise
@@ -255,7 +255,7 @@
       <div class="ocean-stage">
         <div class="ocean-inner">
           <canvas id="spaceCanvas"></canvas>
-          <svg id="constellation" viewBox="0 0 1160 620" role="img" aria-label="TIDED Open Source versus Pro and Enterprise core constellation">
+          <svg id="constellation" viewBox="0 0 1160 620" role="img" aria-label="TIDED open source, Premium and Enterprise around the same core">
             <defs>
               <linearGradient id="plumTile" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#75446f" />
@@ -304,11 +304,11 @@
 
       <div class="ocean-foot">
         <div class="legend">
-          <span class="leg-item"><span class="leg-dot" style="background:#7fcf8e"></span>Open Source (Apache-2.0 · Live Today)</span>
-          <span class="leg-item"><span class="leg-dot" style="background:#f28a4a"></span>Pro &amp; Premium Add-ons (Planned)</span>
-          <span class="leg-item"><span class="leg-dot" style="background:#dfa6eb"></span>Enterprise &amp; OEM (Planned)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#7fcf8e"></span>Open source (Apache-2.0 · free today)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#f28a4a"></span>Premium (in development)</span>
+          <span class="leg-item"><span class="leg-dot" style="background:#dfa6eb"></span>Enterprise (planned)</span>
         </div>
-        <span>Click any node to inspect what's open vs. commercial</span>
+        <span>Click any node to see which plan it belongs to</span>
       </div>
     </section>
 
@@ -326,13 +326,13 @@
       </div>
 
       <div class="diff-box">
-        <div class="sec-h" id="diffHeading">WHAT LIGHTS UP IN THIS TIER</div>
+        <div class="sec-h" id="diffHeading">WHAT LIGHTS UP IN THIS PLAN</div>
         <ul class="diff-list" id="diffList"></ul>
       </div>
 
       <div class="node-card" id="nodeInspector">
         <div class="nc-title"><span id="niName">Select any node</span><span class="badge-mini b-open" id="niBadge">OPEN</span></div>
-        <div class="nc-body" id="niBody">Click any lens, driver, parser, tool, or output node on the canvas to see how it fits into the Open Source core vs. Pro &amp; Enterprise layers.</div>
+        <div class="nc-body" id="niBody">Click any lens, driver, parser, tool or output node on the canvas to see whether it is part of open source, Premium or Enterprise.</div>
       </div>
 
       <div class="cta-bar">
@@ -387,13 +387,13 @@ const TIERS = {
   },
   pro: {
     pillBg: "rgba(242,138,74,0.18)", pillFg: "#f28a4a", pillBorder: "rgba(242,138,74,0.5)",
-    pillText: "PRO & PREMIUM · PLANNED",
+    pillText: "PREMIUM · IN DEVELOPMENT",
     sub: "The same open core underneath, with a Mac app, deeper reach and sources kept up for you",
-    kicker: "PRO & PREMIUM · LAYERED ON OPEN CORE",
+    kicker: "PREMIUM · LAYERED ON THE OPEN CORE",
     kickerCol: "var(--heat)",
     title: "A Mac app, deeper reach and sources kept up for you.",
     desc: "Your tided.toml stays as it is. A paid plan adds a Mac app, deeper discovery and maintained source packs over the same open contracts.",
-    diffHeading: "WHAT UNLOCKS ABOVE OPEN SOURCE",
+    diffHeading: "WHAT PREMIUM ADDS",
     diffs: [
       ["pro", "Mac app:", "Shows every source, when it was checked and what changed."],
       ["pro", "Deeper discovery:", "For sites a plain fetch cannot read."],
@@ -403,17 +403,17 @@ const TIERS = {
     ctaHref: "https://tided.io/open-source/",
     ctaNote: "In development. Nothing is on sale yet.",
     coreAura: "#f28a4a",
-    coreTag: "CORE + PRO ADD-ONS",
+    coreTag: "CORE + PREMIUM",
   },
   enterprise: {
     pillBg: "rgba(223,166,235,0.18)", pillFg: "#dfa6eb", pillBorder: "rgba(223,166,235,0.55)",
-    pillText: "ENTERPRISE & OEM · PLANNED",
+    pillText: "ENTERPRISE · PLANNED",
     sub: "For teams that share sources and need controls",
-    kicker: "ENTERPRISE & OEM · FOR TEAMS",
+    kicker: "ENTERPRISE · FOR TEAMS",
     kickerCol: "var(--plum-hi)",
     title: "Shared sources, sign-on and checks from more than one location.",
     desc: "One shared server for a team's agents, with single sign-on, roles and an audit trail. Checks from more than one location, and licences for vendors.",
-    diffHeading: "WHAT UNLOCKS AT ENTERPRISE SCALE",
+    diffHeading: "WHAT ENTERPRISE ADDS",
     diffs: [
       ["ent", "Shared team server:", "One server for a team's agents."],
       ["ent", "Sign-on, roles and audit:", "Single sign-on, roles and an audit trail."],
@@ -446,9 +446,9 @@ const NODES = [
   { id: "l-vault",  cat: "lens", tier: "open",       label: "Local Folder Lens",  sub: "Vaults & repos",    x: 254, y: 316, cone: "coneGreen", color: "#7fcf8e", targetId: "t-vault",
     desc: "Included in Open Source: watches local directories and checked-in docs under the exact same freshness & SHA-256 contract." },
   { id: "l-deep",   cat: "lens", tier: "pro",        label: "Deeper discovery",   sub: "For harder sites",  x: 258, y: 418, cone: "coneHeat",  color: "#f28a4a", targetId: "t-hard",
-    desc: "Pro & Premium (Planned): deeper discovery for sites a plain fetch cannot read." },
+    desc: "Premium (planned): deeper discovery for sites a plain fetch cannot read." },
   { id: "l-places", cat: "lens", tier: "enterprise", label: "Several locations",  sub: "By region",         x: 266, y: 520, cone: "coneAmber", color: "#e6b85c", targetId: "t-region",
-    desc: "Enterprise (Planned): checks from more than one location, for pages that differ by region." },
+    desc: "Enterprise (planned): checks from more than one location, for pages that differ by region." },
 
   // Top Arc: Pluggable Acquisition Drivers & Policy
   { id: "d-http",   cat: "driver", tier: "open", label: "fetch-worker",    sub: "Isolated Go HTTP",  x: 506, y: 76,  color: "#7fcf8e",
@@ -456,15 +456,15 @@ const NODES = [
   { id: "d-cdp",    cat: "driver", tier: "open", label: "Driver Seam",     sub: "Chrome · Rust CDP", x: 662, y: 76,  color: "#7fcf8e",
     desc: "Included in Open Source: open JSON subprocess protocol (tided-driver-<slug>) for Chrome, Playwright, or Rust/Zig CDP browsers." },
   { id: "d-paid",   cat: "driver", tier: "pro",  label: "Paid driver",     sub: "Open contract",     x: 818, y: 76,  color: "#f28a4a",
-    desc: "Pro & Premium (Planned): a paid fetch driver for harder sites. It speaks the same open worker JSON as every other driver." },
+    desc: "Premium (planned): a paid fetch driver for harder sites. It speaks the same open worker JSON as every other driver." },
 
   // Upper-Right Cluster: Gates & Tools
   { id: "t-gate",   cat: "tool", tier: "open",       label: "Graphula Gate",    sub: "probe | tided gate", x: 786, y: 186, color: "#7fcf8e",
     desc: "Included in Open Source: exports null-honest JSONL features and pipes straight into deterministic 3-valued Graphula escalation rules." },
   { id: "t-review", cat: "tool", tier: "pro",        label: "Change review",    sub: "In the Mac app",        x: 806, y: 280, color: "#f28a4a",
-    desc: "Pro & Premium (Planned): review what changed between checks in the Mac app." },
+    desc: "Premium (in development): review what changed between checks in the Mac app." },
   { id: "t-audit",  cat: "tool", tier: "enterprise", label: "Audit trail",      sub: "For teams",            x: 786, y: 374, color: "#dfa6eb",
-    desc: "Enterprise (Planned): an audit trail for a team's shared sources." },
+    desc: "Enterprise (planned): an audit trail for a team's shared sources." },
 
   // Bottom Arc: Composable HTML5 Structural Parsers (ALL OPEN SOURCE!)
   { id: "p-text",   cat: "parser", tier: "open", label: "Text & Spans",   sub: "Byte-span HTML5", x: 506, y: 526, color: "#7fcf8e",
@@ -478,11 +478,11 @@ const NODES = [
   { id: "o-mcp",    cat: "output", tier: "open",       label: "Read-Only MCP",    sub: "SKILL.md · CLI",     x: 1022, y: 146, color: "#7fcf8e",
     desc: "Included in Open Source: compile-time isolated stdio MCP server + portable SKILL.md for Claude Code, Codex, Antigravity & local HF models." },
   { id: "o-ui",     cat: "output", tier: "pro",        label: "Mac app",          sub: "Every source",       x: 1022, y: 256, color: "#f28a4a",
-    desc: "Pro & Premium (Planned): a Mac app over your local open engine. It shows every source, when it was checked and what changed." },
+    desc: "Premium (in development): a Mac app over your local open engine. It shows every source, when it was checked and what changed." },
   { id: "o-packs",  cat: "output", tier: "pro",        label: "Source packs",     sub: "Maintained",           x: 1022, y: 366, color: "#f28a4a",
-    desc: "Pro & Premium (Planned): maintained source packs and tested local-model setups, run on your machine." },
+    desc: "Premium (in development): maintained source packs and tested local-model setups, run on your machine." },
   { id: "o-team",   cat: "output", tier: "enterprise", label: "Team server",      sub: "Sign-on, roles",     x: 1022, y: 476, color: "#dfa6eb",
-    desc: "Enterprise (Planned): one shared server for a team's agents, with single sign-on and roles. Licences for vendors." },
+    desc: "Enterprise (planned): one shared server for a team's agents, with single sign-on and roles. Licences for vendors." },
 ];
 
 const MOODS = {
@@ -619,7 +619,7 @@ function renderConstellation() {
     TARGETS.map(t => {
       const seen = isUnlocked(t.minTier);
       const col = t.minTier === "open" ? "#7fcf8e" : (t.minTier === "pro" ? "#f28a4a" : "#dfa6eb");
-      const lockLabel = t.minTier === "pro" ? "Unlocks in Pro" : "Unlocks in Enterprise";
+      const lockLabel = t.minTier === "pro" ? "Unlocks in Premium" : "Unlocks in Enterprise";
       return `
         <g opacity="${seen ? 1 : 0.36}">
           <rect x="${t.x - 78}" y="${t.y - 25}" width="156" height="50" rx="10"
@@ -664,7 +664,7 @@ function renderConstellation() {
   nl.innerHTML = headers + NODES.map(n => {
     const on = isUnlocked(n.tier);
     const sel = selectedId === n.id;
-    const tierTag = n.tier === "open" ? "OPEN" : (n.tier === "pro" ? "PRO" : "ENT");
+    const tierTag = n.tier === "open" ? "OPEN" : (n.tier === "pro" ? "PREMIUM" : "ENTERPRISE");
 
     if (n.cat === "lens") {
       return `
@@ -693,7 +693,7 @@ function renderConstellation() {
           stroke-dasharray="${on ? "" : "4 4"}" />
         <circle cx="${-w/2 + 12}" cy="-7" r="3.8" fill="${on ? n.color : m.muted}" />
         <text x="${-w/2 + 21}" y="-3" font-size="11.5" font-weight="700" fill="${on ? m.text : m.muted}">${n.label}</text>
-        <text x="${-w/2 + 12}" y="13" font-size="9.8" font-family="ui-monospace,monospace" fill="${on ? m.muted : n.color}">${on ? n.sub : "🔒 " + tierTag + " · " + n.sub}</text>
+        <text x="${-w/2 + 12}" y="13" font-size="9.8" font-family="ui-monospace,monospace" fill="${on ? m.muted : n.color}">${on ? n.sub : "🔒 " + tierTag}</text>
       </g>
     `;
   }).join("");
@@ -731,7 +731,7 @@ function renderSidebar() {
   document.getElementById("diffHeading").textContent = cfg.diffHeading;
   document.getElementById("diffList").innerHTML = cfg.diffs.map(([kind, bold, txt]) => {
     const cls = kind === "open" ? "b-open" : (kind === "pro" ? "b-pro" : "b-ent");
-    const lbl = kind === "open" ? "OPEN" : (kind === "pro" ? "PRO" : "ENT");
+    const lbl = kind === "open" ? "OPEN" : (kind === "pro" ? "PREMIUM" : "ENTERPRISE");
     return `<li><span class="badge-mini ${cls}">${lbl}</span><span><strong>${bold}</strong> ${txt}</span></li>`;
   }).join("");
 
@@ -747,7 +747,7 @@ function renderNodeInspector() {
   document.getElementById("niName").textContent = n.label;
   const b = document.getElementById("niBadge");
   b.className = "badge-mini " + (n.tier === "open" ? "b-open" : (n.tier === "pro" ? "b-pro" : "b-ent"));
-  b.textContent = n.tier === "open" ? "OPEN SOURCE" : (n.tier === "pro" ? "PRO & PREMIUM" : "ENTERPRISE");
+  b.textContent = n.tier === "open" ? "OPEN SOURCE" : (n.tier === "pro" ? "PREMIUM" : "ENTERPRISE");
   document.getElementById("niBody").textContent = n.desc;
 }
 
@@ -817,7 +817,8 @@ window.addEventListener("message", (ev) => {
     renderConstellation();
   }
 });
-const urlTier = urlParams.get("tier");
+// ?tier=premium is the plan's public name; "pro" is the key older links use.
+const urlTier = urlParams.get("tier") === "premium" ? "pro" : urlParams.get("tier");
 if (urlTier && TIERS[urlTier]) {
   currentTier = urlTier;
   document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
