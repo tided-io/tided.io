@@ -144,6 +144,11 @@ fresh
 edit compare/index.html 's#<a href="../compare/" aria-current="page">Compare plans</a>#<a href="../compare/" aria-current="false">Compare plans</a>#'
 refuses 'compare/index.html: the site-header block marks 0 links as current'
 
+name='a second link marked in words the pages do not use'
+fresh
+edit bot/index.html 's#<a href="../compare/">Compare plans</a>#<a href="../compare/" aria-current="location">Compare plans</a>#'
+refuses 'bot/index.html: the site-header block has an aria-current that is neither "page" nor "true"'
+
 name='the wrong link marked current'
 fresh
 edit compare/index.html 's#<a href="../compare/" aria-current="page">Compare plans</a>#<a href="../compare/">Compare plans</a>#'

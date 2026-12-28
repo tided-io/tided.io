@@ -8,7 +8,8 @@
 #   - an .html file is not listed below: a new page is added here, and the rules then hold for it;
 #   - a listed page's copy of a shared block is missing, reads differently from the other pages'
 #     copies or has a link that leads somewhere else, or a page carries a block it is not listed with;
-#   - a block marks no link, more than one link or the wrong link as the current page;
+#   - a block marks no link, more than one link or the wrong link as the current page, or marks one
+#     in words the pages do not use for it (the stylesheet draws every aria-current as the current page);
 #   - a page does not load the shared stylesheet and script, or its <main> has no id="main" for the
 #     skip link;
 #   - a redirect does not name the page it opens;
@@ -109,8 +110,11 @@ live() {
 
 # current FILE NAME HREF fails unless the block marks exactly one link as current, the one to HREF.
 current() {
-  raw "$1" "$2" | grep -o -E '<a [^>]*aria-current="(page|true)"[^>]*>' > "$tmp/cur" || true
+  raw "$1" "$2" > "$tmp/raw"
+  grep -o -E '<a [^>]*aria-current="(page|true)"[^>]*>' "$tmp/raw" > "$tmp/cur" || true
   n=$(grep -c '' "$tmp/cur" || true)
+  all=$(grep -o 'aria-current' "$tmp/raw" | grep -c '' || true)
+  [ "$all" = "$n" ] || bad "$1: the $2 block has an aria-current that is neither \"page\" nor \"true\""
   if [ "$n" != 1 ]; then bad "$1: the $2 block marks $n links as current, expected 1"; return; fi
   grep -q -F "href=\"$3\"" "$tmp/cur" ||
     bad "$1: the $2 block marks the wrong link as current, expected $3"
