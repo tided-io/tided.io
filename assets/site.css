@@ -45,7 +45,7 @@ html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
 .gnav-skip:focus{top:12px}
 .gnav a:focus-visible,.gnav button:focus-visible,.gnav-skip:focus-visible,.osbar a:focus-visible,.gfoot a:focus-visible{outline:2px solid var(--gn-focus);outline-offset:3px}
 
-/* the bar: the same four places and one action on every page */
+/* the bar: the same five places and one action on every page */
 .gnav{position:sticky;top:var(--gn-top);z-index:40;flex:none;margin:0;padding:0;border:0;border-radius:0;background:var(--gn-bar);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:var(--gn-ink);font-family:var(--gn-sans);font-size:15px;line-height:1.5;text-align:left}
 .gnav::after{content:"";display:block;height:1px;background:var(--gn-edge)}
 .gnav-in{box-sizing:border-box;max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
@@ -91,19 +91,28 @@ html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
 @media (max-width:900px){
   .osbar-in{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 }
-@media (max-width:760px){
+@media (max-width:860px){
   /* two rows: the first scrolls away with the page, the row of links stays */
   :root{--gn-top:-58px;--gn-stay:45px}
   .gnav-in{flex-wrap:wrap;min-height:0;padding-top:12px;row-gap:2px}
-  .gnav-links{order:3;width:100%;justify-content:space-between;gap:8px}
+  .gnav-links{order:3;width:100%;gap:28px}
   .gnav-links a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;padding:0 2px}
+}
+@media (max-width:760px){
   .osbar-in{gap:0 18px}
   .osbar-tag{padding-right:18px}
   .osbar-tag b{display:none}
   .gfoot-links{margin-left:0}
 }
+@media (max-width:480px){
+  .gnav-links{justify-content:space-between;gap:6px}
+  .gnav-links .gnav-out{display:none}                    /* the open-source page and the footer list it too */
+}
 @media (max-width:400px){
   .gnav-theme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@media (max-width:350px){
+  .gnav-links a{font-size:13.5px;padding:0}
 }
 /* a window this short keeps one row on screen, not two */
 @media (max-height:520px){

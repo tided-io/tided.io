@@ -56,7 +56,7 @@ fi
 
 name='a header link renamed on one page'
 fresh
-edit map/index.html 's#<a href="../compare/">Plans</a>#<a href="../compare/">Pricing</a>#'
+edit map/index.html 's#<a href="../compare/">Compare plans</a>#<a href="../compare/">Plans</a>#'
 refuses 'map/index.html: the site-header block differs'
 
 name='a strip link dropped on one page'
@@ -81,12 +81,12 @@ refuses 'bot/index.html: the site-header block marks 2 links as current'
 
 name='no link marked current'
 fresh
-edit compare/index.html 's#<a href="../compare/" aria-current="page">Plans</a>#<a href="../compare/">Plans</a>#'
+edit compare/index.html 's#<a href="../compare/" aria-current="page">Compare plans</a>#<a href="../compare/">Compare plans</a>#'
 refuses 'compare/index.html: the site-header block marks 0 links as current'
 
 name='the wrong link marked current'
 fresh
-edit compare/index.html 's#<a href="../compare/" aria-current="page">Plans</a>#<a href="../compare/">Plans</a>#'
+edit compare/index.html 's#<a href="../compare/" aria-current="page">Compare plans</a>#<a href="../compare/">Compare plans</a>#'
 edit compare/index.html 's#<a href="../">Product</a>#<a href="../" aria-current="page">Product</a>#'
 refuses 'compare/index.html: the site-header block marks the wrong link as current, expected ./compare/'
 
@@ -133,8 +133,8 @@ refuses 'link ../open-source/#agents has no id="agents"'
 
 name='a broken link in a page script'
 fresh
-edit compare/index.html 's#"\.\./\#premium"#"../\#premiun"#'
-refuses 'compare/index.html: link ../#premiun has no id="premiun"'
+edit compare/index.html 's#"\.\./\#pricing"#"../\#pricinq"#'
+refuses 'compare/index.html: link ../#pricinq has no id="pricinq"'
 
 name='a page added without being listed'
 fresh
