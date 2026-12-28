@@ -117,7 +117,8 @@ current() {
 }
 
 # Every HTML file is a listed page or a listed redirect. $tmp/live holds each one without comments.
-find . -name '*.html' ! -path './.git/*' | sed 's#^\./##' | sort > "$tmp/found"
+find . -type f ! -path './.git/*' > "$tmp/files"
+sed -n 's#^\./\(.*\.html\)$#\1#p' "$tmp/files" | sort > "$tmp/found"
 while IFS= read -r f; do
   listed=no
   case "
@@ -158,36 +159,25 @@ for r in $REDIRECTS; do
     bad "$r has no refresh tag that names the page it opens"
 done
 
-# Every local link resolves to a file, and a link to a section finds that id in the file. Links
-# are read from href and src attributes in either kind of quotes, from a redirect's refresh tag, and
-# from quoted ./ and ../ paths in the pages' scripts. A link built from a template (${...}) is left
-# to the data it reads.
+# Every local link leads to a file of the site, and a link to a section finds that id in the page.
+# Links are read from href and src attributes in either kind of quotes, from a redirect's refresh
+# tag, and from quoted ./ and ../ paths in the pages' scripts. A link built from a template (${...})
+# is left to the data it reads. Files are looked up in the list, letter case included, because the
+# web server tells upper from lower case and a Mac does not.
 while IFS= read -r f; do
-  dir=$(dirname "$f")
   page=$tmp/live/$f
   {
     grep -o -E "(href|src)=(\"[^\"]*\"|'[^']*')" "$page" | sed -E "s/^(href|src)=//; s/^[\"']//; s/[\"']\$//"
     grep -o -E '<meta http-equiv="refresh" content="[^"]*"' "$page" | sed -E 's/^.*url=//; s/"$//'
     grep -o -E "['\"]\.\.?/[^'\"]*['\"]" "$page" | sed -E "s/^['\"]//; s/['\"]\$//"
-  } | sort -u > "$tmp/links"
-  while IFS= read -r link; do
-    # shellcheck disable=SC2016  # the pattern is a literal ${, the start of a template expression
-    case $link in
-      ''|http:*|https:*|mailto:*|data:*|*'${'*|*'<'*) continue ;;
-    esac
-    file=${link%%#*}
-    frag=
-    case $link in *'#'*) frag=${link#*#} ;; esac
-    file=${file%%\?*}
-    case $file in
-      '') target=$f ;;
-      /*) target=${file#/} ;;
-      *)  target=$dir/$file ;;
-    esac
-    case $target in */) target=${target}index.html ;; esac
-    if [ -d "$target" ]; then target=$target/index.html; fi
-    if [ ! -f "$target" ]; then bad "$f: link $link has no file ($target)"; continue; fi
-    [ -n "$frag" ] || continue
+  } | sort -u | awk -v self="$f" -v dir="$(dirname "$f")" "$PLACE"'
+    /^$/ || /^(https?|mailto|data):/ || /\$\{/ { next }
+    { path = $0; sub(/[?#].*/, "", path); print (path == "" ? "./" self : place(dir, path)) "|" $0 }
+  ' > "$tmp/links"
+  while IFS='|' read -r target link; do
+    if [ -d "$target" ]; then target=${target%/}/index.html; fi
+    if ! grep -q -x -F -- "$target" "$tmp/files"; then bad "$f: link $link has no file ($target)"; continue; fi
+    case $link in *'#'?*) frag=${link#*#} ;; *) continue ;; esac
     case $frag in
       *[!A-Za-z0-9_-]*) bad "$f: link $link names a section this check cannot look up"; continue ;;
     esac

@@ -61,6 +61,11 @@ name='the untouched site'
 fresh
 accepts
 
+name='a link to the site root'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="/">Compare the plans#'
+accepts
+
 name='a broken link that is commented out'
 fresh
 edit bot/index.html 's#<main id="main">#&<!-- <a href="../nowhere/">Nowhere</a> -->#'
@@ -184,6 +189,16 @@ name='the same in single quotes'
 fresh
 edit index.html "s#<a href=\"compare/\">Compare the plans#<a href='compair/'>Compare the plans#"
 refuses 'index.html: link compair/ has no file'
+
+name='a link with its last letter missing'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="compar">Compare the plans#'
+refuses 'index.html: link compar has no file (./compar)'
+
+name='a link in the wrong letter case'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="Compare/">Compare the plans#'
+refuses 'index.html: link Compare/ has no file (./Compare/'
 
 name='a link to a section that does not exist'
 fresh
