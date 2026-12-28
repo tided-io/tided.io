@@ -21,6 +21,9 @@
 :root:has(.osbar){--os-stay:45px}
 /* a link to a section, and anything the keyboard moves to, lands below both */
 html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
+/* A control in the bar or the strip is already on screen, above that line. Counted as if it stood
+   just below it, the keyboard reaches it without moving the page. */
+.gnav a,.gnav button,.osbar a{scroll-margin-top:calc(-1*(var(--gn-stay) + var(--os-stay)));scroll-margin-bottom:calc(var(--gn-stay) + var(--os-stay))}
 @media (prefers-reduced-motion:no-preference){ html,.osbar-in{scroll-behavior:smooth} }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --gn-bar:rgba(36,18,38,.92); --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
@@ -97,6 +100,7 @@ html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
 @media (max-width:860px){
   /* two rows: the first scrolls away with the page, the row of links stays */
   :root{--gn-top:-58px;--gn-stay:45px}
+  :root:has(.gnav-mark:focus-visible,.gnav-tools :focus-visible){--gn-top:0px;--gn-stay:103px}  /* the first row is back while the keyboard is on it */
   .gnav-in{flex-wrap:wrap;min-height:0;padding-top:12px;row-gap:2px}
   .gnav-links{order:3;width:100%;gap:28px}
   .gnav-links a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;padding:0 2px}
