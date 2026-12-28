@@ -1200,26 +1200,29 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     svg.appendChild(g);
   }
 
+  // The data is plain text, and some of it names tags such as <lastmod>.
+  const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
   function renderDetail(d) {
     if (!d) return;
     const linksHtml = (d.links && d.links.length)
-      ? `<div class="det-links">${d.links.map(([lbl, href]) => `<a class="det-link" href="${href}">${lbl}</a>`).join('')}</div>`
+      ? `<div class="det-links">${d.links.map(([lbl, href]) => `<a class="det-link" href="${esc(href)}">${esc(lbl)}</a>`).join('')}</div>`
       : '';
     const bulletsHtml = (d.bullets && d.bullets.length)
-      ? `<ul class="det-list">${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+      ? `<ul class="det-list">${d.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`
       : '<p class="det-desc" style="margin:0">Select any connected node to compare boundaries.</p>';
     const cmdHtml = d.cmd
-      ? `<pre class="det-code">${d.cmd.replace(/</g, '&lt;')}</pre>`
+      ? `<pre class="det-code">${esc(d.cmd)}</pre>`
       : '';
     const noteHtml = d.note
-      ? `<div class="det-note ${d.noteTone || ''}">${d.note}</div>`
+      ? `<div class="det-note ${d.noteTone || ''}">${esc(d.note)}</div>`
       : '';
 
     detailEl.innerHTML = `
       <div class="det-col">
-        <div class="det-kicker">${d.kicker || 'TIDED OPEN SOURCE'}</div>
-        <div class="det-title">${d.title || ''}</div>
-        <p class="det-desc">${d.desc || ''}</p>
+        <div class="det-kicker">${esc(d.kicker || 'TIDED OPEN SOURCE')}</div>
+        <div class="det-title">${esc(d.title || '')}</div>
+        <p class="det-desc">${esc(d.desc || '')}</p>
         ${linksHtml}
       </div>
       <div class="det-col">
