@@ -252,6 +252,10 @@
     .node-card.picked { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 20; box-shadow: 0 -8px 24px -14px rgba(12, 7, 19, 0.7); }
     .node-card.picked .nc-close { display: grid; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    .cone-live, .edge-stream { animation: none; }
+    .tier-btn, .graph-node, .tier-banner { transition: none; }
+  }
 </style>
 <noscript><style>.grid { display: none; }</style></noscript>
 </head>
@@ -662,14 +666,16 @@ const stars = Array.from({ length: 82 }, (_, i) => ({
   speed: 0.0004 + (i % 5) * 0.00017,
 }));
 
-// It moves only while the diagram is on screen.
+// It moves only while the diagram is on screen, and stands still for a visitor who asked for less motion.
+const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 let stageShown = true, bgQueued = false;
 function queueBg() {
   if (bgQueued) return;
   bgQueued = true;
-  requestAnimationFrame(t => { bgQueued = false; drawBg(t); if (stageShown) queueBg(); });
+  requestAnimationFrame(t => { bgQueued = false; drawBg(t); if (stageShown && !still.matches) queueBg(); });
 }
 new IntersectionObserver(seen => { stageShown = seen[seen.length - 1].isIntersecting; queueBg(); }).observe(stage);
+still.addEventListener("change", queueBg);
 
 function drawBg(t) {
   const rect = bgCanvas.parentElement.getBoundingClientRect();
@@ -924,6 +930,7 @@ function renderNodeInspector() {
 }
 
 function sendSweep() {
+  if (still.matches) return;
   const pulses = document.getElementById("layerPulses");
   let html = "";
   NODES.filter(n => isUnlocked(n.tier)).forEach(n => {
