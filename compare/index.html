@@ -192,6 +192,9 @@
     cursor: pointer; transition: filter 0.14s ease;
   }
   .cta-btn:hover { filter: brightness(1.1); }
+  .cta-more { display: flex; justify-content: center; gap: 4px 16px; flex-wrap: wrap; font-size: 12.5px; }
+  .cta-more:empty { display: none; }
+  .cta-more a { color: var(--plum-hi); text-underline-offset: 3px; }
   .cta-note { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center; }
 </style>
 </head>
@@ -336,8 +339,9 @@
       </div>
 
       <div class="cta-bar">
-        <a class="cta-btn" id="ctaBtn" href="https://github.com/tided-io/tided" target="_top">Explore Apache-2.0 Core on GitHub ↗</a>
-        <div class="cta-note" id="ctaNote">Zero capability gates · Zero per-page metering · Runs locally</div>
+        <a class="cta-btn" id="ctaBtn" href="../open-source/#quickstart" target="_top">Start free with the quickstart →</a>
+        <div class="cta-more" id="ctaMore"><a href="../open-source/" target="_top">How the engine works</a><a href="https://github.com/tided-io/tided" target="_top">GitHub ↗</a></div>
+        <div class="cta-note" id="ctaNote">Apache-2.0 · no account · nothing to pay</div>
       </div>
     </aside>
   </div>
@@ -379,9 +383,10 @@ const TIERS = {
       ["open", "Modular Lenses & Seams:", "All 6 HTML5 parsers, BYOK search, Graphula gate & pluggable Rust/CDP driver contract."],
       ["open", "Self-Healing Basics:", "Thin-SPA feed radar, 404 relocation recovery & bounded dig over polite HTTP."],
     ],
-    cta: "Get TIDED Open Source on GitHub ↗",
-    ctaHref: "https://github.com/tided-io/tided",
-    ctaNote: "Apache-2.0 · CGO_ENABLED=0 · Zero capability gates",
+    cta: "Start free with the quickstart →",
+    ctaHref: "../open-source/#quickstart",
+    ctaNote: "Apache-2.0 · no account · nothing to pay",
+    more: [["How the engine works", "../open-source/"], ["GitHub ↗", "https://github.com/tided-io/tided"]],
     coreAura: "#7fcf8e",
     coreTag: "OPEN CORE · LOCAL",
   },
@@ -399,9 +404,10 @@ const TIERS = {
       ["pro", "Deeper discovery:", "For sites a plain fetch cannot read."],
       ["pro", "Source packs:", "Maintained packs and tested local-model setups, run on your machine."],
     ],
-    cta: "Start on Open Source Today →",
-    ctaHref: "https://tided.io/open-source/",
+    cta: "Start on open source today →",
+    ctaHref: "../open-source/#quickstart",
     ctaNote: "In development. Nothing is on sale yet.",
+    more: [["Availability and price", "../#premium"]],
     coreAura: "#f28a4a",
     coreTag: "CORE + PREMIUM",
   },
@@ -419,9 +425,10 @@ const TIERS = {
       ["ent", "Sign-on, roles and audit:", "Single sign-on, roles and an audit trail."],
       ["ent", "More than one location:", "Checks from several places, and licences for vendors."],
     ],
-    cta: "Explore Open Contracts & Design ↗",
-    ctaHref: "https://github.com/tided-io/tided/blob/main/docs/decisions/DR-003-open-source-scope-and-contracts.md",
-    ctaNote: "Built strictly over open wire contracts (DR-003) · Planned",
+    cta: "Start on open source today →",
+    ctaHref: "../open-source/#quickstart",
+    ctaNote: "Planned. Built over the same open contracts.",
+    more: [["Availability and price", "../#premium"], ["The open scope, written down (DR-003) ↗", "https://github.com/tided-io/tided/blob/main/docs/decisions/DR-003-open-source-scope-and-contracts.md"]],
     coreAura: "#dfa6eb",
     coreTag: "CORE + TEAM LAYER",
   }
@@ -738,6 +745,7 @@ function renderSidebar() {
   const cta = document.getElementById("ctaBtn");
   cta.textContent = cfg.cta;
   cta.href = cfg.ctaHref;
+  document.getElementById("ctaMore").innerHTML = (cfg.more || []).map(([label, href]) => `<a href="${href}" target="_top">${label}</a>`).join("");
   document.getElementById("ctaNote").textContent = cfg.ctaNote;
 }
 
