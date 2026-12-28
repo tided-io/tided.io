@@ -136,6 +136,7 @@ svg#archSvg{display:block;width:100%;height:auto;overflow:visible;user-select:no
 @keyframes archFlow{to{stroke-dashoffset:-48}}
 .arch-flow{stroke-dasharray:7 17;animation:archFlow 1.5s linear infinite}
 .arch-flow-slow{stroke-dasharray:5 19;animation:archFlow 2.5s linear infinite}
+@media (prefers-reduced-motion:reduce){ .arch-flow,.arch-flow-slow{animation:none} }
 .arch-node{cursor:pointer;transition:opacity .16s ease}
 .arch-node:hover .node-rect{stroke:var(--plum-hi);stroke-width:2.2}
 .arch-node.selected .node-rect{stroke:var(--heat) !important;stroke-width:2.5}
