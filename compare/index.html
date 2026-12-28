@@ -201,8 +201,17 @@
   @media (max-width: 760px) {
     .shell { padding: 12px 14px 18px; }
     .ocean-stage { height: auto; aspect-ratio: 1160 / 620; }
-    .tier-switch { max-width: 100%; }
-    .tier-btn { padding: 7px 10px; font-size: 12.5px; }
+    .tier-switch { max-width: 100%; flex-wrap: wrap; }
+    .tier-btn { min-height: 40px; padding: 7px 10px; font-size: 12.5px; }
+  }
+  /* On a phone the three plans share one row the width of the card. The narrowest leave out the dots. */
+  @media (max-width: 480px) {
+    .tier-switch { flex: 1 1 100%; }
+    .tier-btn { flex: 1 1 auto; justify-content: center; }
+  }
+  @media (max-width: 389px) {
+    .tier-btn { padding: 7px 5px; }
+    .tier-btn .dot { display: none; }
   }
 </style>
 </head>
