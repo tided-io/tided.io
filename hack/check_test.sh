@@ -1,0 +1,154 @@
+#!/bin/sh
+# check_test.sh: proves hack/check.sh. It copies the site to a temporary folder, breaks the copy
+# in one way at a time and expects the check to refuse each broken copy with the right complaint.
+# It needs a POSIX shell, sed, grep, cmp and cp.
+#
+#   sh hack/check_test.sh
+set -eu
+cd "$(dirname "$0")/.."
+src=$(pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+fail=0
+site=$tmp/site
+
+# fresh makes a new copy of the site (everything except the hidden folders).
+fresh() {
+  rm -rf "$site"
+  mkdir "$site"
+  for e in "$src"/*; do cp -R "$e" "$site/"; done
+}
+
+# edit FILE EXPRESSION applies a sed expression to FILE in the copy. An expression that changes
+# nothing is a failure of this test, so a case cannot pass by breaking nothing.
+edit() {
+  sed "$2" "$site/$1" > "$tmp/edited"
+  if cmp -s "$tmp/edited" "$site/$1"; then
+    echo "FAIL $name: the edit changed nothing in $1" >&2
+    fail=1
+  fi
+  cp "$tmp/edited" "$site/$1"
+}
+
+# refuses COMPLAINT expects the check to fail on the copy and to say COMPLAINT.
+refuses() {
+  if out=$(sh "$site/hack/check.sh" 2>&1); then
+    echo "FAIL $name: the check passed a broken site" >&2
+    fail=1
+  elif ! printf '%s\n' "$out" | grep -q -F -- "$1"; then
+    echo "FAIL $name: the check failed without saying: $1" >&2
+    printf '%s\n' "$out" | sed 's/^/    /' >&2
+    fail=1
+  else
+    echo "ok   $name"
+  fi
+}
+
+name='the untouched site passes'
+fresh
+if out=$(sh "$site/hack/check.sh" 2>&1); then
+  echo "ok   $name"
+else
+  echo "FAIL $name" >&2
+  printf '%s\n' "$out" | sed 's/^/    /' >&2
+  fail=1
+fi
+
+name='a header link renamed on one page'
+fresh
+edit map/index.html 's#<a href="../compare/">Plans</a>#<a href="../compare/">Pricing</a>#'
+refuses 'map/index.html: the site-header block differs'
+
+name='a strip link dropped on one page'
+fresh
+edit bot/index.html 's#<a href="../open-source/\#agents">Agents</a>##'
+refuses 'bot/index.html: the os-strip block differs'
+
+name='a footer link renamed on one page'
+fresh
+edit compare/index.html 's#<a href="../compare/">Compare plans</a>#<a href="../compare/">Compare tiers</a>#'
+refuses 'compare/index.html: the site-footer block differs'
+
+name='a page with no header at all'
+fresh
+edit bot/index.html 's#<!-- site-header:start -->#<!-- header -->#'
+refuses 'bot/index.html has no site-header block'
+
+name='two links marked current'
+fresh
+edit bot/index.html 's#<a href="../">Product</a>#<a href="../" aria-current="page">Product</a>#'
+refuses 'bot/index.html: the site-header block marks 2 links as current'
+
+name='no link marked current'
+fresh
+edit compare/index.html 's#<a href="../compare/" aria-current="page">Plans</a>#<a href="../compare/">Plans</a>#'
+refuses 'compare/index.html: the site-header block marks 0 links as current'
+
+name='the wrong link marked current'
+fresh
+edit compare/index.html 's#<a href="../compare/" aria-current="page">Plans</a>#<a href="../compare/">Plans</a>#'
+edit compare/index.html 's#<a href="../">Product</a>#<a href="../" aria-current="page">Product</a>#'
+refuses 'compare/index.html: the site-header block marks the wrong link as current, expected ./compare/'
+
+name='the wrong strip link marked current'
+fresh
+edit map/index.html 's#<a href="../map/" aria-current="page">Visual map</a>#<a href="../map/">Visual map</a>#'
+edit map/index.html 's#<a href="../bot/">Crawler notice</a>#<a href="../bot/" aria-current="page">Crawler notice</a>#'
+refuses 'map/index.html: the os-strip block marks the wrong link as current, expected ./map/'
+
+name='the shared stylesheet not loaded'
+fresh
+edit bot/index.html 's#<link rel="stylesheet" href="../assets/site.css">##'
+refuses 'bot/index.html does not load assets/site.css'
+
+name='the shared script not loaded'
+fresh
+edit bot/index.html 's#<script src="../assets/site.js"></script>##'
+refuses 'bot/index.html does not load assets/site.js'
+
+name='no target for the skip link'
+fresh
+edit bot/index.html 's#<main id="main">#<main>#'
+refuses 'bot/index.html has no id="main"'
+
+name='a link to a page that does not exist'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="compair/">Compare the plans#'
+refuses 'index.html: link compair/ has no file'
+
+name='the same in single quotes'
+fresh
+edit index.html "s#<a href=\"compare/\">Compare the plans#<a href='compair/'>Compare the plans#"
+refuses 'index.html: link compair/ has no file'
+
+name='a link to a section that does not exist'
+fresh
+edit open-source/index.html 's#<section id="agents">#<section id="agentz">#'
+refuses 'link ../open-source/#agents has no id="agents"'
+
+name='an id inside another attribute does not count as the section'
+fresh
+edit open-source/index.html 's#<section id="agents">#<section data-id="agents">#'
+refuses 'link ../open-source/#agents has no id="agents"'
+
+name='a broken link in a page script'
+fresh
+edit compare/index.html 's#"\.\./\#premium"#"../\#premiun"#'
+refuses 'compare/index.html: link ../#premiun has no id="premiun"'
+
+name='a page added without being listed'
+fresh
+mkdir "$site/pricing"
+cp "$site/bot/index.html" "$site/pricing/index.html"
+refuses 'pricing/index.html is not listed in hack/check.sh'
+
+name='a listed page removed'
+fresh
+rm "$site/bot/index.html"
+refuses 'bot/index.html is listed in hack/check.sh but is not in the site'
+
+if [ "$fail" -ne 0 ]; then
+  echo 'check_test: FAILED' >&2
+  exit 1
+fi
+echo 'check_test: every broken copy was refused'
