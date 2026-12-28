@@ -831,7 +831,7 @@ if (urlMood === "porcelain" || urlMood === "plum") setMood(urlMood);
 window.addEventListener("message", (ev) => {
   if (ev.origin !== location.origin) return;
   const d = ev.data || {};
-  if (d.tier && TIERS[d.tier]) {
+  if (d.tier && Object.hasOwn(TIERS, d.tier)) {
     currentTier = d.tier;
     document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
       const on = b.dataset.tier === currentTier;
@@ -849,7 +849,7 @@ window.addEventListener("message", (ev) => {
 });
 // ?tier=premium is the plan's public name; "pro" is the key older links use.
 const urlTier = urlParams.get("tier") === "premium" ? "pro" : urlParams.get("tier");
-if (urlTier && TIERS[urlTier]) {
+if (urlTier && Object.hasOwn(TIERS, urlTier)) {
   currentTier = urlTier;
   document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
     const on = b.dataset.tier === currentTier;
