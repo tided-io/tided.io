@@ -61,6 +61,16 @@ name='the untouched site'
 fresh
 accepts
 
+name='a link with a query to a page that exists'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="compare/?tier=premium">Compare the plans#'
+accepts
+
+name='a link to a folder without the closing slash'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="compare">Compare the plans#'
+accepts
+
 name='a link to the site root'
 fresh
 edit index.html 's#<a href="compare/">Compare the plans#<a href="/">Compare the plans#'
@@ -190,6 +200,11 @@ fresh
 edit index.html "s#<a href=\"compare/\">Compare the plans#<a href='compair/'>Compare the plans#"
 refuses 'index.html: link compair/ has no file'
 
+name='the same with a query'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="compair/?tier=premium">Compare the plans#'
+refuses 'index.html: link compair/?tier=premium has no file (./compair/)'
+
 name='a link with its last letter missing'
 fresh
 edit index.html 's#<a href="compare/">Compare the plans#<a href="compar">Compare the plans#'
@@ -199,6 +214,21 @@ name='a link in the wrong letter case'
 fresh
 edit index.html 's#<a href="compare/">Compare the plans#<a href="Compare/">Compare the plans#'
 refuses 'index.html: link Compare/ has no file (./Compare/'
+
+name='a link from the site root to a file that does not exist'
+fresh
+edit map/index.html 's#href="/brand/favicon.ico"#href="/brand/favicom.ico"#'
+refuses 'map/index.html: link /brand/favicom.ico has no file'
+
+name='an image that does not exist'
+fresh
+edit index.html 's#<main id="main">#&<img src="brand/missing.svg" alt="">#'
+refuses 'index.html: link brand/missing.svg has no file'
+
+name='a link to a section whose name the check cannot look up'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="compare/\#a.b">Compare the plans#'
+refuses 'index.html: link compare/#a.b names a section this check cannot look up'
 
 name='a link to a section that does not exist'
 fresh
@@ -217,7 +247,7 @@ refuses 'link ../open-source/#agents has no id="agents"'
 
 name='a broken link in a page script'
 fresh
-edit compare/index.html 's#"\.\./\#pricing"#"../\#pricinq"#'
+edit compare/index.html 's#"Pricing", "\.\./\#pricing"#"Pricing", "../\#pricinq"#'
 refuses 'compare/index.html: link ../#pricinq has no id="pricinq"'
 
 name='a redirect that opens a page that does not exist'
