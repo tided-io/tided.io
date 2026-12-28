@@ -188,6 +188,8 @@
   }
   .nc-title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .nc-body { font-size: 12.2px; color: var(--muted); line-height: 1.44; }
+  .nc-title span:first-child { flex: 1 1 auto; }
+  .nc-close { display: none; place-items: center; width: 44px; height: 44px; margin: -13px -14px -13px 0; padding: 0; border: 0; background: none; color: var(--muted); font: 400 20px/1 var(--sans); cursor: pointer; }
 
   .cta-bar { margin-top: auto; display: flex; flex-direction: column; gap: 7px; }
   .cta-btn {
@@ -239,6 +241,16 @@
   @media (max-width: 360px) {
     .tier-btn { padding: 7px 4px; }
     .tier-btn .dot, .btn-sweep span { display: none; }
+  }
+  /* The diagram is taller than a phone's screen. The plans stay at the top while it scrolls, and the
+     card about a picked part stays at the bottom. A window too short for that leaves both in place. */
+  @media (max-width: 760px) and (min-height: 521px) {
+    :root { --os-stay: 60px; }
+    /* the first shadow is the page's own ground, so nothing shows between the header and the plans */
+    .tier-switch { position: sticky; top: calc(var(--gn-stay) + 4px); z-index: 30; box-shadow: 0 -5px 0 5px var(--bg), 0 8px 20px -14px rgba(12, 7, 19, 0.7); }
+    .tier-btn { scroll-margin-top: calc(-1 * (var(--gn-stay) + var(--os-stay))); scroll-margin-bottom: calc(var(--gn-stay) + var(--os-stay)); }
+    .node-card.picked { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 20; box-shadow: 0 -8px 24px -14px rgba(12, 7, 19, 0.7); }
+    .node-card.picked .nc-close { display: grid; }
   }
 </style>
 <noscript><style>.grid { display: none; }</style></noscript>
@@ -381,8 +393,8 @@
         <ul class="diff-list" id="diffList"></ul>
       </div>
 
-      <div class="node-card" id="nodeInspector">
-        <div class="nc-title"><span id="niName">Select any part</span><span class="badge-mini b-open" id="niBadge">OPEN</span></div>
+      <div class="node-card" id="nodeInspector" aria-live="polite">
+        <div class="nc-title"><span id="niName">Select any part</span><span class="badge-mini b-open" id="niBadge">OPEN</span><button class="nc-close" id="niClose" type="button" aria-label="Close">×</button></div>
         <div class="nc-body" id="niBody">Select any lens, driver, parser, tool or output in the diagram to see whether it is part of open source, Premium or Enterprise.</div>
       </div>
 
@@ -895,6 +907,7 @@ function renderSidebar() {
 function renderNodeInspector() {
   const n = NODES.find(x => x.id === selectedId);
   if (!n) return;
+  document.getElementById("nodeInspector").classList.add("picked");
   document.getElementById("niName").textContent = n.label;
   const b = document.getElementById("niBadge");
   b.className = "badge-mini " + (n.tier === "open" ? "b-open" : (n.tier === "pro" ? "b-pro" : "b-ent"));
@@ -937,7 +950,12 @@ setMood(currentMood);
 if (window.tidedTheme) window.tidedTheme.onChange(theme => { setMood(moodFor(theme)); renderConstellation(); });
 
 document.getElementById("btnSweep").addEventListener("click", sendSweep);
-
+// On a phone the card about a picked part stays on screen until it is closed.
+document.getElementById("niClose").addEventListener("click", () => {
+  document.getElementById("nodeInspector").classList.remove("picked");
+  selectedId = null;
+  renderConstellation();
+});
 
 // Shown inside a frame, the page is a figure: assets/site.css hides the site header and footer.
 if (window.self !== window.top) {
