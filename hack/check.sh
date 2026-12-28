@@ -9,8 +9,11 @@
 #   - a listed page's copy of a shared block is missing, reads differently from the other pages'
 #     copies or has a link that leads somewhere else, or a page carries a block it is not listed with;
 #   - a block marks no link, more than one link or the wrong link as the current page;
-#   - a page does not load the shared stylesheet and script, or has no id="main" for the skip link;
+#   - a page does not load the shared stylesheet and script, or its <main> has no id="main" for the
+#     skip link;
 #   - a local link, or a link to a section, leads nowhere.
+# Shared blocks are compared whole. Everything else is read without the page's comments, so markup
+# that is commented out does not count.
 # hack/check_test.sh proves each of these by breaking a copy of the site.
 set -eu
 cd "$(dirname "$0")/.."
@@ -84,6 +87,24 @@ none() {
   fi
 }
 
+# live FILE prints FILE without its comments.
+live() {
+  awk '{
+    line = $0; out = ""
+    while (line != "") {
+      if (inside) {
+        i = index(line, "-->")
+        if (i == 0) break
+        line = substr(line, i + 3); inside = 0
+      } else {
+        i = index(line, "<!--")
+        if (i == 0) { out = out line; break }
+        out = out substr(line, 1, i - 1); line = substr(line, i + 4); inside = 1
+      }
+    }
+    print out }' "$1"
+}
+
 # current FILE NAME HREF fails unless the block marks exactly one link as current, the one to HREF.
 current() {
   raw "$1" "$2" | grep -o -E '<a [^>]*aria-current="(page|true)"[^>]*>' > "$tmp/cur" || true
@@ -93,7 +114,7 @@ current() {
     bad "$1: the $2 block marks the wrong link as current, expected $3"
 }
 
-# Every HTML file is a listed page or a listed redirect.
+# Every HTML file is a listed page or a listed redirect. $tmp/live holds each one without comments.
 find . -name '*.html' ! -path './.git/*' | sed 's#^\./##' | sort > "$tmp/found"
 while IFS= read -r f; do
   listed=no
@@ -103,6 +124,8 @@ $PAGES
 $f|"*) listed=yes ;; esac
   for r in $REDIRECTS; do [ "$r" = "$f" ] && listed=yes; done
   [ "$listed" = yes ] || bad "$f is not listed in hack/check.sh, so nothing checks its header"
+  mkdir -p "$tmp/live/$(dirname "$f")"
+  live "$f" > "$tmp/live/$f"
 done < "$tmp/found"
 
 printf '%s\n' "$PAGES" > "$tmp/pages"
@@ -117,9 +140,13 @@ while IFS='|' read -r f hcur scur foot; do
     none "$f" os-strip
   fi
   if [ "$foot" = yes ]; then same "$f" site-footer index.html; else none "$f" site-footer; fi
-  grep -q 'assets/site\.css"' "$f" || bad "$f does not load assets/site.css"
-  grep -q 'assets/site\.js"' "$f" || bad "$f does not load assets/site.js"
-  grep -q -E '(^|[[:space:]])id="main"' "$f" || bad "$f has no id=\"main\" for the skip link"
+  page=$tmp/live/$f
+  grep -q -E '<link rel="stylesheet" href="(\.\./)*assets/site\.css"[^>]*>' "$page" ||
+    bad "$f does not load assets/site.css"
+  grep -q -E '<script src="(\.\./)*assets/site\.js"></script>' "$page" ||
+    bad "$f does not load assets/site.js"
+  grep -q -E '<main([[:space:]][^>]*)?[[:space:]]id="main"' "$page" ||
+    bad "$f has no <main id=\"main\"> for the skip link"
 done < "$tmp/pages"
 
 # Every local link resolves to a file, and a link to a section finds that id in the file. Links
@@ -127,9 +154,10 @@ done < "$tmp/pages"
 # paths in the pages' scripts. A link built from a template (${...}) is left to the data it reads.
 while IFS= read -r f; do
   dir=$(dirname "$f")
+  page=$tmp/live/$f
   {
-    grep -o -E "(href|src)=(\"[^\"]*\"|'[^']*')" "$f" | sed -E "s/^(href|src)=//; s/^[\"']//; s/[\"']\$//"
-    grep -o -E "['\"]\.\.?/[^'\"]*['\"]" "$f" | sed -E "s/^['\"]//; s/['\"]\$//"
+    grep -o -E "(href|src)=(\"[^\"]*\"|'[^']*')" "$page" | sed -E "s/^(href|src)=//; s/^[\"']//; s/[\"']\$//"
+    grep -o -E "['\"]\.\.?/[^'\"]*['\"]" "$page" | sed -E "s/^['\"]//; s/['\"]\$//"
   } | sort -u > "$tmp/links"
   while IFS= read -r link; do
     # shellcheck disable=SC2016  # the pattern is a literal ${, the start of a template expression
@@ -152,7 +180,7 @@ while IFS= read -r f; do
     case $frag in
       *[!A-Za-z0-9_-]*) bad "$f: link $link names a section this check cannot look up"; continue ;;
     esac
-    grep -q -E "(^|[[:space:]])id=[\"']${frag}[\"']" "$target" ||
+    grep -q -s -E "(^|[[:space:]])id=[\"']${frag}[\"']" "$tmp/live/$target" ||
       bad "$f: link $link has no id=\"$frag\" in $target"
   done < "$tmp/links"
 done < "$tmp/found"

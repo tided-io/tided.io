@@ -1,7 +1,7 @@
 #!/bin/sh
 # check_test.sh: proves hack/check.sh. It copies the site to a temporary folder, breaks the copy
 # in one way at a time and expects the check to refuse each broken copy with the right complaint.
-# It needs a POSIX shell, sed, grep, cmp and cp.
+# A few harmless changes have to pass. It needs a POSIX shell and the standard Unix tools.
 #
 #   sh hack/check_test.sh
 set -eu
@@ -44,15 +44,29 @@ refuses() {
   fi
 }
 
-name='the untouched site passes'
+# accepts expects the check to pass the copy.
+accepts() {
+  if out=$(sh "$site/hack/check.sh" 2>&1); then
+    echo "ok   $name"
+  else
+    echo "FAIL $name: the check refused it" >&2
+    printf '%s\n' "$out" | sed 's/^/    /' >&2
+    fail=1
+  fi
+}
+
+# Sites that have to pass.
+
+name='the untouched site'
 fresh
-if out=$(sh "$site/hack/check.sh" 2>&1); then
-  echo "ok   $name"
-else
-  echo "FAIL $name" >&2
-  printf '%s\n' "$out" | sed 's/^/    /' >&2
-  fail=1
-fi
+accepts
+
+name='a broken link that is commented out'
+fresh
+edit bot/index.html 's#<main id="main">#&<!-- <a href="../nowhere/">Nowhere</a> -->#'
+accepts
+
+# Sites that have to be refused: the shared blocks.
 
 name='a header link renamed on one page'
 fresh
@@ -132,6 +146,18 @@ fresh
 edit bot/index.html 's#<link rel="stylesheet" href="../assets/site.css">##'
 refuses 'bot/index.html does not load assets/site.css'
 
+name='the shared stylesheet commented out'
+fresh
+edit bot/index.html 's#<link rel="stylesheet" href="../assets/site.css">#<!-- & -->#'
+refuses 'bot/index.html does not load assets/site.css'
+
+name='the shared script commented out over three lines'
+fresh
+edit bot/index.html 's#<script src="../assets/site.js"></script>#<!--\
+&\
+-->#'
+refuses 'bot/index.html does not load assets/site.js'
+
 name='the shared script not loaded'
 fresh
 edit bot/index.html 's#<script src="../assets/site.js"></script>##'
@@ -140,7 +166,14 @@ refuses 'bot/index.html does not load assets/site.js'
 name='no target for the skip link'
 fresh
 edit bot/index.html 's#<main id="main">#<main>#'
-refuses 'bot/index.html has no id="main"'
+refuses 'bot/index.html has no <main id="main">'
+
+name='the target for the skip link on another element'
+fresh
+edit bot/index.html 's#<main id="main">#<main><p id="main"></p>#'
+refuses 'bot/index.html has no <main id="main">'
+
+# Sites that have to be refused: links.
 
 name='a link to a page that does not exist'
 fresh
@@ -157,6 +190,11 @@ fresh
 edit open-source/index.html 's#<section id="agents">#<section id="agentz">#'
 refuses 'link ../open-source/#agents has no id="agents"'
 
+name='a link to a section that is commented out'
+fresh
+edit open-source/index.html 's#<section id="quickstart">#<!-- & -->#'
+refuses 'has no id="quickstart" in ./open-source/index.html'
+
 name='an id inside another attribute does not count as the section'
 fresh
 edit open-source/index.html 's#<section id="agents">#<section data-id="agents">#'
@@ -166,6 +204,8 @@ name='a broken link in a page script'
 fresh
 edit compare/index.html 's#"\.\./\#pricing"#"../\#pricinq"#'
 refuses 'compare/index.html: link ../#pricinq has no id="pricinq"'
+
+# Sites that have to be refused: the list of pages.
 
 name='a page added without being listed'
 fresh
@@ -182,4 +222,4 @@ if [ "$fail" -ne 0 ]; then
   echo 'check_test: FAILED' >&2
   exit 1
 fi
-echo 'check_test: every broken copy was refused'
+echo 'check_test: harmless changes pass and every broken copy was refused'
