@@ -372,12 +372,27 @@
   .no-script { margin: 0; padding: 12px 16px; font-size: 14px; }
   .no-script a { color: var(--plum-hi); text-underline-offset: 3px; }
 
+  /* Too narrow for the command and its result on one line: the result goes under it, and nothing is cut. */
+  @media (max-width: 1240px) {
+    .hud { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+    .hud-left { grid-column: 1; align-items: flex-start; }
+    .hud-dot { margin-top: 0.35em; }
+    .hud-cmd { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+    .hud-meta { grid-column: 1; white-space: normal; }
+    #btnCopy { grid-area: 1 / 2 / 3; align-self: center; }
+  }
   @media (max-width: 760px) {
     .deck { padding-block: 12px 14px; }
     .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
     .controls .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-column: 1 / -1; }
     .seg button { padding: 4px; line-height: 1.2; }
     .btn { justify-content: center; }
+    /* The status line keeps the room its longest sentence takes, so the bar does not jump from step to step. */
+    .hud-left { min-height: 4.5em; }
+  }
+  /* The stages stand one under the other here, so the line that explains them stays on the screen. */
+  @media (max-width: 999px) and (min-height: 521px) {
+    .hud { position: sticky; bottom: 0; background: var(--chrome); }
   }
   @media (prefers-reduced-motion: reduce) {
     .wire-flow { animation: none; }
