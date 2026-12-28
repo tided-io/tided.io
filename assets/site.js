@@ -66,12 +66,14 @@
       var t = document.getElementById(a.hash.slice(1)), section = t && t.closest('section');
       if (section) places.push({ link: a, section: section });
     });
-    // The strip scrolls sideways on a narrow screen: bring the marked link into view.
-    function show() {
-      var b = nav.getBoundingClientRect(), r = now.getBoundingClientRect();
-      if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft += r.left + r.width / 2 - b.left - b.width / 2;
+    // The strip scrolls sideways on a narrow screen. A link that is cut off, or that sits under the
+    // strip's faded ends (20px and 40px, site.css), moves to the middle.
+    function show(link) {
+      var b = nav.getBoundingClientRect(), r = link.getBoundingClientRect();
+      if (r.left < b.left + 20 || r.right > b.right - 40) nav.scrollLeft += r.left + r.width / 2 - b.left - b.width / 2;
     }
-    if (own) show();
+    nav.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) show(e.target); });
+    if (own) show(own);
     if (!own || !places.length) return function () {};
     return function (section) {
       var to = own;
@@ -80,7 +82,7 @@
       now.removeAttribute('aria-current');
       now = to;
       now.setAttribute('aria-current', now === own ? ownMark : 'location');
-      show();
+      show(now);
     };
   }
 
