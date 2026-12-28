@@ -252,14 +252,14 @@
     </div>
 
     <!-- Plan switcher -->
-    <div class="tier-switch" id="tierSwitch" role="tablist" aria-label="TIDED plan">
-      <button class="tier-btn active" data-tier="open" role="tab" aria-selected="true">
+    <div class="tier-switch" id="tierSwitch" role="group" aria-label="TIDED plan">
+      <button class="tier-btn active" data-tier="open" aria-pressed="true">
         <span class="dot" style="background:#7fcf8e"></span>Open source
       </button>
-      <button class="tier-btn" data-tier="pro" role="tab" aria-selected="false">
+      <button class="tier-btn" data-tier="pro" aria-pressed="false">
         <span class="dot" style="background:#f28a4a"></span>Premium
       </button>
-      <button class="tier-btn" data-tier="enterprise" role="tab" aria-selected="false">
+      <button class="tier-btn" data-tier="enterprise" aria-pressed="false">
         <span class="dot" style="background:#dfa6eb"></span>Enterprise
       </button>
     </div>
@@ -808,10 +808,10 @@ document.querySelectorAll("#tierSwitch .tier-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
       b.classList.remove("active");
-      b.setAttribute("aria-selected", "false");
+      b.setAttribute("aria-pressed", "false");
     });
     btn.classList.add("active");
-    btn.setAttribute("aria-selected", "true");
+    btn.setAttribute("aria-pressed", "true");
     currentTier = btn.dataset.tier;
     renderConstellation();
     renderSidebar();
@@ -846,7 +846,7 @@ window.addEventListener("message", (ev) => {
     document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
       const on = b.dataset.tier === currentTier;
       b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     renderConstellation();
     renderSidebar();
@@ -864,7 +864,7 @@ if (urlTier && Object.hasOwn(TIERS, urlTier)) {
   document.querySelectorAll("#tierSwitch .tier-btn").forEach(b => {
     const on = b.dataset.tier === currentTier;
     b.classList.toggle("active", on);
-    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.setAttribute("aria-pressed", on ? "true" : "false");
   });
 }
 

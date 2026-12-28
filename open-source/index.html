@@ -290,14 +290,14 @@ td a{text-decoration:underline;text-underline-offset:3px}
       </div>
     </div>
 
-    <div class="arch-panel" aria-label="Interactive TIDED Open Source architecture map">
+    <div class="arch-panel" role="group" aria-label="Interactive TIDED Open Source architecture map">
       <div class="arch-bar">
-        <div class="arch-tabs" id="archTabs" role="tablist">
-          <button class="active" role="tab" aria-selected="true" data-lens="repos">1 · Repos → Ecosystem</button>
-          <button role="tab" aria-selected="false" data-lens="core">2 · Core + Plugins</button>
-          <button role="tab" aria-selected="false" data-lens="workflows">3 · Live Workflows</button>
+        <div class="arch-tabs" id="archTabs" role="group" aria-label="View">
+          <button class="active" aria-pressed="true" data-lens="repos">1 · Repos → Ecosystem</button>
+          <button aria-pressed="false" data-lens="core">2 · Core + Plugins</button>
+          <button aria-pressed="false" data-lens="workflows">3 · Live Workflows</button>
         </div>
-        <div class="arch-pills" id="archPills"></div>
+        <div class="arch-pills" id="archPills" role="group" aria-label="Part of the view"></div>
       </div>
 
       <div class="arch-subbar">
@@ -1356,7 +1356,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
       document.querySelectorAll('#archTabs button').forEach(b => {
         const on = b === btn;
         b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       state.lens = btn.dataset.lens;
       state.selectedId = null;
@@ -1372,7 +1372,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     document.querySelectorAll('#archTabs button').forEach(b => {
       const on = b.dataset.lens === state.lens;
       b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 

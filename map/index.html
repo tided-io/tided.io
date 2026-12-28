@@ -406,20 +406,20 @@
   </div>
 
   <div class="controls">
-    <div class="seg" id="flowBtns">
-      <button class="active" data-flow="topic">Topic → Feed</button>
-      <button data-flow="spa">Crack Thin SPA</button>
-      <button data-flow="relocate">Recover 404</button>
-      <button data-flow="dig">Bounded Dig</button>
+    <div class="seg" id="flowBtns" role="group" aria-label="Flow">
+      <button class="active" aria-pressed="true" data-flow="topic">Topic → Feed</button>
+      <button aria-pressed="false" data-flow="spa">Crack Thin SPA</button>
+      <button aria-pressed="false" data-flow="relocate">Recover 404</button>
+      <button aria-pressed="false" data-flow="dig">Bounded Dig</button>
     </div>
 
-    <button class="btn" id="btnSeams">Plug-in Seams</button>
+    <button class="btn" id="btnSeams" aria-pressed="false">Plug-in Seams</button>
     <button class="btn heat" id="btnRun">▶ Animate Flow</button>
 
-    <div class="seg" id="moodBtns">
-      <button class="active" data-mood="plum">Plum</button>
-      <button data-mood="seaglass">Sea Glass</button>
-      <button data-mood="porcelain">Porcelain</button>
+    <div class="seg" id="moodBtns" role="group" aria-label="Colours of the map">
+      <button class="active" aria-pressed="true" data-mood="plum">Plum</button>
+      <button aria-pressed="false" data-mood="seaglass">Sea Glass</button>
+      <button aria-pressed="false" data-mood="porcelain">Porcelain</button>
     </div>
   </div>
 </div>
@@ -778,8 +778,10 @@ function animateFlow() {
 // Wire controls
 document.querySelectorAll('#flowBtns button').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('#flowBtns button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    document.querySelectorAll('#flowBtns button').forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn);
+    });
     currentFlow = btn.dataset.flow;
     selectedId = null;
     renderNodes();
@@ -792,7 +794,10 @@ document.querySelectorAll('#flowBtns button').forEach(btn => {
 // Plum and Sea Glass are the dark one.
 function setMood(mood) {
   document.body.dataset.mood = mood;
-  document.querySelectorAll('#moodBtns button').forEach(b => b.classList.toggle('active', b.dataset.mood === mood));
+  document.querySelectorAll('#moodBtns button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mood === mood);
+    b.setAttribute('aria-pressed', b.dataset.mood === mood);
+  });
 }
 function moodFor(theme) {
   if (theme === 'light') return 'porcelain';
@@ -812,6 +817,7 @@ document.querySelectorAll('#moodBtns button').forEach(btn => {
 document.getElementById('btnSeams').addEventListener('click', (e) => {
   showSeams = !showSeams;
   e.target.classList.toggle('seam-on', showSeams);
+  e.target.setAttribute('aria-pressed', showSeams);
   renderNodes();
 });
 
