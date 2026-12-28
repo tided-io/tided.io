@@ -394,10 +394,8 @@
     /* The status line keeps the room its longest sentence takes, so the bar does not jump from step to step. */
     .hud-left { min-height: 4.5em; }
   }
-  /* The stages stand one under the other here, so the line that explains them stays on the screen. */
-  @media (max-width: 999px) and (min-height: 521px) {
-    .hud { position: sticky; bottom: 0; background: var(--chrome); }
-  }
+  /* The status line explains a pick, so it stays on the screen where the page is longer than the window. */
+  .long ~ .hud { position: sticky; bottom: 0; background: var(--chrome); }
   @media (prefers-reduced-motion: reduce) {
     .wire-flow { animation: none; }
     .node, .sandbox-zone, .wire { transition: none; }
@@ -974,6 +972,9 @@ document.getElementById('btnCopy').addEventListener('click', (e) => {
 arrange();
 renderHUD();
 new ResizeObserver(() => requestAnimationFrame(() => { if (room() !== drawnFor) arrange(); })).observe(stageEl);
+// The window's height and the page's own length both decide whether the status line is pinned.
+const pageWatch = new ResizeObserver(() => stageEl.classList.toggle('long', document.documentElement.scrollHeight > innerHeight + 1));
+[document.documentElement, document.body].forEach(el => pageWatch.observe(el));
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(animateFlow, 350);
 </script>
 </body>
