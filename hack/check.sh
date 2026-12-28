@@ -79,7 +79,7 @@ same() {
 
 # current FILE NAME HREF fails unless the block marks exactly one link as current, the one to HREF.
 current() {
-  raw "$1" "$2" | grep 'aria-current=' > "$tmp/cur" || true
+  raw "$1" "$2" | grep -o -E '<a [^>]*aria-current="(page|true)"[^>]*>' > "$tmp/cur" || true
   n=$(grep -c '' "$tmp/cur" || true)
   if [ "$n" != 1 ]; then bad "$1: the $2 block marks $n links as current, expected 1"; return; fi
   grep -q -F "href=\"$3\"" "$tmp/cur" ||

@@ -98,6 +98,11 @@ fresh
 edit compare/index.html 's#<a href="../compare/" aria-current="page">Compare plans</a>#<a href="../compare/">Compare plans</a>#'
 refuses 'compare/index.html: the site-header block marks 0 links as current'
 
+name='a mark that says the link is not current'
+fresh
+edit compare/index.html 's#<a href="../compare/" aria-current="page">Compare plans</a>#<a href="../compare/" aria-current="false">Compare plans</a>#'
+refuses 'compare/index.html: the site-header block marks 0 links as current'
+
 name='the wrong link marked current'
 fresh
 edit compare/index.html 's#<a href="../compare/" aria-current="page">Compare plans</a>#<a href="../compare/">Compare plans</a>#'
