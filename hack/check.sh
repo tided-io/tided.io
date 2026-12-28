@@ -1,0 +1,131 @@
+#!/bin/sh
+# check.sh: the one gate for this site. It needs a POSIX shell, awk, sed, grep, cmp, diff and find.
+#
+#   sh hack/check.sh
+#
+# The pages are static files with no build step, so nothing renders the site header, the
+# open-source strip and the footer from one source. This script keeps them the same. It fails when
+#   - an HTML file is not listed below, so a new page cannot ship without the shared header;
+#   - a page's copy of a shared block is missing or differs from the other pages' copies;
+#   - a block marks no link, more than one link or the wrong link as the current page;
+#   - a page does not load the shared stylesheet and script, or has no id="main" for the skip link;
+#   - a local link, or a link to a section, leads nowhere.
+# hack/check_test.sh proves each of these by breaking a copy of the site.
+set -eu
+cd "$(dirname "$0")/.."
+
+# Every page, the link its header marks as current, the link its strip marks as current ("-" when
+# the page has no strip), and whether it carries the footer. Links are written as the home page
+# writes them, from the site root.
+PAGES='index.html|./|-|yes
+compare/index.html|./compare/|-|yes
+open-source/index.html|./open-source/|./open-source/|yes
+map/index.html|./open-source/|./map/|no
+bot/index.html|./open-source/|./bot/|yes'
+# Pages that only send the visitor on. They carry no header; their links are still checked.
+REDIRECTS='open-source/architecture/index.html'
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+fail=0
+bad() { printf 'check: %s\n' "$*" >&2; fail=1; }
+
+# raw FILE NAME prints the lines between <!-- NAME:start --> and <!-- NAME:end -->, with every
+# link written from the site root, so the home page's copy and a sub-page's copy read the same.
+raw() {
+  awk -v s="<!-- ${2}:start -->" -v e="<!-- ${2}:end -->" '
+    index($0, e) { on = 0 }
+    on
+    index($0, s) { on = 1 }' "$1" |
+    sed -e 's#href="\.\./#href="./#g'
+}
+# block FILE NAME is raw without the one thing that differs by page: which link is current.
+block() { raw "$1" "$2" | sed -e 's# aria-current="[a-z]*"##g'; }
+
+# same FILE NAME REFERENCE fails when FILE's block is missing or differs from REFERENCE's.
+same() {
+  block "$3" "$2" > "$tmp/ref"
+  block "$1" "$2" > "$tmp/got"
+  if [ ! -s "$tmp/got" ]; then bad "$1 has no $2 block"; return; fi
+  if ! cmp -s "$tmp/ref" "$tmp/got"; then
+    bad "$1: the $2 block differs from the one in $3"
+    diff "$tmp/ref" "$tmp/got" | cut -c1-160 | sed 's/^/    /' >&2 || true
+  fi
+}
+
+# current FILE NAME HREF fails unless the block marks exactly one link as current, the one to HREF.
+current() {
+  raw "$1" "$2" | grep 'aria-current=' > "$tmp/cur" || true
+  n=$(grep -c '' "$tmp/cur" || true)
+  if [ "$n" != 1 ]; then bad "$1: the $2 block marks $n links as current, expected 1"; return; fi
+  grep -q -F "href=\"$3\"" "$tmp/cur" ||
+    bad "$1: the $2 block marks the wrong link as current, expected $3"
+}
+
+# Every HTML file is a listed page or a listed redirect.
+find . -name '*.html' ! -path './.git/*' | sed 's#^\./##' | sort > "$tmp/found"
+while IFS= read -r f; do
+  listed=no
+  case "
+$PAGES
+" in *"
+$f|"*) listed=yes ;; esac
+  for r in $REDIRECTS; do [ "$r" = "$f" ] && listed=yes; done
+  [ "$listed" = yes ] || bad "$f is not listed in hack/check.sh, so nothing checks its header"
+done < "$tmp/found"
+
+printf '%s\n' "$PAGES" > "$tmp/pages"
+while IFS='|' read -r f hcur scur foot; do
+  if [ ! -f "$f" ]; then bad "$f is listed in hack/check.sh but is not in the site"; continue; fi
+  same "$f" site-header index.html
+  current "$f" site-header "$hcur"
+  if [ "$scur" != - ]; then
+    same "$f" os-strip open-source/index.html
+    current "$f" os-strip "$scur"
+  fi
+  if [ "$foot" = yes ]; then same "$f" site-footer index.html; fi
+  grep -q 'assets/site\.css"' "$f" || bad "$f does not load assets/site.css"
+  grep -q 'assets/site\.js"' "$f" || bad "$f does not load assets/site.js"
+  grep -q -E '(^|[[:space:]])id="main"' "$f" || bad "$f has no id=\"main\" for the skip link"
+done < "$tmp/pages"
+
+# Every local link resolves to a file, and a link to a section finds that id in the file. Links
+# are read from href and src attributes in either kind of quotes, and from quoted ./ and ../
+# paths in the pages' scripts. A link built from a template (${...}) is left to the data it reads.
+while IFS= read -r f; do
+  dir=$(dirname "$f")
+  {
+    grep -o -E "(href|src)=(\"[^\"]*\"|'[^']*')" "$f" | sed -E "s/^(href|src)=//; s/^[\"']//; s/[\"']\$//"
+    grep -o -E "['\"]\.\.?/[^'\"]*['\"]" "$f" | sed -E "s/^['\"]//; s/['\"]\$//"
+  } | sort -u > "$tmp/links"
+  while IFS= read -r link; do
+    # shellcheck disable=SC2016  # the pattern is a literal ${, the start of a template expression
+    case $link in
+      ''|http:*|https:*|mailto:*|data:*|*'${'*|*'<'*) continue ;;
+    esac
+    file=${link%%#*}
+    frag=
+    case $link in *'#'*) frag=${link#*#} ;; esac
+    file=${file%%\?*}
+    case $file in
+      '') target=$f ;;
+      /*) target=${file#/} ;;
+      *)  target=$dir/$file ;;
+    esac
+    case $target in */) target=${target}index.html ;; esac
+    if [ -d "$target" ]; then target=$target/index.html; fi
+    if [ ! -f "$target" ]; then bad "$f: link $link has no file ($target)"; continue; fi
+    [ -n "$frag" ] || continue
+    case $frag in
+      *[!A-Za-z0-9_-]*) bad "$f: link $link names a section this check cannot look up"; continue ;;
+    esac
+    grep -q -E "(^|[[:space:]])id=[\"']${frag}[\"']" "$target" ||
+      bad "$f: link $link has no id=\"$frag\" in $target"
+  done < "$tmp/links"
+done < "$tmp/found"
+
+if [ "$fail" -ne 0 ]; then
+  echo 'check: FAILED' >&2
+  exit 1
+fi
+echo 'check: clean'
