@@ -8,7 +8,7 @@
 :root{
   --gn-sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --gn-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --gn-bar:rgba(255,255,255,.92); --gn-ink:#1b1523; --gn-muted:#6a6572; --gn-hover:rgba(27,21,35,.06);
+  --gn-bar:rgba(255,255,255,.92); --gn-solid:#ffffff; --gn-ink:#1b1523; --gn-muted:#6a6572; --gn-hover:rgba(27,21,35,.06);
   --gn-edge:#e3e4e8;
   --gn-btn:#4a2150; --gn-btn-ink:#ffffff; --gn-btn-hover:#351333;
   --gn-heat:#d9480f; --gn-focus:#b93c0a;
@@ -30,8 +30,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .gnav a,.gnav button,.osbar a{scroll-margin-top:calc(-1*(var(--gn-stay) + var(--os-stay)));scroll-margin-bottom:calc(var(--gn-stay) + var(--os-stay))}
 @media (prefers-reduced-motion:no-preference){ html,.osbar-in{scroll-behavior:smooth} }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --gn-bar:rgba(36,18,38,.92); --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
   color-scheme:dark;
+  --gn-bar:rgba(36,18,38,.92); --gn-solid:#241226; --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
   --gn-edge:linear-gradient(90deg,#f28a4a 0,rgba(242,138,74,.35) 28%,rgba(255,255,255,.08) 60%,transparent 100%);
   --gn-btn:#f1e8f3; --gn-btn-ink:#241226; --gn-btn-hover:#ffffff;
   --gn-heat:#f28a4a; --gn-focus:#f28a4a;
@@ -39,8 +39,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   --gn-ground:#140e17; --gn-rule:#2d2232; --gn-foot:#c3bbc9; --gn-foot-ink:#efe9f2;
 } }
 :root[data-theme="dark"]{
-  --gn-bar:rgba(36,18,38,.92); --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
   color-scheme:dark;
+  --gn-bar:rgba(36,18,38,.92); --gn-solid:#241226; --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
   --gn-edge:linear-gradient(90deg,#f28a4a 0,rgba(242,138,74,.35) 28%,rgba(255,255,255,.08) 60%,transparent 100%);
   --gn-btn:#f1e8f3; --gn-btn-ink:#241226; --gn-btn-hover:#ffffff;
   --gn-heat:#f28a4a; --gn-focus:#f28a4a;
@@ -59,6 +59,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* the bar: the same five places and one action on every page */
 .gnav{position:sticky;top:var(--gn-top);z-index:40;flex:none;margin:0;padding:0;border:0;border-radius:0;background:var(--gn-bar);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);color:var(--gn-ink);font-family:var(--gn-sans);font-size:15px;line-height:1.5;text-align:left}
 .gnav::after{content:"";display:block;height:1px;background:var(--gn-edge)}
+/* Solid on a phone or a tablet. Safari paints the strip behind the clock in the bar's colour only when
+   the bar has no blur, and a blur costs a phone work on every frame it scrolls. */
+@media (max-width:860px),(pointer:coarse){ .gnav{background:var(--gn-solid);-webkit-backdrop-filter:none;backdrop-filter:none} }
 .gnav-in{box-sizing:border-box;max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
 .gnav-mark{display:inline-flex;align-items:center;gap:11px;min-height:44px;color:inherit;text-decoration:none}
 .gnav-tile{width:34px;height:38px;border-radius:9px;background:linear-gradient(160deg,#4a2150,#2d1631);display:grid;place-items:center;color:#fff;flex:none}

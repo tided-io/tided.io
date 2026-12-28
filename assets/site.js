@@ -25,11 +25,18 @@
     l.textContent = t;
     b.setAttribute('aria-label', 'Colour theme: ' + t + '. Activate to change.');
   }
+  // A phone's browser colours its own bar after the page's theme-color tags, one for each system
+  // setting. A theme chosen here puts the matching tag in force and rests the other.
+  var tints = null;
+  function tint() {
+    tints = tints || [].map.call(document.querySelectorAll('meta[name="theme-color"]'), function (m) { return { tag: m, media: m.getAttribute('media') || '' }; });
+    tints.forEach(function (t) { t.tag.setAttribute('media', !choice() ? t.media : t.media.indexOf(choice()) > 0 ? 'all' : 'not all'); });
+  }
   function emit() { var e = effective(); subs.forEach(function (f) { f(e); }); }
   function set(v) {
     apply(v === 'light' || v === 'dark' ? v : null);
     try { if (choice()) localStorage.setItem(key, choice()); else localStorage.removeItem(key); } catch (e) {}
-    paint(); emit();
+    paint(); tint(); emit();
   }
 
   apply(stored());
@@ -47,6 +54,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.getElementById('theme');
+    tint();
     if (!b) return;
     b.hidden = false; paint();
     b.addEventListener('click', function () {
