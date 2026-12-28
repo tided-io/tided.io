@@ -202,6 +202,12 @@
   .cta-more { display: flex; justify-content: center; gap: 4px 16px; flex-wrap: wrap; font-size: 12.5px; }
   .cta-more:empty { display: none; }
   .cta-more a { color: var(--plum-hi); text-underline-offset: 3px; }
+  @media (pointer: coarse) {
+    .tier-btn, .btn-sweep { min-height: 44px; }
+    .cta-btn { min-height: 44px; display: grid; place-content: center; }
+    .cta-more { row-gap: 0; }
+    .cta-more a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
   .cta-note { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: center; }
   .no-script { margin: 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); font-size: 14px; }
   .no-script a { color: var(--plum-hi); text-underline-offset: 3px; }
@@ -228,6 +234,7 @@
     .brand-p { margin-top: 0; font-size: 14px; }
     .right-tools { position: absolute; top: 18px; right: 18px; }
     .btn-sweep { position: relative; min-height: 36px; padding: 0 12px; }
+    .btn-sweep::after { content: ""; position: absolute; inset: -5px; }   /* 44px to a finger */
     #barCount { display: none; }                                          /* the two meters say the same */
     .tier-switch { display: flex; background: var(--card); }
     .tier-btn { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 7px 8px; }
