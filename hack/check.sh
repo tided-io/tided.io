@@ -39,11 +39,12 @@ bad() { printf 'check: %s\n' "$*" >&2; fail=1; }
 
 # place(dir, link), for awk: where a local LINK on a page in the folder DIR leads, written from the
 # site root. The home page's "./" and a sub-page's "../" then read the same, and a "./" that leads
-# a sub-page back to itself does not.
+# a sub-page back to itself does not. A query or a section stays as it is written.
 PLACE='
-  function place(dir, link,    n, i, k, step, kept, out) {
+  function place(dir, link,    path, n, i, k, step, kept, out) {
     if (link ~ /^([A-Za-z]+:|#)/) return link
-    n = split(link ~ /^\// ? "." link : dir "/" link, step, "/")
+    path = link; sub(/[?#].*/, "", path)
+    n = split(path ~ /^\// ? "." path : dir "/" path, step, "/")
     for (i = 1; i <= n; i++) {
       if (step[i] == ".") continue
       if (step[i] == "..") { if (k > 0) k--; continue }
@@ -51,7 +52,7 @@ PLACE='
     }
     out = "."
     for (i = 1; i <= k; i++) out = out "/" kept[i]
-    return out
+    return out substr(link, length(path) + 1)
   }'
 
 # raw FILE NAME prints the lines between <!-- NAME:start --> and <!-- NAME:end -->, with every link

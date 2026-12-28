@@ -98,6 +98,11 @@ fresh
 edit bot/index.html 's#<a href="../">Product</a>#<a href="./">Product</a>#'
 refuses 'bot/index.html: the site-header block differs'
 
+name='a home link that leads elsewhere, with ../ in its query'
+fresh
+edit bot/index.html 's#<a href="../">Product</a>#<a href="../compare/?from=/../../">Product</a>#'
+refuses 'bot/index.html: the site-header block differs'
+
 name='the home page header pasted into a sub-page'
 fresh
 sed -n '/<!-- site-header:start -->/,/<!-- site-header:end -->/p' "$site/index.html" > "$tmp/home-header"
