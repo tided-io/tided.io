@@ -826,7 +826,8 @@ if (window.self !== window.top) {
   document.querySelector(".shell").style.padding = "10px 12px 12px";
 }
 const urlParams = new URLSearchParams(location.search);
-const urlMood = urlParams.get("mood");
+// A page that embeds this one as a figure may pick its mood. On its own the page follows the site's theme.
+const urlMood = document.documentElement.classList.contains("framed") && urlParams.get("mood");
 if (urlMood === "porcelain" || urlMood === "plum") setMood(urlMood);
 window.addEventListener("message", (ev) => {
   if (ev.origin !== location.origin) return;
