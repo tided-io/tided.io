@@ -363,7 +363,7 @@ td a{text-decoration:underline;text-underline-offset:3px}
       </div>
 
       <div class="arch-stage">
-        <svg id="archSvg" viewBox="0 0 1120 560" role="img" aria-label="TIDED Open Source architecture diagram"></svg>
+        <svg id="archSvg" viewBox="0 0 1120 560" role="group" aria-label="TIDED Open Source architecture diagram"></svg>
         <div class="arch-list" id="archList"></div>
       </div>
 
@@ -1254,10 +1254,21 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
       });
     }
 
-    const pick = () => { state.selectedId = n.id; onPick(n.detail); render(); };
+    pickable(g, n.id, () => onPick(n.detail));
+    svg.appendChild(g);
+  }
+
+  // A mouse, a finger or the keyboard picks a part. The drawing is made anew each time, so the
+  // keyboard is put back on the part it picked.
+  function pickable(g, id, show) {
+    g.dataset.id = id;
+    const pick = () => {
+      const byKey = g === document.activeElement;
+      state.selectedId = id; show(); render();
+      if (byKey) svg.querySelector(`[data-id="${id}"]`).focus({ preventScroll: true });
+    };
     g.addEventListener('click', pick);
     g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
-    svg.appendChild(g);
   }
 
   // The data is plain text, and some of it names tags such as <lastmod>.
@@ -1361,6 +1372,16 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
     }).join('')}</div>`);
   }
 
+  // The second row of switches. It is drawn anew with each view, so the keyboard is put back on the one it pressed.
+  function pills(items, current, choose) {
+    pillsEl.innerHTML = items.map(([k, label]) => `<button class="arch-pill${k === current ? ' active' : ''}" aria-pressed="${k === current}" data-k="${k}">${esc(label)}</button>`).join('');
+    pillsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      choose(b.dataset.k);
+      render();
+      pillsEl.querySelector(`[data-k="${b.dataset.k}"]`).focus({ preventScroll: true });
+    }));
+  }
+
   function renderRepos() {
     pillsEl.innerHTML = '';
     statusEl.textContent = '6 of the 7 public repositories + composable Graphula peers + the DR-003 line between open source and the paid plans.';
@@ -1381,9 +1402,8 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
   }
 
   function renderCore() {
-    pillsEl.innerHTML = [['all', 'All 3 Rings'], ['core', 'Ring 1 · Substrate'], ['engines', 'Ring 2 · Engines'], ['plugins', 'Ring 3 · Plugins & Peers']]
-      .map(([k, lbl]) => `<button class="arch-pill ${state.coreFilter === k ? 'active' : ''}" data-cf="${k}">${lbl}</button>`).join('');
-    pillsEl.querySelectorAll('[data-cf]').forEach(b => b.addEventListener('click', () => { state.coreFilter = b.dataset.cf; render(); }));
+    pills([['all', 'All 3 Rings'], ['core', 'Ring 1 · Substrate'], ['engines', 'Ring 2 · Engines'], ['plugins', 'Ring 3 · Plugins & Peers']],
+      state.coreFilter, k => { state.coreFilter = k; });
     statusEl.textContent = 'Hammerhead core at dead center — Ring 1 zero-dep substrate, Ring 2 engines, Ring 3 out-of-process plugins & schemas.';
     legendEl.innerHTML = `
       <span class="arch-leg"><span class="arch-dot" style="background:var(--heat)"></span>Ring 1 Substrate</span>
@@ -1441,7 +1461,7 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
       cmd: 'CGO_ENABLED=0 go build -o ./tided ./cmd/tided',
       note: 'Adding a new plugin or sitemap parser never weakens the read-only default of the MCP server.'
     };
-    nuc.addEventListener('click', () => { state.selectedId = 'nucleus'; renderDetail(nucDetail); render(); });
+    pickable(nuc, 'nucleus', () => renderDetail(nucDetail));
     svg.appendChild(nuc);
     listCore(nucDetail);
 
@@ -1454,14 +1474,8 @@ notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
 
   function renderWorkflows() {
     const wf = WORKFLOWS[state.wf];
-    pillsEl.innerHTML = Object.entries(WORKFLOWS).map(([k, v]) =>
-      `<button class="arch-pill ${state.wf === k ? 'active' : ''}" data-wf="${k}">${v.label}</button>`
-    ).join('');
-    pillsEl.querySelectorAll('[data-wf]').forEach(b => b.addEventListener('click', () => {
-      state.wf = b.dataset.wf;
-      state.selectedId = WORKFLOWS[state.wf].nodes[0].id;
-      render();
-    }));
+    pills(Object.entries(WORKFLOWS).map(([k, v]) => [k, v.label]),
+      state.wf, k => { state.wf = k; state.selectedId = WORKFLOWS[k].nodes[0].id; });
     statusEl.textContent = wf.status;
     legendEl.innerHTML = '';
 
