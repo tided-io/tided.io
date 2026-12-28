@@ -258,6 +258,11 @@ fresh
 edit map/index.html 's#href="/brand/favicon.ico"#href="/brand/favicom.ico"#'
 refuses 'map/index.html: link /brand/favicom.ico has no file'
 
+name='a link that climbs above the site root to a page that does not exist'
+fresh
+edit index.html 's#<a href="compare/">Compare the plans#<a href="../compair/">Compare the plans#'
+refuses 'index.html: link ../compair/ has no file (./compair/)'
+
 name='an image that does not exist'
 fresh
 edit index.html 's#<main id="main">#&<img src="brand/missing.svg" alt="">#'
