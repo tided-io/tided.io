@@ -271,6 +271,7 @@
     transition: box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.2s ease, transform 0.16s ease;
   }
   .node:active { cursor: grabbing; }
+  .node:focus-visible { outline: 2px solid var(--gn-focus); outline-offset: 3px; }
   .tall .node { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .node.inactive {
     opacity: 0.36;
@@ -459,7 +460,7 @@
       <span class="sandbox-badge">ISOLATED SUBPROCESS · <b>$TIDED_HOME &amp; </b>KEYS STRIPPED</span>
     </div>
 
-    <svg id="wires"></svg>
+    <svg id="wires" aria-hidden="true"></svg>
     <div id="nodes"></div>
   </div>
 </div>
@@ -730,6 +731,7 @@ function updateSandboxZone() {
 
 function drawCards() {
   const f = FLOWS[currentFlow];
+  const held = document.activeElement && document.activeElement.dataset.id;
   nodesEl.innerHTML = '';
   NODES.forEach(n => {
     const isActive = f.active.includes(n.id);
@@ -742,6 +744,10 @@ function drawCards() {
     el.style.left = n.x + 'px';
     el.style.top = n.y + 'px';
     el.style.width = nodeW + 'px';
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-pressed', selectedId === n.id);
+    el.setAttribute('aria-label', `${n.title}. ${n.note}`);
 
     el.innerHTML = `
       ${n.inPort ? '<span class="port in"></span>' : ''}
@@ -779,17 +785,24 @@ function drawCards() {
       el.style.top = ny + 'px';
       drawWires();
     });
+    const select = () => {
+      selectedId = selectedId === n.id ? null : n.id;
+      renderNodes();
+      renderHUD();
+    };
     el.addEventListener('pointerup', () => {
       dragging = false;
-      if (!moved) {
-        selectedId = selectedId === n.id ? null : n.id;
-        renderNodes();
-        renderHUD();
-      }
+      if (!moved) select();
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      select();
     });
 
     nodesEl.appendChild(el);
   });
+  if (held && cardOf(held)) cardOf(held).focus({ preventScroll: true });
 }
 
 // From a card's right side to the next one's left. With the stages one under the other, from its foot to
