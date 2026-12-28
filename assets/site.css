@@ -21,6 +21,8 @@
 :root:has(.osbar){--os-stay:45px}
 /* a link to a section, and anything the keyboard moves to, lands below both */
 html{scroll-padding-top:calc(var(--gn-stay) + var(--os-stay))}
+/* a phone turned on its side keeps the text at the size the page gives it */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* A control in the bar or the strip is already on screen, above that line. Counted as if it stood
    just below it, the keyboard reaches it without moving the page. */
 .gnav a,.gnav button,.osbar a{scroll-margin-top:calc(-1*(var(--gn-stay) + var(--os-stay)));scroll-margin-bottom:calc(var(--gn-stay) + var(--os-stay))}
