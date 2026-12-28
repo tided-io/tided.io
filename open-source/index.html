@@ -490,30 +490,59 @@ footer a{text-decoration:none}
     <div class="sec-head">
       <div class="l">
         <span class="eyebrow">build &amp; run · live-verified</span>
-        <h2>From clone to live discovery in five commands.</h2>
+        <h2>From install to a connected agent in five commands.</h2>
       </div>
       <a class="btn quiet" href="https://github.com/tided-io/tided/blob/main/docs/user/local-models-and-agents.md">Agents &amp; Local HF Guide ↗</a>
     </div>
     <div class="two">
-      <pre class="term"><span class="c"># 1. Build static Go binary (macOS, Linux, Windows)</span>
-<span class="c">$</span> brew install tided-io/tided/tided   <span class="c"># or: CGO_ENABLED=0 go build -o ./tided ./cmd/tided</span>
-<span class="c">$</span> tided install                      <span class="c"># optional per-user launchd / systemd daemon</span>
+      <div style="min-width:0">
+      <pre class="term"><span class="c"># 1. Install (or from source: CGO_ENABLED=0 go build -o tided ./cmd/tided)</span>
+<span class="c">$</span> brew install tided-io/tided/tided
 
-<span class="c"># 2. Crack a thin JS portal down to its official RSS feed</span>
-<span class="c">$</span> ./tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE
+<span class="c"># 2. Add a source. It is fetched once and the background daemon starts</span>
+<span class="c">#    (the project is named after the folder you run this in)</span>
+<span class="c">$</span> tided add https://go.dev/doc/devel/release -name go-releases -schedule 6h
+<span class="g">added notes/go-releases ← https://go.dev/doc/devel/release (every 6h, shape page)</span>
+<span class="g">daemon: started (pid 81672, store …/Application Support/tided)</span>
+
+<span class="c"># 3. See what is kept and how fresh it is</span>
+<span class="c">$</span> tided status
+PROJECT  MODULE       SHAPE  SCHEDULE  LAST FETCH            STATE  VERSIONS  CHANGED SINCE
+notes    go-releases  page   6h        2026-12-28 04:15:12Z  fresh  1         -
+
+<span class="c"># 4. Read it the way an agent does: bounded, with the time it was checked</span>
+<span class="c">$</span> tided read go-releases
+{
+ "source": "https://go.dev/doc/devel/release",
+ "fresh_as_of": "2026-12-28T04:15:12Z",
+ "stale": false,
+ "tokens_estimate": 7967,
+ "truncated": true,
+ "content": "Release History\n\nThis page summarizes the changes between …"
+ <span class="c">… eight more fields</span>
+}
+
+<span class="c"># 5. Set up Claude Code, Codex and Antigravity (-dry-run shows each change)</span>
+<span class="c">$</span> tided agent install all -dry-run
+<span class="c">$</span> tided agent install all</pre>
+
+      <pre class="term" style="margin-top:14px"><span class="c"># Then: crack a thin JS portal down to its official RSS feed</span>
+<span class="c">$</span> tided discover -mode surface -emit-toml https://www.govinfo.gov/app/collection/USCODE
 <span class="g">✓ thin_spa_shell -&gt; https://www.govinfo.gov/rss/uscode.xml (shape = "feed", 304)</span>
 
-<span class="c"># 3. Self-heal a broken 404 link without silently mutating disk</span>
-<span class="c">$</span> ./tided discover -mode relocate https://uscode.house.gov/download/download.shtml
+<span class="c"># Self-heal a broken 404 link without silently mutating disk</span>
+<span class="c">$</span> tided discover -mode relocate https://uscode.house.gov/download/download.shtml
 <span class="g">✓ 404 recovered -&gt; https://uscode.house.gov/download.html (#1 score 79)</span>
 
-<span class="c"># 4. Pipe atomic probe into a Graphula escalation graph</span>
-<span class="c">$</span> ./tided discover -mode probe -features https://uscode.house.gov/download/download.shtml \
-    | ./tided gate -input - -graph examples/policy-gate/discovery-escalation.graphula.json -output action
+<span class="c"># Pipe atomic probe into a Graphula escalation graph</span>
+<span class="c">$</span> tided discover -mode probe -features https://uscode.house.gov/download/download.shtml \
+    | tided gate -input - -graph examples/policy-gate/discovery-escalation.graphula.json -output action
 <span class="h">✓ action: "run_relocate" (defaulted_records: 0)</span>
 
-<span class="c"># 5. Lock in permanent 304 syncing and serve read-only MCP</span>
-<span class="c">$</span> ./tided sync -once &amp;&amp; ./tided mcp</pre>
+<span class="c"># Register the daemon to start at login, or serve the store over MCP by hand</span>
+<span class="c">$</span> tided install
+<span class="c">$</span> tided mcp</pre>
+      </div>
 
       <div>
         <table aria-label="Stale memory versus TIDED bounded reads">
