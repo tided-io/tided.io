@@ -11,7 +11,9 @@
 #   - a block marks no link, more than one link or the wrong link as the current page;
 #   - a page does not load the shared stylesheet and script, or its <main> has no id="main" for the
 #     skip link;
-#   - a local link, or a link to a section, leads nowhere.
+#   - a redirect does not name the page it opens;
+#   - a local link in quotes, or the section it names, does not exist. That covers href and src
+#     attributes, ./ and ../ paths in the pages' scripts, and the address a redirect opens.
 # Shared blocks are compared whole. Everything else is read without the page's comments, so markup
 # that is commented out does not count.
 # hack/check_test.sh proves each of these by breaking a copy of the site.
@@ -149,14 +151,23 @@ while IFS='|' read -r f hcur scur foot; do
     bad "$f has no <main id=\"main\"> for the skip link"
 done < "$tmp/pages"
 
+# A redirect names the page it opens in a refresh tag, in the form the link check below reads.
+for r in $REDIRECTS; do
+  if [ ! -f "$r" ]; then bad "$r is listed in hack/check.sh but is not in the site"; continue; fi
+  grep -q -E '<meta http-equiv="refresh" content="[0-9]+;url=[^"]+"' "$tmp/live/$r" ||
+    bad "$r has no refresh tag that names the page it opens"
+done
+
 # Every local link resolves to a file, and a link to a section finds that id in the file. Links
-# are read from href and src attributes in either kind of quotes, and from quoted ./ and ../
-# paths in the pages' scripts. A link built from a template (${...}) is left to the data it reads.
+# are read from href and src attributes in either kind of quotes, from a redirect's refresh tag, and
+# from quoted ./ and ../ paths in the pages' scripts. A link built from a template (${...}) is left
+# to the data it reads.
 while IFS= read -r f; do
   dir=$(dirname "$f")
   page=$tmp/live/$f
   {
     grep -o -E "(href|src)=(\"[^\"]*\"|'[^']*')" "$page" | sed -E "s/^(href|src)=//; s/^[\"']//; s/[\"']\$//"
+    grep -o -E '<meta http-equiv="refresh" content="[^"]*"' "$page" | sed -E 's/^.*url=//; s/"$//'
     grep -o -E "['\"]\.\.?/[^'\"]*['\"]" "$page" | sed -E "s/^['\"]//; s/['\"]\$//"
   } | sort -u > "$tmp/links"
   while IFS= read -r link; do

@@ -205,6 +205,26 @@ fresh
 edit compare/index.html 's#"\.\./\#pricing"#"../\#pricinq"#'
 refuses 'compare/index.html: link ../#pricinq has no id="pricinq"'
 
+name='a redirect that opens a page that does not exist'
+fresh
+edit open-source/architecture/index.html 's#content="0;url=../\#architecture"#content="0;url=../nowhere/\#architecture"#'
+refuses 'open-source/architecture/index.html: link ../nowhere/#architecture has no file'
+
+name='a redirect that opens a section that does not exist'
+fresh
+edit open-source/architecture/index.html 's#content="0;url=../\#architecture"#content="0;url=../\#architectura"#'
+refuses 'open-source/architecture/index.html: link ../#architectura has no id="architectura"'
+
+name='a redirect without a refresh tag'
+fresh
+edit open-source/architecture/index.html 's#<meta http-equiv="refresh"[^>]*>##'
+refuses 'open-source/architecture/index.html has no refresh tag'
+
+name='a broken link on a redirect page'
+fresh
+edit open-source/architecture/index.html 's#<a id="to" href="../\#architecture">#<a id="to" href="../\#architectura">#'
+refuses 'open-source/architecture/index.html: link ../#architectura has no id="architectura"'
+
 # Sites that have to be refused: the list of pages.
 
 name='a page added without being listed'
@@ -217,6 +237,11 @@ name='a listed page removed'
 fresh
 rm "$site/bot/index.html"
 refuses 'bot/index.html is listed in hack/check.sh but is not in the site'
+
+name='a listed redirect removed'
+fresh
+rm "$site/open-source/architecture/index.html"
+refuses 'open-source/architecture/index.html is listed in hack/check.sh but is not in the site'
 
 if [ "$fail" -ne 0 ]; then
   echo 'check_test: FAILED' >&2
