@@ -17,6 +17,8 @@
   /* What stays on screen while a page scrolls: the bar, and under it the strip where a page has
      one. --gn-top is where the bar stops; --gn-stay and --os-stay are the heights left showing. */
   --gn-top:0px; --gn-stay:73px; --os-stay:0px;
+  /* the browser's own parts, such as scroll bars, follow the theme too */
+  color-scheme:light;
 }
 :root:has(.osbar){--os-stay:45px}
 /* a link to a section, and anything the keyboard moves to, lands below both */
@@ -29,6 +31,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){ html,.osbar-in{scroll-behavior:smooth} }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --gn-bar:rgba(36,18,38,.92); --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
+  color-scheme:dark;
   --gn-edge:linear-gradient(90deg,#f28a4a 0,rgba(242,138,74,.35) 28%,rgba(255,255,255,.08) 60%,transparent 100%);
   --gn-btn:#f1e8f3; --gn-btn-ink:#241226; --gn-btn-hover:#ffffff;
   --gn-heat:#f28a4a; --gn-focus:#f28a4a;
@@ -37,6 +40,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 } }
 :root[data-theme="dark"]{
   --gn-bar:rgba(36,18,38,.92); --gn-ink:#ffffff; --gn-muted:#cdbfd0; --gn-hover:rgba(255,255,255,.07);
+  color-scheme:dark;
   --gn-edge:linear-gradient(90deg,#f28a4a 0,rgba(242,138,74,.35) 28%,rgba(255,255,255,.08) 60%,transparent 100%);
   --gn-btn:#f1e8f3; --gn-btn-ink:#241226; --gn-btn-hover:#ffffff;
   --gn-heat:#f28a4a; --gn-focus:#f28a4a;
