@@ -30,8 +30,24 @@ current and serving exact, bounded reads over MCP.
 </p>
 <!-- markframe:block:preview-notice:end -->
 
-Static HTML, served by GitHub Pages at https://tided.io. No build step: edit `index.html`, review
+Static HTML, served by GitHub Pages at https://tided.io. No build step: edit the pages, review
 on a branch, and merge to `main`.
+
+Every page carries the same header and footer, and the open-source pages (`open-source/`, `map/`
+and `bot/`) carry the same strip under the header, so a visitor can reach every part of the site
+from any page. That markup is repeated in each page between the `site-header`, `os-strip` and
+`site-footer` comment markers and styled by `assets/site.css`. `assets/site.js` keeps one colour
+theme across the pages. After changing any of it, or adding a page, run the check:
+
+```sh
+sh hack/check.sh
+```
+
+It fails when a page is not listed in the script, when a page's copy of a shared block differs
+from the others, when a block marks the wrong link as the current page, when a page does not load
+the shared stylesheet and script, or when a local link or a link to a section leads nowhere.
+`sh hack/check_test.sh` proves the check itself: it breaks a copy of the site one way at a time
+and expects each broken copy to be refused.
 
 <!-- markframe:block:sec-routes:start -->
 <a id="published-routes"></a>
