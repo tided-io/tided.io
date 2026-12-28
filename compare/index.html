@@ -189,6 +189,9 @@
   .nc-title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .nc-body { font-size: 12.2px; color: var(--muted); line-height: 1.44; }
   .nc-title span:first-child { flex: 1 1 auto; }
+  /* The card answers a pick in the diagram, so from then on it stays in the window. Beside the diagram the
+     shadow is a band of the panel's own ground, so no words show around the card where it covers some. */
+  .node-card.picked { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 20; box-shadow: 0 0 0 10px var(--card); }
   .nc-close { display: none; place-items: center; width: 44px; height: 44px; margin: -13px -14px -13px 0; padding: 0; border: 0; background: none; color: var(--muted); font: 400 20px/1 var(--sans); cursor: pointer; }
 
   .cta-bar { margin-top: auto; display: flex; flex-direction: column; gap: 7px; }
@@ -213,10 +216,15 @@
   .no-script a { color: var(--plum-hi); text-underline-offset: 3px; }
 
   /* Side by side needs room for the diagram's words. Below that the plan's story goes under the diagram,
-     led by the card that names the part that was picked. */
+     led by the card that names the part that was picked. Each piece of it stands on its own, so that the
+     card can stay in the window over the diagram. */
   @media (max-width: 1279px) {
-    .grid { grid-template-columns: minmax(0, 1fr); }
-    aside { display: grid; grid-template: "pick pick" "banner diff" "meters cta" / minmax(0, 1fr) minmax(0, 1fr); }
+    .grid { grid-template: "ocean ocean" "pick pick" "banner diff" "meters cta" / minmax(0, 1fr) minmax(0, 1fr); }
+    aside { display: contents; }
+    .tier-banner, .diff-box, .node-card { background: var(--card); }
+    .node-card.picked { box-shadow: 0 -8px 24px -14px rgba(12, 7, 19, 0.7); }
+    .node-card.picked .nc-close { display: grid; }
+    .ocean-card { grid-area: ocean; }
     .node-card { grid-area: pick; }
     .tier-banner { grid-area: banner; }
     .diff-box { grid-area: diff; }
@@ -238,26 +246,20 @@
     #barCount { display: none; }                                          /* the two meters say the same */
     .tier-switch { display: flex; background: var(--card); }
     .tier-btn { flex: 1 1 auto; justify-content: center; min-height: 44px; padding: 7px 8px; }
-    .grid { display: flex; flex-direction: column; gap: 10px; }
-    aside { display: contents; }
-    .ocean-card { order: -2; }
-    .node-card { order: -1; }
+    .grid { grid-template: "ocean" "pick" "banner" "meters" "diff" "cta" / minmax(0, 1fr); gap: 10px; }
     .node-card { padding: 13px 14px; }
-    .tier-banner, .diff-box, .node-card { background: var(--card); }
   }
   @media (max-width: 360px) {
     .tier-btn { padding: 7px 4px; }
     .tier-btn .dot, .btn-sweep span { display: none; }
   }
-  /* The diagram is taller than a phone's screen. The plans stay at the top while it scrolls, and the
-     card about a picked part stays at the bottom. A window too short for that leaves both in place. */
+  /* The diagram is taller than a phone's screen, so the plans stay at the top while it scrolls. A window
+     too short for that leaves them in place. */
   @media (max-width: 760px) and (min-height: 521px) {
     :root { --os-stay: 60px; }
     /* the first shadow is the page's own ground, so nothing shows between the header and the plans */
     .tier-switch { position: sticky; top: calc(var(--gn-stay) + 4px); z-index: 30; box-shadow: 0 -5px 0 5px var(--bg), 0 8px 20px -14px rgba(12, 7, 19, 0.7); }
     .tier-btn { scroll-margin-top: calc(-1 * (var(--gn-stay) + var(--os-stay))); scroll-margin-bottom: calc(var(--gn-stay) + var(--os-stay)); }
-    .node-card.picked { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 20; box-shadow: 0 -8px 24px -14px rgba(12, 7, 19, 0.7); }
-    .node-card.picked .nc-close { display: grid; }
   }
   @media (prefers-reduced-motion: reduce) {
     .cone-live, .edge-stream { animation: none; }
@@ -974,7 +976,7 @@ setMood(currentMood);
 if (window.tidedTheme) window.tidedTheme.onChange(theme => { setMood(moodFor(theme)); renderConstellation(); });
 
 document.getElementById("btnSweep").addEventListener("click", sendSweep);
-// On a phone the card about a picked part stays on screen until it is closed.
+// Under the diagram, the card about a picked part stays on screen until it is closed.
 document.getElementById("niClose").addEventListener("click", () => {
   document.getElementById("nodeInspector").classList.remove("picked");
   selectedId = null;
