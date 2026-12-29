@@ -593,9 +593,9 @@ function isUnlocked(nodeTier) {
 }
 
 // --- One drawing, two arrangements ---
-// A stage at least 900px wide shows the landscape drawing. A narrower one stacks the same groups from
-// top to bottom and draws one unit to a pixel, so the words keep their size on a tablet or a phone.
-// Below 330px the stack shrinks a little instead of dropping words.
+// A stage at least 900px wide shows the landscape drawing, and so does one with the plan's story beside
+// it. Any other stacks the same groups from top to bottom and draws one unit to a pixel, so the words
+// keep their size on a tablet or a phone. Below 330px the stack shrinks a little instead of dropping words.
 const WIDE = {
   w: 1160, h: 620, core: { x: CORE.x, y: CORE.y, scale: 1 },
   label: 11.5, sub: 9.8, eye: 16, spread: 32,
@@ -654,10 +654,12 @@ function stackOf(w) {
 
 const stage = document.querySelector(".ocean-stage");
 const drawing = document.getElementById("constellation");
+// The stylesheet's rule for the story under the diagram, turned round, so the two never disagree.
+const beside = window.matchMedia("not all and (max-width: 1290px)");
 let layout = WIDE;
 function arrange() {
   const width = stage.clientWidth;
-  layout = width >= 900 ? WIDE : stackOf(Math.max(330, width));
+  layout = beside.matches || width >= 900 ? WIDE : stackOf(Math.max(330, width));
   drawing.setAttribute("viewBox", `0 0 ${layout.w} ${layout.h}`);
   stage.style.height = layout.stacked ? `${Math.round(layout.h * width / layout.w)}px` : "";
 }
@@ -1030,6 +1032,8 @@ new ResizeObserver(() => requestAnimationFrame(() => {
   stageWidth = stage.clientWidth;
   arrange(); renderConstellation();
 })).observe(stage);
+// The story can change its place while the stage keeps its width.
+beside.addEventListener("change", () => { arrange(); renderConstellation(); });
 if (document.fonts) document.fonts.ready.then(() => { if (layout.stacked) renderConstellation(); });
 </script>
 </body>
