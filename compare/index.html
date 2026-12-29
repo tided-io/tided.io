@@ -214,7 +214,7 @@
 
   /* Side by side needs room for the diagram's words. Below that the plan's story goes under the diagram,
      led by the card that names the part that was picked. */
-  @media (max-width: 1290px) {
+  @media (max-width: 1279px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
     aside { display: grid; grid-template: "pick pick" "banner diff" "meters cta" / minmax(0, 1fr) minmax(0, 1fr); }
     .node-card { grid-area: pick; }
@@ -655,7 +655,7 @@ function stackOf(w) {
 const stage = document.querySelector(".ocean-stage");
 const drawing = document.getElementById("constellation");
 // The stylesheet's rule for the story under the diagram, turned round, so the two never disagree.
-const beside = window.matchMedia("not all and (max-width: 1290px)");
+const beside = window.matchMedia("not all and (max-width: 1279px)");
 let layout = WIDE;
 function arrange() {
   const width = stage.clientWidth;
